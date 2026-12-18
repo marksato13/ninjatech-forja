@@ -24,3 +24,6 @@ pnpm-debug.log*
 # Material de referencia descargado para medir: se mide y se descarta,
 # no se versiona el trabajo de otros
 docs/ingenieria-inversa/capturas/
+
+# Generado por Next en cada arranque
+next-env.d.ts
