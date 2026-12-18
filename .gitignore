@@ -1,0 +1,26 @@
+node_modules/
+.next/
+out/
+dist/
+build/
+.turbo/
+
+# Entorno: nunca versionado
+.env
+.env.*
+!.env.example
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Registros y cachés
+*.log
+npm-debug.log*
+pnpm-debug.log*
+.eslintcache
+*.tsbuildinfo
+
+# Material de referencia descargado para medir: se mide y se descarta,
+# no se versiona el trabajo de otros
+docs/ingenieria-inversa/capturas/

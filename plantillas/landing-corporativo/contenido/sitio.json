@@ -1,0 +1,99 @@
+{
+  "marca": {
+    "nombre": "Ninja Tech",
+    "descriptor": "Ciberseguridad, infraestructura y desarrollo de software"
+  },
+  "contacto": {
+    "correo": "contacto@ninjatech.pe",
+    "ciudad": "Lima, Perú"
+  },
+  "seo": {
+    "titulo": "Ninja Tech · Ciberseguridad e infraestructura para PYMEs",
+    "descripcion": "Protegemos, montamos y automatizamos la infraestructura de empresas peruanas que no tienen un área de sistemas propia.",
+    "url": "https://ninjatech.pe",
+    "idioma": "es-PE"
+  },
+  "navegacion": [
+    { "etiqueta": "Servicios", "destino": "#servicios" },
+    { "etiqueta": "Cómo trabajamos", "destino": "#texto" },
+    { "etiqueta": "Preguntas", "destino": "#preguntas" },
+    { "etiqueta": "Hablemos", "destino": "#llamada" }
+  ],
+  "portada": [
+    {
+      "tipo": "portada",
+      "titular": "Su empresa ya depende de sus sistemas. Falta que alguien responda por ellos.",
+      "entrada": "Montamos, protegemos y vigilamos la infraestructura de empresas peruanas que no tienen un área de sistemas propia.",
+      "acciones": [
+        { "etiqueta": "Pedir un diagnóstico", "destino": "#llamada", "enfasis": "principal" },
+        { "etiqueta": "Ver los servicios", "destino": "#servicios", "enfasis": "secundaria" }
+      ]
+    },
+    {
+      "tipo": "servicios",
+      "titulo": "En qué entramos",
+      "introduccion": "Tres frentes. Se contratan por separado o como un solo servicio continuo.",
+      "elementos": [
+        {
+          "titulo": "Infraestructura",
+          "descripcion": "Red, servidores, respaldos y directorio activo. Lo dejamos documentado, de modo que no dependa de que nos llame a nosotros."
+        },
+        {
+          "titulo": "Ciberseguridad",
+          "descripcion": "Firewall, segmentación, control de accesos y monitoreo. Revisamos qué está expuesto hoy y lo cerramos."
+        },
+        {
+          "titulo": "Desarrollo a medida",
+          "descripcion": "Sistemas internos, portales de cliente y facturación electrónica. Lo que un paquete genérico no cubre."
+        }
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Cómo trabajamos",
+      "cuerpo": [
+        "Empezamos levantando lo que ya existe. Antes de proponer nada, entregamos un inventario de su red, sus servidores y sus accesos, con lo que está en riesgo señalado y priorizado.",
+        "Sobre ese inventario acordamos qué se arregla primero. Cada intervención queda documentada y con una ventana de trabajo pactada, de modo que usted sabe cuándo se toca y cuándo no.",
+        "No dejamos sistemas que solo nosotros entendamos. La documentación es suya y se entrega aunque el contrato termine."
+      ]
+    },
+    {
+      "tipo": "preguntas",
+      "titulo": "Preguntas que nos hacen",
+      "elementos": [
+        {
+          "pregunta": "¿Tienen que estar presencialmente en nuestra oficina?",
+          "respuesta": "Para el levantamiento inicial sí, una vez. Después la mayor parte del trabajo es remoto, y las visitas se pactan cuando hay que tocar equipo físico."
+        },
+        {
+          "pregunta": "Ya tenemos a alguien que nos ve los sistemas. ¿Les estorbamos?",
+          "respuesta": "No. En varios casos entramos como refuerzo de quien ya está, sobre todo en seguridad y respaldos, que es donde suele faltar tiempo."
+        },
+        {
+          "pregunta": "¿Qué pasa con nuestros datos durante el trabajo?",
+          "respuesta": "Firmamos acuerdo de confidencialidad antes de pedir el primer acceso. Los accesos que nos dan quedan registrados y se revocan al cierre de cada intervención."
+        },
+        {
+          "pregunta": "¿Cuánto cuesta?",
+          "respuesta": "El diagnóstico tiene precio cerrado y se cobra una vez. Lo que salga de ahí se cotiza por alcance, nunca por hora abierta."
+        }
+      ]
+    },
+    {
+      "tipo": "llamada",
+      "titular": "Empecemos por saber qué tiene",
+      "entrada": "Una reunión de media hora y le decimos si hace falta hacer algo o no.",
+      "acciones": [
+        { "etiqueta": "Escribir a contacto@ninjatech.pe", "destino": "mailto:contacto@ninjatech.pe", "enfasis": "principal" }
+      ]
+    }
+  ],
+  "paginas": [],
+  "pie": {
+    "enlaces": [
+      { "etiqueta": "Servicios", "destino": "#servicios" },
+      { "etiqueta": "Hablemos", "destino": "#llamada" }
+    ],
+    "redes": []
+  }
+}

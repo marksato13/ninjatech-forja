@@ -1,0 +1,96 @@
+/*
+ * ANDAMIAJE SIN DIRECCIÓN VISUAL.
+ *
+ * Esto no es el diseño de la plantilla. Es lo mínimo para que la estructura se
+ * lea y se pueda recorrer con teclado mientras se decide la dirección visual.
+ * El sistema de diseño entra después, extraído de referencias con el método de
+ * docs/ingenieria-inversa/METODO.md, y sustituye este archivo por tokens.
+ *
+ * Deliberadamente no hay aquí: color de marca, sombras, degradados, radios,
+ * animaciones ni tipografía propia. Un valor puesto «mientras tanto» se queda.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #1a1a1a;
+  background: #ffffff;
+}
+
+/* Medida de línea legible: sin esto el texto corrido es ilegible en pantalla ancha. */
+main {
+  max-width: 68ch;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+section {
+  margin-block: 3rem;
+}
+
+/* El enlace de salto existe para el teclado: oculto hasta que recibe el foco. */
+.saltar {
+  position: absolute;
+  inset-inline-start: -100vw;
+}
+
+.saltar:focus {
+  position: static;
+  display: inline-block;
+  padding: 0.5rem;
+}
+
+/* El foco debe verse siempre. Nunca se retira sin reemplazo. */
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+a,
+summary {
+  cursor: pointer;
+}
+
+/* Área mínima de toque de 44 px en los controles de acción. */
+.acciones a {
+  display: inline-block;
+  min-height: 44px;
+  padding: 0.6rem 1rem;
+  border: 1px solid currentColor;
+}
+
+.acciones a[data-enfasis="principal"] {
+  font-weight: 600;
+}
+
+ul {
+  padding-inline-start: 1.2rem;
+}
+
+.marca span {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
