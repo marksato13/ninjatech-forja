@@ -73,4 +73,4 @@ sistema resultante.
 
 | Estudio | Sector | Estado |
 |---|---|---|
-| — | — | Pendiente de elegir referencias |
+| [`servicios-ti-pymes.md`](servicios-ti-pymes.md) | Servicios de TI para pymes | Referencias elegidas (Tailscale, Vercel, Culqi). Medición pendiente |
