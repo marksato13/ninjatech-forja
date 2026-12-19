@@ -27,7 +27,8 @@ hueco. Ese hueco se arregla en la plantilla, no en la copia del cliente.
 ```
 ninjatech-plantillas/
 ├── plantillas/
-│   └── landing-corporativo/     Plantilla 01: landing + sitio corporativo
+│   ├── landing-corporativo/     Plantilla 01: landing + sitio corporativo
+│   └── nucleo-servicios/        Plantilla 02: núcleo FastAPI (auth, multi-empresa, auditoría)
 ├── paquetes/
 │   ├── tokens/                  Tokens de diseño (el punto de intercambio visual)
 │   └── ui/                      Componentes compartidos entre plantillas
@@ -39,12 +40,17 @@ ninjatech-plantillas/
 
 ## Stack
 
+Plantillas de interfaz:
+
 - **Next.js 15** (App Router) + **TypeScript** en modo estricto
 - **pnpm workspaces** para el monorepo
 - Contenido en JSON validado con **Zod**, de modo que un contenido mal escrito
   falla en el *build*, no delante del cliente
 - Sin dependencias de UI pesadas: los componentes son propios y viven en
   `paquetes/ui`
+
+Núcleo de servicios (T-11): **FastAPI** + PostgreSQL, gestionado con **uv**,
+fuera del workspace de pnpm. Detalle en su README.
 
 ## Requisitos
 
@@ -62,6 +68,7 @@ pnpm --filter landing-corporativo dev
 | Plantilla | Estado |
 |---|---|
 | `landing-corporativo` | Andamiaje. Pendiente el sistema de diseño. |
+| `nucleo-servicios` | Rebanada 1 de 6 hecha: identidad, MFA, RLS y auditoría. Ver su [README](plantillas/nucleo-servicios/README.md). |
 
 El sistema de diseño se extrae de sitios de referencia con el método descrito en
 [`docs/ingenieria-inversa/METODO.md`](docs/ingenieria-inversa/METODO.md).
