@@ -1,0 +1,43 @@
+name: Facturación electrónica (T-25)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "servicios/facturacion/**"
+      - ".github/workflows/facturacion.yml"
+  pull_request:
+    paths:
+      - "servicios/facturacion/**"
+      - ".github/workflows/facturacion.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: facturacion-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  facturacion:
+    name: Facturación · lint y pruebas
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: servicios/facturacion
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+
+      - name: Instalar dependencias
+        run: uv sync --locked
+
+      - name: Comprobar estilo
+        run: uv run ruff check . && uv run ruff format --check .
+
+      # Sin servicios externos: el OSE es el adaptador falso y los certificados se generan en la prueba.
+      - name: Pruebas
+        run: uv run pytest -q
