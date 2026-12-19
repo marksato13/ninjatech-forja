@@ -1,7 +1,14 @@
-# NinjaTech · Plantillas
+# NinjaTech Forja
+
+Donde se fabrican los sistemas. Si el Dojo es donde se entrena, la Forja es
+donde se hace lo que se entrega.
 
 Sistemas base reutilizables para proyectos de cliente. Cada plantilla se entrega
 lista para producción y se adapta a un cliente nuevo **sin tocar el código**.
+
+> **La arquitectura no se decide aquí.** Antes de construir una plantilla nueva
+> se lee [`ninjatech-arquitectura`](https://github.com/marksato13/ninjatech-arquitectura):
+> qué tipo de sistema es, qué arquitectura le toca y, sobre todo, cuál **no**.
 
 ## La regla que rige todo este repositorio
 
