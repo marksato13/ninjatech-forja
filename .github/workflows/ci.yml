@@ -39,3 +39,49 @@ jobs:
 
       - name: Construir
         run: pnpm build
+
+  nucleo-servicios:
+    name: Núcleo de servicios · lint, migraciones y pruebas
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: plantillas/nucleo-servicios
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          # Solo para el contenedor efímero de CI. No es una clave de ningún entorno.
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      CLAVE_OWNER: clave_owner_pruebas
+      CLAVE_APP: clave_app_pruebas
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+
+      - name: Instalar dependencias
+        run: uv sync --locked
+
+      - name: Comprobar estilo
+        run: uv run ruff check . && uv run ruff format --check .
+
+      # Mismo camino que un despliegue: roles como administrador, migraciones como app_owner.
+      - name: Preparar base de pruebas
+        run: ./scripts/preparar_bd_pruebas.sh
+
+      # Las pruebas entran con app_request, sin BYPASSRLS, como en producción.
+      - name: Pruebas
+        run: uv run pytest -q

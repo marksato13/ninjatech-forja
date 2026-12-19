@@ -5,6 +5,12 @@ dist/
 build/
 .turbo/
 
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
 # Entorno: nunca versionado
 .env
 .env.*
