@@ -1,0 +1,72 @@
+# Lo común a cualquier proyecto: Caddy delante, PostgreSQL y sus respaldos.
+#
+# La aplicación (API y web) la pone cada proyecto en su propio archivo, que
+# se suma a este con un segundo `-f`. Ver compose.app.ejemplo.yml.
+#
+#   docker compose -p miproyecto -f compose.base.yml -f compose.app.yml up -d
+
+name: ${PROYECTO:?Falta PROYECTO en el .env}
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMINIO: ${DOMINIO:?Falta DOMINIO en el .env}
+      API_DESTINO: ${API_DESTINO:-api:8000}
+      WEB_DESTINO: ${WEB_DESTINO:-web:3000}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./sitios:/etc/caddy/sitios:ro
+      - caddy_datos:/data
+      - caddy_config:/config
+    networks: [red]
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    # Sin `ports`: la base no se publica fuera de la red de Docker.
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?Falta POSTGRES_DB en el .env}
+      POSTGRES_USER: ${POSTGRES_USER:?Falta POSTGRES_USER en el .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Falta POSTGRES_PASSWORD en el .env}
+    volumes:
+      - db_datos:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    networks: [red]
+
+  respaldos:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    entrypoint: ["/bin/sh", "/respaldar.sh"]
+    environment:
+      PGHOST: db
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      RESPALDO_PREFIJO: ${PROYECTO}
+      RESPALDO_RETENCION_DIAS: ${RESPALDO_RETENCION_DIAS:-14}
+      RESPALDO_INTERVALO_HORAS: ${RESPALDO_INTERVALO_HORAS:-24}
+    volumes:
+      - ./respaldos/respaldar.sh:/respaldar.sh:ro
+      - ${RESPALDO_CARPETA:-./copias}:/respaldos
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [red]
+
+volumes:
+  caddy_datos:
+  caddy_config:
+  db_datos:
+
+networks:
+  red:

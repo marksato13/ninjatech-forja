@@ -27,7 +27,8 @@ hueco. Ese hueco se arregla en la plantilla, no en la copia del cliente.
 ```
 ninjatech-plantillas/
 ├── plantillas/
-│   └── landing-corporativo/     Plantilla 01: landing + sitio corporativo
+│   ├── landing-corporativo/     Plantilla 01: landing + sitio corporativo
+│   └── despliegue/              Kit de despliegue: Caddy, PostgreSQL, respaldos y CD
 ├── paquetes/
 │   ├── tokens/                  Tokens de diseño (el punto de intercambio visual)
 │   └── ui/                      Componentes compartidos entre plantillas
@@ -62,6 +63,7 @@ pnpm --filter landing-corporativo dev
 | Plantilla | Estado |
 |---|---|
 | `landing-corporativo` | Andamiaje. Pendiente el sistema de diseño. |
+| `despliegue` | Scripts probados en el CI. Falta el primer uso en un servidor. Sacado del portal de NinjaSec (T-32, paso 1). |
 
 El sistema de diseño se extrae de sitios de referencia con el método descrito en
 [`docs/ingenieria-inversa/METODO.md`](docs/ingenieria-inversa/METODO.md).

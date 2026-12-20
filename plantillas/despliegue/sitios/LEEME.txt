@@ -1,0 +1,1 @@
+# Un archivo <nombre>.caddy por sitio extra. Estos archivos no se versionan.
