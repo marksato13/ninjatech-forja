@@ -39,8 +39,10 @@
 set -euo pipefail
 
 if [ $# -ge 1 ] && [ -n "$1" ]; then
+    set -a
     # shellcheck disable=SC1090
-    set -a; . "$1"; set +a
+    . "$1"
+    set +a
 fi
 
 : "${PROYECTO:?Falta PROYECTO}"
