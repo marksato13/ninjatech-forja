@@ -3,58 +3,52 @@
 Donde se fabrican los sistemas. Si el Dojo es donde se entrena, la Forja es
 donde se hace lo que se entrega.
 
-Sistemas base reutilizables para proyectos de cliente. Cada plantilla se entrega
-lista para producción y se adapta a un cliente nuevo **sin tocar el código**.
+Forja reúne puntos de partida para proyectos de cliente. Antes de adoptar una
+plantilla, revisa [qué existe, cómo probarlo y cómo volver a la versión anterior](docs/ACEPTACION.md).
+Cada proyecto decide por separado si acepta el resultado y cuándo lo publica.
 
-> **La arquitectura no se decide aquí.** Antes de construir una plantilla nueva
-> se lee [`ninjatech-arquitectura`](https://github.com/marksato13/ninjatech-arquitectura):
-> qué tipo de sistema es, qué arquitectura le toca y, sobre todo, cuál **no**.
+Antes de crear una plantilla, define el [tipo de sistema](https://github.com/marksato13/ninjatech-arquitectura/tree/main/02-ARQUITECTURAS),
+el recorrido del usuario y las decisiones de arquitectura que corresponden al proyecto.
 
-## La regla que rige todo este repositorio
+## Qué se puede adaptar
 
-Una plantilla nueva para un cliente nuevo se hace cambiando **dos cosas**:
+En `landing-corporativo`, empieza por el contenido y comprueba el resultado en pantalla.
 
 | Archivo | Qué controla |
 |---|---|
-| `contenido/sitio.json` | Todo lo que el sitio **dice**: textos, secciones, servicios, contacto |
-| `paquetes/tokens` | Todo lo que el sitio **parece**: color, tipografía, espaciado, radios |
+| `contenido/sitio.json` | Textos, orden de secciones, servicios y contacto |
+| `app/globals.css` | Estilos básicos de la plantilla |
 
-Si para un cliente nuevo hay que editar un `.tsx`, es que la plantilla tiene un
-hueco. Ese hueco se arregla en la plantilla, no en la copia del cliente.
+Si hace falta cambiar código, distingue lo específico del cliente de las mejoras
+que otros proyectos podrían reutilizar. Los paquetes de tokens y UI están previstos.
 
 ## Estructura
 
 ```
-ninjatech-plantillas/
+ninjatech-forja/
 ├── plantillas/
 │   ├── landing-corporativo/     Plantilla 01: landing + sitio corporativo
 │   └── nucleo-servicios/        Plantilla 02: núcleo FastAPI (auth, multi-empresa, auditoría)
-├── paquetes/
-│   ├── tokens/                  Tokens de diseño (el punto de intercambio visual)
-│   └── ui/                      Componentes compartidos entre plantillas
 ├── docs/
+│   ├── ACEPTACION.md            Criterios de adopción y actualización
 │   ├── CATALOGO.md              Qué plantilla sirve para qué venta
 │   └── ingenieria-inversa/      Sistemas de diseño medidos de sitios de referencia
-└── .github/workflows/           CI: tipos, lint, build y accesibilidad
+└── .github/workflows/           CI de tipos, lint y compilación
 ```
 
 ## Stack
 
-Plantillas de interfaz:
-
-- **Next.js 15** (App Router) + **TypeScript** en modo estricto
+- **Next.js 16** (App Router) + **TypeScript** en modo estricto
 - **pnpm workspaces** para el monorepo
-- Contenido en JSON validado con **Zod**, de modo que un contenido mal escrito
-  falla en el *build*, no delante del cliente
-- Sin dependencias de UI pesadas: los componentes son propios y viven en
-  `paquetes/ui`
+- Contenido en JSON validado con **Zod** al compilar
+- Componentes de la portada en `app/page.tsx`
 
 Núcleo de servicios (T-11): **FastAPI** + PostgreSQL, gestionado con **uv**,
-fuera del workspace de pnpm. Detalle en su README.
+fuera del workspace de pnpm. Detalle en su [README](plantillas/nucleo-servicios/README.md).
 
 ## Requisitos
 
-- Node 24+ · pnpm 11+
+- Node 24+ · pnpm 11.3.0 según [package.json](package.json)
 
 ## Arranque
 
@@ -68,7 +62,7 @@ pnpm --filter landing-corporativo dev
 | Plantilla | Estado |
 |---|---|
 | `landing-corporativo` | Andamiaje. Pendiente el sistema de diseño. |
-| `nucleo-servicios` | Rebanada 1 de 6 hecha: identidad, MFA, RLS y auditoría. Ver su [README](plantillas/nucleo-servicios/README.md). |
+| `nucleo-servicios` | Rebanada 1 de 6: identidad, MFA, RLS y auditoría. Ver su [README](plantillas/nucleo-servicios/README.md). |
 
 El sistema de diseño se extrae de sitios de referencia con el método descrito en
 [`docs/ingenieria-inversa/METODO.md`](docs/ingenieria-inversa/METODO.md).
