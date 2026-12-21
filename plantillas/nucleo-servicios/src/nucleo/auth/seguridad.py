@@ -61,14 +61,18 @@ def uri_de_inscripcion(secreto: str, correo: str) -> str:
     return pyotp.TOTP(secreto).provisioning_uri(name=correo, issuer_name=configuracion().mfa_emisor)
 
 
+def reloj_totp() -> datetime:
+    """Hora con la que se evalúan los códigos. Las pruebas la sustituyen."""
+    return datetime.now(UTC)
+
+
 def verificar_codigo_mfa(secreto: str, codigo: str, ultimo_paso: int | None) -> int | None:
     """Devuelve el paso de tiempo usado si el código vale, o None.
 
     Acepta un paso de desfase y rechaza un código ya usado (paso <= último).
     """
     totp = pyotp.TOTP(secreto)
-    ahora = datetime.now(UTC)
-    paso_actual = totp.timecode(ahora)
+    paso_actual = totp.timecode(reloj_totp())
     for desfase in (0, -1, 1):
         paso = paso_actual + desfase
         if ultimo_paso is not None and paso <= ultimo_paso:

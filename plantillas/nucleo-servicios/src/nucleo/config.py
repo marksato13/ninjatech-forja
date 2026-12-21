@@ -24,6 +24,14 @@ class Configuracion(BaseSettings):
 
     # Duración absoluta de una sesión, tras la cual hay que volver a entrar (ASVS V7.3.2).
     sesion_horas_maximas: int = 12
+    # Inactividad: si no se refresca en este tiempo, la sesión muere (ASVS V7.3.1).
+    sesion_minutos_inactividad: int = 60
+    # Ventana tras reautenticarse en la que se permiten operaciones sensibles (V7.5.3).
+    reautenticacion_minutos: int = 5
+
+    # Freno contra fuerza bruta por cuenta (clave y código MFA juntos).
+    intentos_maximos: int = 5
+    minutos_de_bloqueo: int = 15
 
     # Clave Fernet (base64 de 32 bytes) para cifrar el secreto TOTP en la base.
     clave_cifrado_mfa: SecretStr

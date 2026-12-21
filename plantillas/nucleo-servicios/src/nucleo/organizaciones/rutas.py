@@ -8,7 +8,16 @@ from pydantic import BaseModel, EmailStr, Field, field_validator
 from sqlalchemy import func, select
 
 from nucleo.auditoria.servicio import registrar
-from nucleo.auth.guardia import NO_ENCONTRADO, Contexto, Identidad, Trabajo, requiere, requiere_plataforma
+from nucleo.auth.guardia import (
+    NO_ENCONTRADO,
+    REAUTENTICACION_REQUERIDA,
+    Contexto,
+    Identidad,
+    Trabajo,
+    reautenticacion_vigente,
+    requiere,
+    requiere_plataforma,
+)
 from nucleo.auth.roles import Permiso
 from nucleo.comun.documento import ruc_valido
 from nucleo.db import transaccion
@@ -70,6 +79,9 @@ class CambioDeRol(BaseModel):
 
 @plataforma.post("/organizaciones", response_model=OrganizacionCreada, status_code=status.HTTP_201_CREATED)
 def crear_organizacion(datos: NuevaOrganizacion, ident: Identidad = Depends(requiere_plataforma)) -> OrganizacionCreada:
+    # Nombrar al primer admin es asignar un rol: pide reautenticación reciente (V7.5.3).
+    if not reautenticacion_vigente(ident.reautenticada_en):
+        raise REAUTENTICACION_REQUERIDA
     organizacion_id = uuid4()
     # La transacción fija la empresa nueva: la membresía y la auditoría pasan por RLS como cualquier otra.
     with transaccion(organizacion=organizacion_id, usuario=ident.usuario_id) as db:
@@ -111,7 +123,9 @@ def listar_miembros(t: Trabajo = Depends(requiere(Permiso.MIEMBRO_LEER))) -> lis
 
 
 @miembros.post("", response_model=MiembroCreado, status_code=status.HTTP_201_CREATED)
-def invitar(datos: Invitacion, t: Trabajo = Depends(requiere(Permiso.MIEMBRO_INVITAR))) -> MiembroCreado:
+def invitar(
+    datos: Invitacion, t: Trabajo = Depends(requiere(Permiso.MIEMBRO_INVITAR, reautenticacion=True))
+) -> MiembroCreado:
     org = t.contexto.organizacion_id
     usuario, token = usuario_por_invitacion(t.db, datos.correo, datos.nombre)
     ya = t.db.scalar(select(Membresia.id).where(Membresia.organization_id == org, Membresia.usuario_id == usuario.id))
@@ -165,7 +179,9 @@ def _no_a_si_mismo(ctx: Contexto, m: Membresia) -> None:
 
 @miembros.patch("/{membresia_id}/rol", response_model=Miembro)
 def cambiar_rol(
-    membresia_id: UUID, datos: CambioDeRol, t: Trabajo = Depends(requiere(Permiso.MIEMBRO_CAMBIAR_ROL))
+    membresia_id: UUID,
+    datos: CambioDeRol,
+    t: Trabajo = Depends(requiere(Permiso.MIEMBRO_CAMBIAR_ROL, reautenticacion=True)),
 ) -> Miembro:
     m = _membresia_de_mi_empresa(t, membresia_id)
     _no_a_si_mismo(t.contexto, m)
@@ -187,7 +203,9 @@ def cambiar_rol(
 
 
 @miembros.post("/{membresia_id}/desactivar", response_model=Miembro)
-def desactivar(membresia_id: UUID, t: Trabajo = Depends(requiere(Permiso.MIEMBRO_DESACTIVAR))) -> Miembro:
+def desactivar(
+    membresia_id: UUID, t: Trabajo = Depends(requiere(Permiso.MIEMBRO_DESACTIVAR, reautenticacion=True))
+) -> Miembro:
     """Rige en la petición siguiente del afectado: la guardia lee la membresía cada vez."""
     m = _membresia_de_mi_empresa(t, membresia_id)
     _no_a_si_mismo(t.contexto, m)

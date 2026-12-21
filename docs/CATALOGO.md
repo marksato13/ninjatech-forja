@@ -24,7 +24,7 @@ dice una, conviene confirmar cuál de estas quiere decir.
 | # | Plantilla | Demanda | Ticket | Estado |
 |---|---|---|---|---|
 | 01 | Landing + corporativo | Altísima | Bajo-medio | En curso |
-| 02 | Núcleo sobre el backend FastAPI existente (auth, multi-tenant, colas), según T-11 del 19 dic 2026 | Base de todo | — | En curso: rebanada 1 de 6 |
+| 02 | Núcleo sobre el backend FastAPI existente (auth, multi-tenant, colas), según T-11 del 19 dic 2026 | Base de todo | — | En curso: rebanadas 1 y 2 de 6 |
 | 03 | Facturación electrónica SUNAT | Alta, obligatoria por ley | Medio-alto | Pendiente |
 | 04 | Portal del cliente | Media-alta | Medio-alto | Pendiente |
 | 05 | Reservas y citas | Alta | Medio | Pendiente |

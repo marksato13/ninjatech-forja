@@ -30,6 +30,9 @@ class Usuario(Base):
     clave_hash: Mapped[str | None] = mapped_column(Text)
     mfa_secreto_cifrado: Mapped[str | None] = mapped_column(Text)
     mfa_ultimo_paso: Mapped[int | None] = mapped_column(Integer)
+    mfa_secreto_pendiente: Mapped[str | None] = mapped_column(Text)
+    intentos_fallidos: Mapped[int] = mapped_column(Integer, default=0)
+    bloqueado_hasta: Mapped[datetime | None]
     rol_plataforma: Mapped[str | None] = mapped_column(String(40))
     estado: Mapped[str] = mapped_column(String(20))
     activacion_hash: Mapped[str | None] = mapped_column(String(64))
@@ -54,6 +57,17 @@ class SesionUsuario(Base):
     creada_en: Mapped[datetime] = mapped_column(server_default=func.now())
     vence_en: Mapped[datetime]
     revocada_en: Mapped[datetime | None]
+    ultima_actividad: Mapped[datetime] = mapped_column(server_default=func.now())
+    reautenticada_en: Mapped[datetime | None]
+
+
+class TokenRefresco(Base):
+    __tablename__ = "tokens_refresco"
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    sesion_id: Mapped[UUID] = mapped_column(ForeignKey("sesiones.id"))
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True)
+    creado_en: Mapped[datetime] = mapped_column(server_default=func.now())
+    usado_en: Mapped[datetime | None]
 
 
 class Cliente(Base):

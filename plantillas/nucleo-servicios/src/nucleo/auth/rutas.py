@@ -5,7 +5,7 @@ La clave sola nunca entrega un token de acceso: entrega un token de
 preautenticación que solo sirve para inscribir o verificar el segundo factor.
 """
 
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
@@ -16,6 +16,7 @@ from sqlalchemy import func, select, update
 from nucleo.auditoria.bitacora import registrar_evento
 from nucleo.auth import seguridad
 from nucleo.auth.guardia import NO_AUTENTICADO, Identidad, identidad
+from nucleo.auth.servicio import abrir_sesion, anotar_exito, anotar_fallo, bloqueado, verificar_codigo_y_anotar
 from nucleo.comun.peticion import datos_de_peticion
 from nucleo.config import configuracion
 from nucleo.db import transaccion
@@ -25,6 +26,7 @@ router = APIRouter(prefix="/auth", tags=["autenticación"])
 _portador = HTTPBearer(auto_error=False)
 
 CREDENCIALES_INCORRECTAS = HTTPException(status.HTTP_401_UNAUTHORIZED, "Correo o clave incorrectos")
+DEMASIADOS_INTENTOS = HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, "Demasiados intentos. Espere y vuelva a probar.")
 
 
 class Entrada(BaseModel):
@@ -48,6 +50,8 @@ class CodigoMfa(BaseModel):
 
 class TokenAcceso(BaseModel):
     token_acceso: str
+    # Opaco, de un solo uso. Lo guarda el BFF, nunca el JavaScript del navegador (V10.1.1).
+    token_refresco: str
     tipo: str = "bearer"
     expira_en_segundos: int
 
@@ -82,17 +86,31 @@ def _usuario_preautenticado(credenciales: HTTPAuthorizationCredentials | None = 
 def entrar(datos: Entrada, request: Request) -> RespuestaEntrada:
     peticion = datos_de_peticion(request)
     with transaccion() as db:
-        usuario = db.scalar(select(Usuario).where(func.lower(Usuario.correo) == datos.correo.lower()))
-    # Mismo mensaje y mismo costo para correo inexistente, clave mala o cuenta no activa.
-    clave_ok = seguridad.verificar_clave(usuario.clave_hash if usuario else None, datos.clave)
-    if usuario is None or not clave_ok or usuario.estado != "activo":
-        registrar_evento("entrada_clave", "fallido", peticion, usuario_id=usuario.id if usuario else None)
+        usuario = db.scalar(select(Usuario).where(func.lower(Usuario.correo) == datos.correo.lower()).with_for_update())
+        # Mismo mensaje y mismo costo para correo inexistente, clave mala, cuenta no
+        # activa o cuenta frenada: no se revela cuál de las cuatro es.
+        clave_ok = seguridad.verificar_clave(usuario.clave_hash if usuario else None, datos.clave)
+        frenada = usuario is not None and bloqueado(usuario)
+        valido = usuario is not None and clave_ok and usuario.estado == "activo" and not frenada
+        # La clave correcta no limpia el contador: solo lo limpia completar la MFA.
+        # Si no, se podría intercalar entradas con clave para seguir probando códigos.
+        if usuario is not None and not frenada and not valido:
+            anotar_fallo(usuario)
+        usuario_id = usuario.id if usuario else None
+        mfa_confirmada = valido and usuario.mfa_secreto_cifrado is not None and usuario.mfa_ultimo_paso is not None
+    if not valido:
+        registrar_evento(
+            "entrada_clave",
+            "negado" if frenada else "fallido",
+            peticion,
+            usuario_id=usuario_id,
+            detalle={"frenada": frenada},
+        )
         raise CREDENCIALES_INCORRECTAS
-    registrar_evento("entrada_clave", "exitoso", peticion, usuario_id=usuario.id, detalle={"factor": "clave"})
-    mfa_confirmada = usuario.mfa_secreto_cifrado is not None and usuario.mfa_ultimo_paso is not None
+    registrar_evento("entrada_clave", "exitoso", peticion, usuario_id=usuario_id, detalle={"factor": "clave"})
     return RespuestaEntrada(
         paso="verificar_mfa" if mfa_confirmada else "inscribir_mfa",
-        token_preautenticacion=seguridad.token_de_preautenticacion(usuario.id),
+        token_preautenticacion=seguridad.token_de_preautenticacion(usuario_id),
     )
 
 
@@ -117,29 +135,24 @@ def verificar_mfa(
     datos: CodigoMfa, request: Request, usuario_id: UUID = Depends(_usuario_preautenticado)
 ) -> TokenAcceso:
     peticion = datos_de_peticion(request)
-    cfg = configuracion()
     with transaccion(usuario=usuario_id) as db:
         usuario = db.get(Usuario, usuario_id, with_for_update=True)
         if usuario is None or usuario.estado != "activo" or usuario.mfa_secreto_cifrado is None:
             raise NO_AUTENTICADO
-        secreto = seguridad.descifrar_secreto(usuario.mfa_secreto_cifrado)
-        paso = seguridad.verificar_codigo_mfa(secreto, datos.codigo, usuario.mfa_ultimo_paso)
-        if paso is not None:
-            usuario.mfa_ultimo_paso = paso
-            sesion = SesionUsuario(
-                usuario_id=usuario_id,
-                vence_en=datetime.now(UTC) + timedelta(hours=cfg.sesion_horas_maximas),
-            )
-            db.add(sesion)
-            db.flush()
-            sesion_id = sesion.id
-    if paso is None:
+        frenada = bloqueado(usuario)
+        valido = not frenada and verificar_codigo_y_anotar(usuario, datos.codigo)
+        if valido:
+            anotar_exito(usuario)
+            _, acceso, refresco = abrir_sesion(db, usuario_id)
+    if frenada:
+        registrar_evento("entrada_mfa", "negado", peticion, usuario_id=usuario_id, detalle={"frenada": True})
+        raise DEMASIADOS_INTENTOS
+    if not valido:
         registrar_evento("entrada_mfa", "fallido", peticion, usuario_id=usuario_id, detalle={"factor": "totp"})
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Código incorrecto")
     registrar_evento("entrada_mfa", "exitoso", peticion, usuario_id=usuario_id, detalle={"factor": "totp"})
     return TokenAcceso(
-        token_acceso=seguridad.token_de_acceso(usuario_id, sesion_id),
-        expira_en_segundos=cfg.jwt_minutos_acceso * 60,
+        token_acceso=acceso, token_refresco=refresco, expira_en_segundos=configuracion().jwt_minutos_acceso * 60
     )
 
 

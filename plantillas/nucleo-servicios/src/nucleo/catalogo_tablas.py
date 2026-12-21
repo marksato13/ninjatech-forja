@@ -21,6 +21,7 @@ TABLAS_GLOBALES: frozenset[str] = frozenset(
         "organizaciones",
         "usuarios",
         "sesiones",
+        "tokens_refresco",
         "bitacora_seguridad",
         "alembic_version",
     }

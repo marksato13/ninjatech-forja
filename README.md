@@ -62,7 +62,7 @@ pnpm --filter landing-corporativo dev
 | Plantilla | Estado |
 |---|---|
 | `landing-corporativo` | Andamiaje. Pendiente el sistema de diseño. |
-| `nucleo-servicios` | Rebanada 1 de 6: identidad, MFA, RLS y auditoría. Ver su [README](plantillas/nucleo-servicios/README.md). |
+| `nucleo-servicios` | Rebanadas 1 y 2 de 6: identidad, MFA, RLS, auditoría y sesión completa. Ver su [README](plantillas/nucleo-servicios/README.md). |
 
 El sistema de diseño se extrae de sitios de referencia con el método descrito en
 [`docs/ingenieria-inversa/METODO.md`](docs/ingenieria-inversa/METODO.md).

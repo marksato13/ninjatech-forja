@@ -46,11 +46,11 @@ def test_mismo_error_para_correo_inexistente_y_clave_mala(cliente_http, nueva_em
 
 
 def test_codigo_mfa_no_se_reusa(cliente_http, sesiones, nueva_empresa):
-    _, _, correo = nueva_empresa()
-    usado = f"{sesiones.ultimo_paso[correo]}"
-    import pyotp
+    from conftest import RELOJ
 
-    codigo = pyotp.TOTP(sesiones.secretos[correo]).generate_otp(int(usado))
+    _, _, correo = nueva_empresa()
+    # El último código usado es el del paso actual del reloj (la reautenticación).
+    codigo = RELOJ.codigo_actual(sesiones.secretos[correo])
     pre = cliente_http.post("/auth/entrar", json={"correo": correo, "clave": CLAVE}).json()["token_preautenticacion"]
     r = cliente_http.post("/auth/mfa/verificar", headers=cabeceras(pre), json={"codigo": codigo})
     assert r.status_code == 401
@@ -243,7 +243,16 @@ def test_auditoria_de_otra_empresa_no_se_ve(cliente_http, nueva_empresa):
 
 # ---- Cada ruta protegida declara su control -----------------------------
 
-PUBLICAS = {"/auth/entrar", "/auth/activar", "/auth/mfa/inscribir", "/auth/mfa/verificar", "/salud"}
+PUBLICAS = {"/auth/entrar", "/auth/activar", "/auth/mfa/inscribir", "/auth/mfa/verificar", "/auth/refrescar", "/salud"}
+
+
+def _rutas_api(rutas):
+    """Recorre también los routers incluidos, que esta versión de FastAPI guarda aparte."""
+    for ruta in rutas:
+        if isinstance(ruta, APIRoute):
+            yield ruta
+        elif hasattr(ruta, "original_router"):
+            yield from _rutas_api(ruta.original_router.routes)
 
 
 def _llamadas(dependant):
@@ -255,8 +264,11 @@ def _llamadas(dependant):
 def test_toda_ruta_protegida_declara_permiso_o_identidad():
     from nucleo.auth.guardia import identidad, requiere_plataforma
 
-    for ruta in app.routes:
-        if not isinstance(ruta, APIRoute) or ruta.path in PUBLICAS:
+    rutas = list(_rutas_api(app.routes))
+    # Si el recorrido deja de ver los routers, la prueba no comprobaría nada.
+    assert len(rutas) >= 20, f"Solo se encontraron {len(rutas)} rutas"
+    for ruta in rutas:
+        if ruta.path in PUBLICAS:
             continue
         llamadas = list(_llamadas(ruta.dependant))
         con_permiso = any(hasattr(c, "permiso") for c in llamadas)
@@ -265,3 +277,7 @@ def test_toda_ruta_protegida_declara_permiso_o_identidad():
         )
         if ruta.path.startswith(("/clientes", "/miembros", "/auditoria")):
             assert con_permiso, f"{ruta.path} es de empresa y no declara permiso"
+        if ruta.path.startswith("/miembros") and ruta.methods & {"POST", "PATCH"}:
+            assert any(getattr(c, "reautenticacion", False) for c in llamadas), (
+                f"{ruta.methods} {ruta.path} cambia miembros sin pedir reautenticación"
+            )
