@@ -1,0 +1,81 @@
+{
+  "ejemplo": true,
+  "diseno": "carta",
+  "persona": {
+    "nombre": "Elena Quispe",
+    "profesion": "Psicóloga",
+    "especialidad": "Personas adultas y parejas",
+    "ciudad": "Lima",
+    "colegiatura": "Colegio de Psicólogos del Perú, n.º 00000"
+  },
+  "presentacion": {
+    "titular": "Pedir ayuda no exige tener claro qué le pasa.",
+    "parrafos": [
+      "Trabajo con personas adultas que sienten que algo dejó de funcionar: el sueño, una relación, las ganas de hacer lo de siempre.",
+      "En la primera sesión conversamos sobre lo que le trae y le explico cómo trabajaría. Con eso decide si quiere seguir.",
+      "Lo que me cuenta queda entre nosotros, con las excepciones que marca la ley. Se las explico antes de empezar."
+    ]
+  },
+  "servicios": {
+    "titulo": "En qué puedo acompañarle",
+    "elementos": [
+      {
+        "titulo": "Ansiedad y preocupación constante",
+        "descripcion": "Cuando la cabeza no para, cuesta dormir o el cuerpo está siempre en alerta."
+      },
+      {
+        "titulo": "Duelo y separaciones",
+        "descripcion": "Después de una pérdida, sin plazos sobre cuánto debería durar."
+      },
+      {
+        "titulo": "Conflictos de pareja",
+        "descripcion": "Sesiones con las dos personas para hablar de lo que en casa termina en discusión."
+      },
+      {
+        "titulo": "Cambios de etapa",
+        "descripcion": "Un trabajo nuevo, una mudanza, la llegada de un hijo o la jubilación."
+      }
+    ]
+  },
+  "formacion": [
+    {
+      "titulo": "Licenciatura en Psicología",
+      "institucion": "Universidad de ejemplo",
+      "anio": 2014
+    },
+    {
+      "titulo": "Maestría en terapia de pareja",
+      "institucion": "Instituto de ejemplo",
+      "anio": 2018
+    }
+  ],
+  "preguntas": [
+    {
+      "pregunta": "¿Cuánto dura una sesión?",
+      "respuesta": "Cincuenta minutos. La primera puede extenderse un poco más."
+    },
+    {
+      "pregunta": "¿Atiende por videollamada?",
+      "respuesta": "Sí. Hace falta un lugar donde pueda hablar sin que le escuchen."
+    },
+    {
+      "pregunta": "¿Y si necesito medicación?",
+      "respuesta": "La receta un médico psiquiatra. Si hace falta, le explico por qué y coordinamos."
+    },
+    {
+      "pregunta": "¿Qué hago en una emergencia?",
+      "respuesta": "Esta página no atiende emergencias. Acuda al servicio de urgencias más cercano."
+    }
+  ],
+  "contacto": {
+    "invitacion": "Escríbame solo su nombre y el horario que le conviene. No hace falta contar el motivo.",
+    "correo": "hola@ejemplo.test",
+    "whatsapp": "+51 900 000 000",
+    "atencion": "Lunes a viernes, de 9:00 a 19:00"
+  },
+  "redes": [],
+  "seo": {
+    "descripcion": "Ejemplo de portafolio para una psicóloga: cómo trabaja, en qué acompaña y cómo pedir una cita.",
+    "url": "https://ejemplo.test"
+  }
+}

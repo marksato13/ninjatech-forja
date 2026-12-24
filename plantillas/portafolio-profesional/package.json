@@ -1,0 +1,29 @@
+{
+  "name": "portafolio-profesional",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Plantilla 07: portafolio de una persona, editable por ella misma",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "galeria": "node scripts/galeria.ts",
+    "typecheck": "tsc --noEmit",
+    "lint:check": "eslint .",
+    "test": "node --test \"contenido/*.prueba.ts\""
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^10.17.0",
+    "eslint-config-next": "^16.5.3",
+    "typescript": "~5.9.3"
+  }
+}

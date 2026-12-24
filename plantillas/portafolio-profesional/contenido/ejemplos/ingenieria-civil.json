@@ -1,0 +1,141 @@
+{
+  "ejemplo": true,
+  "diseno": "ficha",
+  "persona": {
+    "nombre": "Marco Huamán",
+    "profesion": "Ingeniero civil",
+    "especialidad": "Estructuras y obras hidráulicas",
+    "ciudad": "Arequipa",
+    "colegiatura": "Colegio de Ingenieros del Perú, n.º 000000"
+  },
+  "presentacion": {
+    "titular": "Calculo, superviso y firmo estructuras que se pueden construir.",
+    "parrafos": [
+      "Trabajo entre el gabinete y la obra. Reviso que el plano se pueda ejecutar con los equipos y el suelo que hay.",
+      "Entrego memoria de cálculo, planos y metrados que coinciden entre sí."
+    ]
+  },
+  "servicios": {
+    "titulo": "Qué puedo asumir",
+    "elementos": [
+      {
+        "titulo": "Diseño estructural",
+        "descripcion": "Concreto armado y acero, con memoria de cálculo y planos de detalle."
+      },
+      {
+        "titulo": "Supervisión de obra",
+        "descripcion": "Control de calidad, valorizaciones y cuaderno de obra."
+      },
+      {
+        "titulo": "Evaluación de estructuras existentes",
+        "descripcion": "Inspección, ensayos y propuesta de reforzamiento."
+      },
+      {
+        "titulo": "Expediente técnico",
+        "descripcion": "Metrados, presupuesto y programación para licitar o ejecutar."
+      }
+    ]
+  },
+  "trabajos": {
+    "titulo": "Obras y proyectos",
+    "elementos": [
+      {
+        "titulo": "Puente vehicular de dos tramos",
+        "anio": 2024,
+        "lugar": "Valle de ejemplo",
+        "funcion": "Diseño estructural",
+        "estado": "Terminado",
+        "resumen": "Reemplazo de un puente angosto. Se dejó un solo apoyo en el cauce para no estrechar el río.",
+        "datos": [
+          {
+            "nombre": "Longitud",
+            "valor": "48 m"
+          },
+          {
+            "nombre": "Material",
+            "valor": "Concreto armado"
+          },
+          {
+            "nombre": "Equipo",
+            "valor": "4 personas"
+          }
+        ],
+        "imagen": "/ejemplos/puente.svg",
+        "descripcionImagen": "Alzado de un puente de dos tramos con un apoyo central sobre el río"
+      },
+      {
+        "titulo": "Muro de contención en ladera",
+        "anio": 2022,
+        "lugar": "Ladera de ejemplo",
+        "funcion": "Supervisión",
+        "estado": "Terminado",
+        "resumen": "El drenaje se cambió en obra al aparecer agua a media altura. Quedó registrado en el cuaderno.",
+        "datos": [
+          {
+            "nombre": "Altura",
+            "valor": "6 m"
+          },
+          {
+            "nombre": "Longitud",
+            "valor": "85 m"
+          }
+        ],
+        "imagen": "/ejemplos/muro.svg",
+        "descripcionImagen": "Corte de un muro de contención con su zapata, el relleno y el drenaje"
+      },
+      {
+        "titulo": "Reservorio apoyado",
+        "anio": 2026,
+        "lugar": "Distrito de ejemplo",
+        "funcion": "Diseño estructural",
+        "estado": "En curso",
+        "resumen": "Diseño sismorresistente para abastecer a una zona sin presión durante el día.",
+        "datos": [
+          {
+            "nombre": "Volumen",
+            "valor": "400 m³"
+          },
+          {
+            "nombre": "Diámetro",
+            "valor": "12 m"
+          }
+        ],
+        "imagen": "/ejemplos/reservorio.svg",
+        "descripcionImagen": "Corte de un reservorio circular con cúpula y nivel de agua"
+      }
+    ]
+  },
+  "formacion": [
+    {
+      "titulo": "Ingeniería Civil",
+      "institucion": "Universidad de ejemplo",
+      "anio": 2013
+    },
+    {
+      "titulo": "Maestría en estructuras",
+      "institucion": "Universidad de ejemplo",
+      "anio": 2017
+    }
+  ],
+  "preguntas": [
+    {
+      "pregunta": "¿Puede firmar un expediente que hizo otra persona?",
+      "respuesta": "Solo después de revisarlo completo y de poder responder por él."
+    },
+    {
+      "pregunta": "¿Trabaja fuera de Arequipa?",
+      "respuesta": "Sí. Las visitas a obra se acuerdan antes de empezar y constan en la propuesta."
+    }
+  ],
+  "contacto": {
+    "invitacion": "Envíeme la ubicación, lo que quiere construir y los planos que ya tenga.",
+    "correo": "hola@ejemplo.test",
+    "whatsapp": "+51 900 000 000",
+    "atencion": "Lunes a sábado, de 8:00 a 18:00"
+  },
+  "redes": [],
+  "seo": {
+    "descripcion": "Ejemplo de portafolio para un ingeniero civil: obras con su función, su estado y sus datos.",
+    "url": "https://ejemplo.test"
+  }
+}

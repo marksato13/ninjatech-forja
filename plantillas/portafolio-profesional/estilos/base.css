@@ -1,0 +1,162 @@
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+html {
+  color: var(--tinta);
+  background: var(--fondo);
+  font: 1.0625rem/1.6 var(--fuente), system-ui, sans-serif;
+  scroll-padding-top: 1.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+}
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+  font-weight: 600;
+}
+p {
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+p + p {
+  margin-top: 1em;
+}
+a {
+  color: var(--acento);
+  text-underline-offset: 0.2em;
+  transition: text-decoration-thickness 120ms;
+}
+@media (hover: hover) {
+  a:hover {
+    text-decoration-thickness: 3px;
+  }
+}
+:focus-visible {
+  outline: 3px solid var(--acento);
+  outline-offset: 3px;
+}
+main:focus {
+  outline: none;
+}
+.saltar {
+  position: absolute;
+  left: -100vw;
+}
+.saltar:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 1;
+  padding: 0.75rem 1rem;
+  background: var(--fondo);
+}
+.aviso {
+  max-width: none;
+  padding: 0.5rem var(--margen);
+  color: var(--fondo);
+  background: var(--tinta);
+  font-size: 0.875rem;
+}
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+:root {
+  --margen: clamp(1.25rem, 5vw, 5rem);
+  --seccion: clamp(3.5rem, 8vw, 7rem);
+}
+.imagen {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.foto {
+  display: block;
+  width: 9rem;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  margin-bottom: 1.5rem;
+}
+.oficio span {
+  display: block;
+}
+.datos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(7rem, 100%), 1fr));
+  gap: 0.75rem 1.5rem;
+  margin-top: 1.5rem;
+}
+.datos dt {
+  color: var(--suave);
+  font-size: 0.875rem;
+}
+.vias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  align-items: center;
+}
+.vias a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+.vias .principal {
+  padding: 0.5rem 1.25rem;
+  color: var(--fondo);
+  background: var(--acento);
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform 120ms;
+}
+.vias .principal:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) {
+  .vias .principal:hover {
+    text-decoration: underline;
+  }
+}
+summary {
+  min-height: 44px;
+  padding: 0.75rem 0;
+  cursor: pointer;
+}
+details > p {
+  padding-bottom: 1.25rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+@media print {
+  .saltar,
+  .aviso {
+    display: none;
+  }
+}
