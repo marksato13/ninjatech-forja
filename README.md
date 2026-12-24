@@ -55,6 +55,8 @@ pnpm --filter landing-corporativo dev
 
 ## Estado
 
+Qué está en curso y qué sigue: [PLAN.md](PLAN.md).
+
 | Plantilla | Estado |
 |---|---|
 | `landing-corporativo` | Andamiaje. Pendiente el sistema de diseño. |

@@ -1,0 +1,42 @@
+# Plan · NinjaTech Forja
+
+Actualizado el 24 de diciembre de 2026.
+
+**Estado:** cinco PR abiertos con el CI en verde. La landing tiene andamiaje y falta su sistema de diseño.
+
+## Ahora
+
+| ID | Tarea | Responsable | Estado | Hecho cuando |
+|---|---|---|---|---|
+| T-01 | Referencias visuales ([#2](https://github.com/marksato13/ninjatech-forja/pull/2)) | Mark | EN CURSO | Mark acepta la dirección y el PR se fusiona |
+| T-32 | Kit de despliegue ([#4](https://github.com/marksato13/ninjatech-forja/pull/4)) | Claude | EN CURSO | Un portal independiente arranca con datos ficticios |
+| T-14 | Núcleo de servicios ([#1](https://github.com/marksato13/ninjatech-forja/pull/1) y [#6](https://github.com/marksato13/ninjatech-forja/pull/6)) | Claude | EN CURSO | Un proyecto lo adopta y pasan sus pruebas |
+| T-25 | Facturación por OSE ([#3](https://github.com/marksato13/ninjatech-forja/pull/3)) | Claude | EN CURSO | Se prueban emisión, rechazo y reintento con el OSE elegido |
+
+## Después
+
+- T-02 · Medir las referencias.
+- T-03 y T-04 · Redactar y aprobar el sistema de diseño.
+- T-05 · Convertirlo en variables de color, tipografía, espacio y movimiento.
+- T-06 · Terminar la interfaz de `landing-corporativo`.
+
+## Decisiones pendientes
+
+- Mark: aceptar las referencias (T-01) y elegir el OSE (T-25).
+- Mark: decidir si la landing vive aquí o en [`ninjatech-base-web-corporativa`](https://github.com/marksato13/ninjatech-base-web-corporativa). Hoy está en los dos.
+
+## Hecho
+
+- Andamiaje de la landing con contenido validado y CI. Criterios de adopción en [ACEPTACION.md](docs/ACEPTACION.md).
+
+## Dónde está el detalle
+
+- Identificadores y dependencias: [tablero de arquitectura](https://github.com/marksato13/ninjatech-arquitectura/blob/main/05-TABLERO/TAREAS.md).
+- Qué plantilla sirve para qué: [CATALOGO.md](docs/CATALOGO.md).
+
+## Cómo se mantiene
+
+- Estados: `PENDIENTE`, `EN CURSO`, `BLOQUEADA` y `HECHA`. Una tarea bloqueada dice qué la bloquea.
+- Un identificador no se reutiliza ni se renumera.
+- Nada pasa a `HECHA` sin un enlace a su prueba o a su PR.
+- El PR que cambia el estado de una tarea actualiza esta página.
