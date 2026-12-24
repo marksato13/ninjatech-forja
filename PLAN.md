@@ -18,6 +18,7 @@ Actualizado el 24 de diciembre de 2026.
 
 ## Hecho
 
+- Plantilla `portafolio-profesional`: un contenido, seis diseños y formulario de edición. Falta probarla con una persona real.
 - La landing vive solo aquí. Mark archivó los siete repositorios `ninjatech-base-*` el 24 de diciembre de 2026.
 - Landing para buscadores: `robots.txt`, `sitemap.xml`, datos de la empresa y validación del RUC, rescatados de `ninjatech-base-web-corporativa` ([#13](https://github.com/marksato13/ninjatech-forja/pull/13)).
 - T-06 · Interfaz de `landing-corporativo` ([#11](https://github.com/marksato13/ninjatech-forja/pull/11)). Falta el icono del sitio, que necesita el logotipo.

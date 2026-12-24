@@ -1,0 +1,88 @@
+/* Papel de oficina verdoso y una serif hecha para leer pantallas largas. */
+[data-diseno="carta"] {
+  --fondo: #eff4f1;
+  --tinta: #1c2f29;
+  --suave: #4a6058;
+  --acento: #1f6650;
+  --fuente: var(--f-carta);
+  font-size: 1.125rem;
+
+  .hoja {
+    max-width: 72rem;
+    margin: auto;
+    padding: var(--seccion) var(--margen);
+  }
+  .misiva {
+    max-width: 36rem;
+  }
+  h1 {
+    margin-bottom: 1.25em;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+  h2 {
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    font-weight: 500;
+  }
+  h3 {
+    font-size: 1.125rem;
+  }
+  .firma {
+    margin-top: 2em;
+    font-size: 1.5rem;
+    font-style: italic;
+  }
+  .firma span {
+    display: block;
+    color: var(--suave);
+    font-size: 0.9375rem;
+    font-style: normal;
+  }
+  main > :not(:first-child) {
+    max-width: 36rem;
+    margin-top: var(--seccion);
+  }
+  .servicios li + li,
+  .trabajos article + article {
+    margin-top: 1.5rem;
+  }
+  .servicios p,
+  .atencion {
+    color: var(--suave);
+  }
+  .trabajos .imagen {
+    margin-bottom: 1rem;
+  }
+  .contacto .vias,
+  aside .vias {
+    margin-top: 1rem;
+  }
+  aside {
+    display: none;
+  }
+  .principal {
+    border-radius: 2rem;
+  }
+
+  @media (min-width: 60rem) {
+    .hoja {
+      display: grid;
+      grid-template-columns: 1fr 17rem;
+      gap: 5rem;
+    }
+    aside {
+      display: block;
+      position: sticky;
+      top: 3rem;
+      align-self: start;
+      padding-left: 2rem;
+      border-left: 1px solid #b9cbc3;
+      font-size: 1rem;
+    }
+    aside strong {
+      display: block;
+    }
+  }
+}

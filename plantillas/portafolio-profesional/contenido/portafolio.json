@@ -1,0 +1,128 @@
+{
+  "ejemplo": true,
+  "diseno": "lamina",
+  "persona": {
+    "nombre": "Lucía Paredes",
+    "profesion": "Arquitecta",
+    "especialidad": "Vivienda y equipamiento",
+    "ciudad": "Cusco",
+    "colegiatura": "Colegio de Arquitectos del Perú, n.º 00000"
+  },
+  "presentacion": {
+    "titular": "Casas y edificios pequeños, dibujados con quien los va a usar.",
+    "parrafos": [
+      "Empiezo por el terreno: de dónde viene el sol, qué se oye y por dónde se llega.",
+      "Acompaño el proyecto hasta la obra, porque ahí se decide la mitad de los detalles."
+    ]
+  },
+  "servicios": {
+    "titulo": "Encargos que tomo",
+    "elementos": [
+      {
+        "titulo": "Vivienda nueva",
+        "descripcion": "Del terreno vacío a los planos para licencia y obra."
+      },
+      {
+        "titulo": "Ampliación y reforma",
+        "descripcion": "Levantamiento de lo que existe y propuesta por etapas."
+      },
+      {
+        "titulo": "Equipamiento pequeño",
+        "descripcion": "Bibliotecas, consultorios y locales comunales."
+      }
+    ]
+  },
+  "trabajos": {
+    "titulo": "Proyectos",
+    "elementos": [
+      {
+        "titulo": "Casa del patio",
+        "anio": 2025,
+        "lugar": "Valle de ejemplo",
+        "funcion": "Autora",
+        "estado": "Terminado",
+        "resumen": "Todas las habitaciones dan a un patio que guarda el calor del día. El corredor protege de la lluvia.",
+        "datos": [
+          {
+            "nombre": "Área",
+            "valor": "142 m²"
+          },
+          {
+            "nombre": "Encargo",
+            "valor": "Vivienda familiar"
+          }
+        ],
+        "imagen": "/ejemplos/casa-patio.svg",
+        "descripcionImagen": "Planta de una casa con habitaciones alrededor de un patio con un árbol"
+      },
+      {
+        "titulo": "Biblioteca comunal",
+        "anio": 2023,
+        "lugar": "Pueblo de ejemplo",
+        "funcion": "Coautora, equipo de tres",
+        "estado": "Terminado",
+        "resumen": "Una sala larga bajo una cubierta quebrada. La luz entra por el norte y no da en los libros.",
+        "datos": [
+          {
+            "nombre": "Área",
+            "valor": "210 m²"
+          },
+          {
+            "nombre": "Encargo",
+            "valor": "Municipio"
+          }
+        ],
+        "imagen": "/ejemplos/biblioteca.svg",
+        "descripcionImagen": "Corte de una biblioteca con cubierta en diente de sierra y estanterías"
+      },
+      {
+        "titulo": "Tres casas en pendiente",
+        "anio": 2026,
+        "lugar": "Ladera de ejemplo",
+        "funcion": "Autora",
+        "estado": "Proyecto sin construir",
+        "resumen": "Cada casa usa el techo de la anterior como terraza. Se pueden construir una por una.",
+        "datos": [
+          {
+            "nombre": "Área",
+            "valor": "96 m² cada una"
+          },
+          {
+            "nombre": "Encargo",
+            "valor": "Cooperativa"
+          }
+        ],
+        "imagen": "/ejemplos/ladera.svg",
+        "descripcionImagen": "Alzado de tres casas escalonadas en una ladera"
+      }
+    ]
+  },
+  "formacion": [
+    {
+      "titulo": "Arquitectura",
+      "institucion": "Universidad de ejemplo",
+      "anio": 2015
+    }
+  ],
+  "preguntas": [
+    {
+      "pregunta": "¿Se encarga de la licencia?",
+      "respuesta": "Preparo el expediente y lo acompaño. El plazo lo pone la municipalidad."
+    },
+    {
+      "pregunta": "¿Trabaja con mi maestro de obra?",
+      "respuesta": "Sí. Antes revisamos juntos los planos y acordamos las visitas."
+    }
+  ],
+  "contacto": {
+    "invitacion": "Cuénteme dónde está el terreno y quién va a vivir ahí.",
+    "correo": "hola@ejemplo.test",
+    "whatsapp": "+51 900 000 000",
+    "atencion": "Con cita previa"
+  },
+  "redes": [],
+  "seo": {
+    "descripcion": "Ejemplo de portafolio para una arquitecta: proyectos dibujados, con su autoría y su estado.",
+    "url": "https://ejemplo.test"
+  }
+}

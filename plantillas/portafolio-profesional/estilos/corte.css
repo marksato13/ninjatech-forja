@@ -1,0 +1,143 @@
+/* Gris de concreto y los tonos de un corte de suelo. El terreno sostiene la portada. */
+[data-diseno="corte"] {
+  --fondo: #e4e6e4;
+  --tinta: #23282b;
+  --suave: #4b5357;
+  --acento: #7a3f0c;
+  --fuente: var(--f-corte);
+  font-size: 1.1875rem;
+
+  .perfil {
+    padding-top: var(--seccion);
+  }
+  .identidad {
+    padding: 0 var(--margen);
+  }
+  h1 {
+    font-size: clamp(2.4rem, 11vw, 8.5rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 0.92;
+  }
+  .identidad .oficio {
+    margin-top: 1rem;
+  }
+  .titular {
+    margin-top: 1.5rem;
+    max-width: 30ch;
+    font-size: 1.5rem;
+    line-height: 1.3;
+  }
+  .perfil ol {
+    display: grid;
+    gap: 0.25rem;
+    padding: 2.5rem var(--margen) 1.5rem;
+  }
+  .perfil li a {
+    display: inline-flex;
+    gap: 0.75rem;
+    align-items: center;
+    min-height: 44px;
+    color: var(--tinta);
+    font-weight: 600;
+  }
+  .perfil li span {
+    font-size: 1.5rem;
+  }
+  .terreno {
+    display: block;
+    width: 100%;
+    height: clamp(7rem, 16vw, 13rem);
+  }
+  .estrato-1 {
+    fill: #b48a57;
+  }
+  .estrato-2 {
+    fill: #8a5a2c;
+  }
+  .estrato-3 {
+    fill: #4a3423;
+  }
+  .quien {
+    margin-top: -1px;
+    color: #ffffff;
+    background: #4a3423;
+  }
+  .quien a:not(.principal) {
+    color: inherit;
+  }
+  .quien .principal {
+    color: #4a3423;
+    background: #ffffff;
+  }
+  .quien :focus-visible {
+    outline-color: #ffffff;
+  }
+  .quien .vias {
+    margin-top: 1.5rem;
+  }
+  main > section:not(.perfil),
+  .contacto {
+    display: grid;
+    gap: 1.5rem 4rem;
+    padding: calc(var(--seccion) / 1.5) var(--margen);
+  }
+  h2 {
+    font-size: 2rem;
+    font-weight: 700;
+  }
+  h3 {
+    font-size: 1.5rem;
+  }
+  .trabajos article {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .trabajos .imagen {
+    background: #f3f4f3;
+  }
+  .trabajos p {
+    margin-top: 0.5rem;
+  }
+  .servicios li + li {
+    margin-top: 1.5rem;
+  }
+  .contacto {
+    border-top: 6px solid #8a5a2c;
+  }
+
+  @media (min-width: 56rem) {
+    .perfil ol {
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      gap: 0;
+      padding-bottom: 0;
+      margin-bottom: -1.25rem;
+    }
+    .perfil li {
+      padding: 0 1rem 5rem;
+      border-left: 4px solid var(--tinta);
+    }
+    .perfil li:nth-child(even) {
+      margin-top: 3rem;
+      padding-bottom: 2rem;
+    }
+    .perfil li a {
+      display: block;
+    }
+    .perfil li span {
+      display: block;
+      font-size: 2.5rem;
+      line-height: 1;
+    }
+    main > section:not(.perfil) {
+      grid-template-columns: 1fr 2fr;
+    }
+    .trabajos > h2 {
+      grid-area: 1 / 1;
+    }
+    .trabajos > article {
+      grid-column: 2;
+    }
+  }
+}

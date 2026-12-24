@@ -28,7 +28,8 @@ que otros proyectos podrían reutilizar. El paquete de UI está previsto.
 ```
 ninjatech-forja/
 ├── plantillas/
-│   └── landing-corporativo/     Plantilla 01: landing + sitio corporativo
+│   ├── landing-corporativo/     Plantilla 01: landing + sitio corporativo
+│   └── portafolio-profesional/  Plantilla 07: portafolio de una persona, seis diseños
 ├── paquetes/
 │   └── tokens/                  Variables del sistema de diseño y marca del cliente
 ├── docs/
@@ -64,6 +65,7 @@ Qué está en curso y qué sigue: [PLAN.md](PLAN.md).
 | Plantilla | Estado |
 |---|---|
 | `landing-corporativo` | Lista para adaptar a un cliente. Falta el icono del sitio. |
+| `portafolio-profesional` | [Seis diseños](plantillas/portafolio-profesional/README.md), con ejemplos de psicología, ingeniería civil y arquitectura. Falta probar la edición con un cliente. |
 
 El [sistema de diseño](docs/DESIGN.md) parte de medidas tomadas en sitios de
 referencia con [este método](docs/ingenieria-inversa/METODO.md).

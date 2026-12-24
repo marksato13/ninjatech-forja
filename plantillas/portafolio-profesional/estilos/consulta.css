@@ -1,0 +1,106 @@
+/* Celeste de consultorio y ladrillo. Lo primero que se toca es el motivo de la visita. */
+[data-diseno="consulta"] {
+  --fondo: #e3edf4;
+  --tinta: #12304a;
+  --suave: #40596e;
+  --acento: #96391d;
+  --fuente: var(--f-consulta);
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    padding: 1.5rem var(--margen);
+  }
+  .oficio span {
+    display: inline;
+  }
+  .oficio span::before {
+    content: ". ";
+  }
+  .apertura {
+    display: grid;
+    gap: 2.5rem;
+    padding: clamp(2rem, 6vw, 5rem) var(--margen) var(--seccion);
+  }
+  h1 {
+    max-width: 13ch;
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+  }
+  h2 {
+    font-size: 1.375rem;
+  }
+  .motivos {
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    background: #ffffff;
+    border-radius: 1.5rem;
+  }
+  .motivos summary {
+    font-size: clamp(1.125rem, 2vw, 1.375rem);
+    font-weight: 600;
+  }
+  .motivos details + details {
+    border-top: 1px solid #c3d3df;
+  }
+  .motivos h2 {
+    margin-bottom: 0.75rem;
+    color: var(--suave);
+    font-size: 1rem;
+    font-weight: 500;
+  }
+  .motivos .vias {
+    margin-top: 1.5rem;
+  }
+  .principal {
+    border-radius: 0.75rem;
+  }
+  main > section:not(.apertura) {
+    display: grid;
+    gap: 1.25rem 4rem;
+    padding: 0 var(--margen) var(--seccion);
+  }
+  .preguntas summary {
+    font-weight: 600;
+  }
+  .contacto {
+    padding: var(--seccion) var(--margen);
+    color: #ffffff;
+    background: var(--tinta);
+  }
+  .contacto h2 {
+    margin-bottom: 1rem;
+    font-size: clamp(2rem, 5vw, 3rem);
+  }
+  .contacto a:not(.principal) {
+    color: inherit;
+  }
+  .contacto .principal {
+    color: var(--tinta);
+    background: #ffffff;
+  }
+  .contacto :focus-visible {
+    outline-color: #ffffff;
+  }
+  .contacto .vias {
+    margin-top: 1.5rem;
+  }
+
+  @media (min-width: 56rem) {
+    .apertura {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+    main > section:not(.apertura) {
+      grid-template-columns: 1fr 2fr;
+    }
+    .trabajos > h2 {
+      grid-area: 1 / 1;
+    }
+    .trabajos > article {
+      grid-column: 2;
+    }
+  }
+}
