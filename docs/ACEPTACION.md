@@ -8,7 +8,7 @@ Un **consumidor** es el proyecto que incorpora una copia o instala una dependenc
 
 En la [revisión `d419931` de `main`](https://github.com/marksato13/ninjatech-forja/tree/d41993198de3b21072407917286acfafbf6aafc2), `landing-corporativo` incluye una [portada](../plantillas/landing-corporativo/app/page.tsx), [estilos básicos](../plantillas/landing-corporativo/app/globals.css) y [contenido de ejemplo](../plantillas/landing-corporativo/contenido/sitio.json). El [workspace](../pnpm-workspace.yaml) contempla `paquetes/*`. Después de esa revisión, [`paquetes/tokens`](../paquetes/tokens/) añade las variables del [sistema de diseño](DESIGN.md) y la landing ya las usa. El paquete compartido de UI sigue pendiente.
 
-Si el diseño de arquitectura menciona las bases A–G, úsalas para organizar carpetas. Son esquemas sin código funcional y quedan fuera de esta revisión de Forja.
+Para un tipo de sistema sin plantilla, organiza las carpetas con los [tipos A–G de arquitectura](https://github.com/marksato13/ninjatech-arquitectura/tree/main/02-ARQUITECTURAS). Son documentación sin código funcional y quedan fuera de esta revisión de Forja.
 
 Como antecedentes, al revisar el repositorio estaban en borrador [#1 · núcleo de servicios](https://github.com/marksato13/ninjatech-forja/pull/1) y [#3 · facturación](https://github.com/marksato13/ninjatech-forja/pull/3). Seguían abiertos [#2 · referencias visuales](https://github.com/marksato13/ninjatech-forja/pull/2) y [#4 · despliegue](https://github.com/marksato13/ninjatech-forja/pull/4). Verifica siempre qué se integró en la revisión que vas a usar.
 

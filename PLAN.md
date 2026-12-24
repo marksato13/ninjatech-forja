@@ -15,10 +15,10 @@ Actualizado el 24 de diciembre de 2026.
 ## Decisiones pendientes
 
 - Mark: elegir el OSE (T-25).
-- Mark: decidir si la landing vive aquí o en [`ninjatech-base-web-corporativa`](https://github.com/marksato13/ninjatech-base-web-corporativa). Hoy está en los dos. En pausa, sin archivar nada.
 
 ## Hecho
 
+- La landing vive solo aquí. Mark archivó los siete repositorios `ninjatech-base-*` el 24 de diciembre de 2026.
 - Landing para buscadores: `robots.txt`, `sitemap.xml`, datos de la empresa y validación del RUC, rescatados de `ninjatech-base-web-corporativa` ([#13](https://github.com/marksato13/ninjatech-forja/pull/13)).
 - T-06 · Interfaz de `landing-corporativo` ([#11](https://github.com/marksato13/ninjatech-forja/pull/11)). Falta el icono del sitio, que necesita el logotipo.
 - T-05 · Variables del sistema en `paquetes/tokens` ([#10](https://github.com/marksato13/ninjatech-forja/pull/10)).
