@@ -73,4 +73,4 @@ sistema resultante.
 
 | Estudio | Sector | Estado |
 |---|---|---|
-| [`servicios-ti-pymes.md`](servicios-ti-pymes.md) | Servicios de TI para pymes | Medido (Tailscale, Vercel, Culqi). [Sistema](../DESIGN.md) por aprobar |
+| [`servicios-ti-pymes.md`](servicios-ti-pymes.md) | Servicios de TI para pymes | Medido (Tailscale, Vercel, Culqi). [Sistema](../DESIGN.md) aprobado |

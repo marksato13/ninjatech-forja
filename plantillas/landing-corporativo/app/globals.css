@@ -1,14 +1,5 @@
-/*
- * ANDAMIAJE SIN DIRECCIÓN VISUAL.
- *
- * Esto no es el diseño de la plantilla. Es lo mínimo para que la estructura se
- * lea y se pueda recorrer con teclado mientras se decide la dirección visual.
- * El sistema de diseño entra después, extraído de referencias con el método de
- * docs/ingenieria-inversa/METODO.md, y sustituye este archivo por tokens.
- *
- * Deliberadamente no hay aquí: color de marca, sombras, degradados, radios,
- * animaciones ni tipografía propia. Un valor puesto «mientras tanto» se queda.
- */
+/* Los valores salen de paquetes/tokens. Aquí no se escriben colores ni duraciones. */
+@import "@forja/tokens/tokens.css";
 
 *,
 *::before,
@@ -16,81 +7,657 @@
   box-sizing: border-box;
 }
 
-body {
-  margin: 0;
-  font-family: system-ui, sans-serif;
-  font-size: 1rem;
-  line-height: 1.5;
-  color: #1a1a1a;
-  background: #ffffff;
+html {
+  color-scheme: light;
+  scroll-padding-top: var(--espacio-16);
+  text-size-adjust: 100%;
 }
 
-/* Medida de línea legible: sin esto el texto corrido es ilegible en pantalla ancha. */
-main {
-  max-width: 68ch;
-  margin-inline: auto;
-  padding-inline: 1rem;
+body {
+  margin: 0;
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-16);
+  line-height: 1.5;
+  color: var(--color-tinta);
+  background: var(--color-fondo);
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd,
+figure,
+blockquote {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
 }
 
 h1,
 h2,
 h3 {
-  line-height: 1.2;
+  font-weight: 600;
   text-wrap: balance;
 }
 
-section {
-  margin-block: 3rem;
+h1,
+h2 {
+  font-size: var(--texto-32);
+  line-height: 1.2;
 }
 
-/* El enlace de salto existe para el teclado: oculto hasta que recibe el foco. */
+h3,
+.servicios h2 {
+  font-size: var(--texto-24);
+  line-height: 1.3;
+}
+
+p {
+  max-width: var(--medida-linea);
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--color-acento);
+  text-underline-offset: 0.2em;
+}
+
+::selection {
+  color: var(--color-sobre-oscuro);
+  background: var(--color-acento);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.contenedor {
+  width: 100%;
+  max-width: var(--ancho-contenido);
+  margin-inline: auto;
+  --margen: var(--espacio-16);
+  padding-inline: var(--margen);
+}
+
+/* Oculto hasta que recibe el foco del teclado. */
 .saltar {
   position: absolute;
-  inset-inline-start: -100vw;
+  inset-block-start: var(--espacio-8);
+  inset-inline-start: var(--espacio-8);
+  padding: var(--espacio-12) var(--espacio-16);
+  background: var(--color-superficie);
+  z-index: 1;
 }
 
-.saltar:focus {
-  position: static;
-  display: inline-block;
-  padding: 0.5rem;
+.saltar:not(:focus) {
+  clip-path: inset(50%);
 }
 
-/* El foco debe verse siempre. Nunca se retira sin reemplazo. */
-:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
+/* Cabecera */
+
+.cabecera .contenedor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-8) var(--espacio-32);
+  padding-block: var(--espacio-16);
 }
 
-a,
-summary {
-  cursor: pointer;
+.marca {
+  display: grid;
 }
 
-/* Área mínima de toque de 44 px en los controles de acción. */
-.acciones a {
-  display: inline-block;
-  min-height: 44px;
-  padding: 0.6rem 1rem;
-  border: 1px solid currentColor;
+.marca strong {
+  font-size: var(--texto-18);
 }
 
-.acciones a[data-enfasis="principal"] {
-  font-weight: 600;
-}
-
-ul {
-  padding-inline-start: 1.2rem;
+.marca img {
+  max-width: 100%;
+  height: auto;
 }
 
 .marca span {
-  display: block;
+  font-size: var(--texto-14);
+  color: var(--color-tinta-suave);
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--espacio-24);
+}
+
+nav a {
+  display: flex;
+  align-items: center;
+  min-height: var(--area-toque);
+  color: var(--color-tinta);
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  transition: text-decoration-color var(--duracion-respuesta) var(--curva);
+}
+
+/* Botones */
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-12);
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  max-width: 100%;
+  padding: var(--espacio-12) var(--espacio-24);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-control);
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  color: var(--color-tinta);
+  transition:
+    background-color var(--duracion-respuesta) var(--curva),
+    border-color var(--duracion-respuesta) var(--curva),
+    transform var(--duracion-respuesta) var(--curva);
+}
+
+.boton[data-enfasis="principal"] {
+  color: var(--color-sobre-oscuro);
+  background-color: var(--color-acento);
+  border-color: var(--color-acento);
+}
+
+/* Portada */
+
+.portada .contenedor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-48);
+  padding-block: var(--espacio-32) var(--espacio-48);
+}
+
+.entrada {
+  font-size: var(--texto-18);
+  line-height: 1.55;
+  color: var(--color-tinta-suave);
+}
+
+.portada .entrada {
+  margin-block: var(--espacio-24) var(--espacio-32);
+}
+
+/* Plano: un tronco que baja desde el centro y una línea hacia cada rama. */
+
+.plano {
+  --trazo: 2px;
+  --sangria: var(--espacio-24);
+  --alto-rama: 44px;
+  align-self: start;
+  padding: var(--espacio-24);
+  background: var(--color-superficie);
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radio-superficie);
+}
+
+.plano figcaption {
+  margin-block-end: var(--espacio-24);
+  color: var(--color-tinta-suave);
+}
+
+.plano-centro,
+.plano-rama {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--alto-rama);
+  padding-inline: var(--espacio-16);
+  border-radius: var(--radio-control);
+  font-weight: 600;
+}
+
+.plano-centro {
+  color: var(--color-sobre-oscuro);
+  background: var(--color-tinta);
+}
+
+.plano-rama {
+  position: relative;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  border: var(--trazo) solid var(--color-tinta);
+}
+
+.plano-ramas > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-8) var(--espacio-24);
+  padding-block-start: var(--espacio-24);
+  padding-inline-start: calc(var(--sangria) + var(--espacio-24));
+  place-items: start;
+}
+
+/* Tramo del tronco que pasa de largo hacia la rama siguiente. */
+.plano-ramas > li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: var(--sangria);
+  width: var(--trazo);
+  height: 100%;
+  background: var(--color-tinta);
+  transform-origin: top;
+}
+
+/* El último tramo se mide desde su rama: llega a la mitad aunque el nombre ocupe varias líneas. */
+.plano-ramas > li:last-child .plano-rama::after {
+  content: "";
+  position: absolute;
+  inset-block-start: calc((var(--espacio-24) + var(--trazo)) * -1);
+  inset-inline-start: calc((var(--espacio-24) + var(--trazo)) * -1);
+  width: var(--trazo);
+  height: calc(50% + var(--espacio-24) + var(--trazo) * 1.5);
+  background: var(--color-tinta);
+  transform-origin: top;
+}
+
+.plano-rama::before {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(50% - var(--trazo) / 2);
+  inset-inline-end: 100%;
+  width: var(--espacio-24);
+  height: var(--trazo);
+  background: var(--color-tinta);
+  transform-origin: left;
+}
+
+.plano-elementos {
+  display: flex;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  flex-wrap: wrap;
+  align-content: center;
+  gap: var(--espacio-4) var(--espacio-16);
+  color: var(--color-tinta-suave);
+}
+
+/* Secciones */
+
+.seccion > .contenedor {
+  --aire: var(--espacio-32);
+  position: relative;
+  padding-block: var(--aire);
+}
+
+.seccion > .contenedor::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: var(--margen);
+  border-block-start: 1px solid var(--color-linea);
+}
+
+/* Antes del bloque oscuro no hay línea: todo el aire queda de este lado. */
+.seccion:has(+ .llamada) > .contenedor {
+  padding-block-end: calc(var(--aire) * 2);
+}
+
+.con-titulo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-32);
+}
+
+.con-titulo > :first-child p {
+  margin-block-start: var(--espacio-16);
+  color: var(--color-tinta-suave);
+}
+
+.servicios li + li {
+  margin-block-start: var(--espacio-32);
+  padding-block-start: var(--espacio-32);
+  border-block-start: 1px solid var(--color-linea);
+}
+
+.servicios p {
+  margin-block-start: var(--espacio-8);
+}
+
+.prosa {
+  display: grid;
+  gap: var(--espacio-24);
+}
+
+.cifras {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-32);
+}
+
+.cifras > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.cifras dd:not(.nota) {
+  order: -1;
+  font-size: var(--texto-32);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.nota {
+  font-size: var(--texto-14);
+  color: var(--color-tinta-suave);
+}
+
+.testimonio + .testimonio {
+  margin-block-start: var(--espacio-48);
+}
+
+.testimonio blockquote {
+  font-size: var(--texto-24);
+  line-height: 1.4;
+}
+
+.testimonio figcaption {
+  margin-block-start: var(--espacio-16);
+  color: var(--color-tinta-suave);
+}
+
+.no-encontrada {
+  display: grid;
+  justify-items: start;
+  gap: var(--espacio-24);
+}
+
+/* Preguntas */
+
+.pregunta + .pregunta {
+  border-block-start: 1px solid var(--color-linea);
+}
+
+.pregunta summary {
+  display: flex;
+  gap: var(--espacio-12);
+  min-height: var(--area-toque);
+  padding-block: var(--espacio-16);
+  font-size: var(--texto-18);
+  font-weight: 600;
+  line-height: 1.4;
+  list-style: none;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+/* Alinea la primera pregunta con el título de su sección. */
+.pregunta:first-child summary {
+  padding-block-start: var(--espacio-4);
+}
+
+.pregunta summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Flecha junto al texto: hacia el lado cerrada, hacia abajo abierta. */
+.pregunta summary::before {
+  content: "";
+  flex: none;
+  width: 0.5em;
+  height: 0.5em;
+  margin-block-start: 0.42em;
+  border: solid var(--color-tinta-suave);
+  border-width: 0 2px 2px 0;
+  rotate: -45deg;
+}
+
+.pregunta[open] summary::before {
+  rotate: 45deg;
+}
+
+.pregunta p {
+  padding-block-end: var(--espacio-24);
+  padding-inline-start: calc(var(--texto-18) * 0.5 + var(--espacio-12));
+}
+
+.pregunta::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.pregunta:not([open])::details-content {
+  block-size: 0;
+}
+
+/* Cierre: el único bloque oscuro de la página. */
+
+.llamada {
+  color: var(--color-sobre-oscuro);
+  background: var(--color-tinta);
+}
+
+.llamada .contenedor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-16);
+  padding-block: var(--espacio-64);
+}
+
+.llamada .entrada {
+  color: inherit;
+}
+
+.llamada .acciones {
+  margin-block-start: var(--espacio-16);
+}
+
+.llamada .boton {
+  color: var(--color-sobre-oscuro);
+  border-color: var(--color-sobre-oscuro);
+}
+
+.llamada .boton[data-enfasis="principal"] {
+  color: var(--color-tinta);
+  background-color: var(--color-sobre-oscuro);
+}
+
+.llamada :focus-visible {
+  outline-color: var(--color-sobre-oscuro);
+}
+
+/* Pie */
+
+.pie .contenedor {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--espacio-24) var(--espacio-48);
+  padding-block: var(--espacio-32);
+}
+
+.pie address {
+  display: grid;
+  min-width: 0;
+  max-width: 100%;
+  justify-items: start;
+  font-style: normal;
+}
+
+.pie address a {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  display: flex;
+  align-items: center;
+  min-height: var(--area-toque);
+}
+
+/* Anchos */
+
+@media (min-width: 390px) {
+  .contenedor {
+    --margen: var(--espacio-24);
+  }
+}
+
+@media (min-width: 768px) {
+  body {
+    font-size: var(--texto-18);
+    line-height: 1.55;
+  }
+
+  h1 {
+    font-size: var(--texto-48);
+    line-height: 1.1;
+  }
+
+  .cifras dd:not(.nota) {
+    font-size: var(--texto-48);
+  }
+
+  nav,
+  .boton,
+  .pie {
+    font-size: var(--texto-16);
+  }
+
+  /* Los elementos de todas las ramas empiezan en la misma columna. */
+  .plano-ramas {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .plano-ramas > li {
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+  }
+
+  .plano-elementos {
+    min-height: var(--alto-rama);
+  }
+}
+
+@media (min-width: 1024px) {
+  h1[data-corto="true"] {
+    font-size: var(--texto-64);
+    line-height: 1.05;
+  }
+
+  .portada .contenedor {
+    padding-block: var(--espacio-64);
+  }
+
+  .portada .contenedor[data-con-plano="true"] {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+  }
+
+  .plano {
+    align-self: center;
+  }
+
+  .con-titulo {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
+
+  .seccion > .contenedor {
+    --aire: var(--espacio-48);
+  }
+
+  .llamada .contenedor {
+    padding-block: var(--espacio-96);
+  }
+}
+
+/* Respuesta a la persona */
+
+@media (hover: hover) and (pointer: fine) {
+  nav a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .boton:hover {
+    border-color: var(--color-tinta);
+  }
+
+  .boton[data-enfasis="principal"]:hover {
+    background-color: var(--color-acento-fuerte);
+    border-color: var(--color-acento-fuerte);
+  }
+
+  .llamada .boton:hover {
+    border-color: var(--color-sobre-oscuro);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .llamada .boton[data-enfasis="principal"]:hover {
+    background-color: var(--color-fondo);
+    border-color: var(--color-fondo);
+  }
+
+  .pregunta summary:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
+.boton:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .pregunta summary::before {
+    transition: rotate var(--duracion-apertura) var(--curva);
+  }
+
+  .pregunta::details-content {
+    transition:
+      block-size var(--duracion-apertura) var(--curva),
+      content-visibility var(--duracion-apertura) allow-discrete;
+  }
+
+  .plano-ramas > li::before,
+  .plano-rama::after {
+    animation: bajar var(--duracion-plano) var(--curva) backwards;
+  }
+
+  .plano-rama::before {
+    animation: salir var(--duracion-plano) var(--curva) backwards;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+  .boton:active {
+    transform: none;
+  }
+}
+
+@keyframes bajar {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes salir {
+  from {
+    transform: scaleX(0);
   }
 }
