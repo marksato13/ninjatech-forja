@@ -8,6 +8,15 @@ importers:
 
   .: {}
 
+  paquetes/tokens:
+    devDependencies:
+      '@types/node':
+        specifier: ^26.6.12
+        version: 26.6.12
+      typescript:
+        specifier: ~5.9.3
+        version: 5.9.3
+
   plantillas/landing-corporativo:
     dependencies:
       next:

@@ -37,5 +37,8 @@ jobs:
       - name: Comprobar estilo
         run: pnpm lint:check
 
+      - name: Pruebas
+        run: pnpm test
+
       - name: Construir
         run: pnpm build
