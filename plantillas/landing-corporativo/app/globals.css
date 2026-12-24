@@ -249,20 +249,28 @@ nav a {
   place-items: start;
 }
 
-/* Tramo del tronco: llega hasta la mitad de su rama, y completo si hay otra debajo. */
-.plano-ramas > li::before {
+/* Tramo del tronco que pasa de largo hacia la rama siguiente. */
+.plano-ramas > li:not(:last-child)::before {
   content: "";
   position: absolute;
   inset-block-start: 0;
   inset-inline-start: var(--sangria);
   width: var(--trazo);
-  height: calc(var(--espacio-24) + var(--alto-rama) / 2);
+  height: 100%;
   background: var(--color-tinta);
   transform-origin: top;
 }
 
-.plano-ramas > li:not(:last-child)::before {
-  height: 100%;
+/* El último tramo se mide desde su rama: llega a la mitad aunque el nombre ocupe varias líneas. */
+.plano-ramas > li:last-child .plano-rama::after {
+  content: "";
+  position: absolute;
+  inset-block-start: calc((var(--espacio-24) + var(--trazo)) * -1);
+  inset-inline-start: calc((var(--espacio-24) + var(--trazo)) * -1);
+  width: var(--trazo);
+  height: calc(50% + var(--espacio-24) + var(--trazo) * 1.5);
+  background: var(--color-tinta);
+  transform-origin: top;
 }
 
 .plano-rama::before {
@@ -335,16 +343,18 @@ nav a {
 
 .cifras {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--espacio-32);
 }
 
 .cifras > div {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .cifras dd:not(.nota) {
   order: -1;
-  font-size: var(--texto-48);
+  font-size: var(--texto-32);
   font-weight: 600;
   line-height: 1.1;
 }
@@ -514,6 +524,10 @@ nav a {
     line-height: 1.1;
   }
 
+  .cifras dd:not(.nota) {
+    font-size: var(--texto-48);
+  }
+
   nav,
   .boton,
   .pie {
@@ -584,6 +598,12 @@ nav a {
     border-color: var(--color-acento-fuerte);
   }
 
+  .llamada .boton:hover {
+    border-color: var(--color-sobre-oscuro);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
   .llamada .boton[data-enfasis="principal"]:hover {
     background-color: var(--color-fondo);
     border-color: var(--color-fondo);
@@ -614,7 +634,8 @@ nav a {
       content-visibility var(--duracion-apertura) allow-discrete;
   }
 
-  .plano-ramas > li::before {
+  .plano-ramas > li::before,
+  .plano-rama::after {
     animation: bajar var(--duracion-plano) var(--curva) backwards;
   }
 

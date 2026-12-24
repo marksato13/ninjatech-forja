@@ -16,7 +16,7 @@ import { z } from "zod";
 const Accion = z.strictObject({
   /** Texto del botón. Debe nombrar la acción concreta, no "Más información". */
   etiqueta: z.string().min(1),
-  /** Destino real: ancla a una sección que existe, tel:, mailto: o URL. */
+  /** Destino real: ancla a una sección que existe, archivo de `public/`, tel:, mailto: o URL. */
   destino: z.string().min(1),
   /** `principal` se reserva a una sola acción por pantalla. */
   enfasis: z.enum(["principal", "secundaria"]).default("secundaria"),
@@ -88,9 +88,16 @@ const Marca = z.strictObject({
 
 const Contacto = z.strictObject({
   correo: z.string().email(),
-  telefono: z.string().optional(),
+  /** Un solo número, sin anexo: de aquí sale el enlace para llamar. */
+  telefono: z
+    .string()
+    .regex(/^\+?[\d ()-]{6,20}$/, "Escribe un solo número, sin anexo")
+    .optional(),
   /** Con código de país: `+51 …`. Sin él, el enlace de WhatsApp no abre. */
-  whatsapp: z.string().startsWith("+").optional(),
+  whatsapp: z
+    .string()
+    .regex(/^\+[\d ()-]{8,20}$/, "Escribe un solo número con código de país, como +51 …")
+    .optional(),
   direccion: z.string().optional(),
   ciudad: z.string().optional(),
   /** RUC u otro identificador fiscal, si el cliente lo quiere visible. */
@@ -177,7 +184,7 @@ const Seccion = z.discriminatedUnion("tipo", [
 /** Un elemento de navegación debe apuntar a algo que exista. */
 const Navegacion = z.strictObject({
   etiqueta: z.string().min(1),
-  /** Ancla a una sección presente, tel:, mailto: o URL. */
+  /** Ancla a una sección presente, `/`, archivo de `public/`, tel:, mailto: o URL. */
   destino: z.string().min(1),
 });
 

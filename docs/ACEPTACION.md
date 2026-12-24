@@ -57,7 +57,7 @@ El flujo cubre instalación, tipos, estilo, pruebas y compilación. Completa la 
 | Seguir la navegación, las acciones y los enlaces de servicios | Cada enlace lleva al destino previsto, también desde la página 404. | Lista de rutas visitadas y resultado |
 | Instalar un futuro paquete en un consumidor limpio | La versión fijada se instala y su interfaz pública permite compilar y ejecutar el caso acordado. | Versiones, importación mínima y resultado |
 
-El [esquema](../plantillas/landing-corporativo/contenido/esquema.ts) valida la forma del contenido. La [comprobación de destinos](../plantillas/landing-corporativo/contenido/cargar.ts) recorre la navegación, las acciones, los servicios y los enlaces del pie. No visita las direcciones externas: ábrelas antes de aceptar. La plantilla tiene una sola página y no admite rutas internas.
+El [esquema](../plantillas/landing-corporativo/contenido/esquema.ts) valida la forma del contenido. La [comprobación de destinos](../plantillas/landing-corporativo/contenido/cargar.ts) recorre la navegación, las acciones, los servicios y los enlaces del pie. No visita las direcciones externas: ábrelas antes de aceptar. La plantilla tiene una sola página, no admite otras rutas internas y se publica en la raíz de un dominio o subdominio, no en una subcarpeta.
 
 ## Versionar, actualizar y revertir
 
