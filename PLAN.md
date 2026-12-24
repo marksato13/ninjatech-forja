@@ -2,7 +2,7 @@
 
 Actualizado el 24 de diciembre de 2026.
 
-**Estado:** referencias visuales aceptadas. Cuatro PR abiertos con el CI en verde. La landing tiene andamiaje y falta su sistema de diseño.
+**Estado:** referencias visuales aceptadas y medidas. Cuatro PR abiertos con el CI en verde. La landing tiene andamiaje y falta su sistema de diseño.
 
 ## Ahora
 
@@ -14,7 +14,6 @@ Actualizado el 24 de diciembre de 2026.
 
 ## Después
 
-- T-02 · Medir las referencias.
 - T-03 y T-04 · Redactar y aprobar el sistema de diseño.
 - T-05 · Convertirlo en variables de color, tipografía, espacio y movimiento.
 - T-06 · Terminar la interfaz de `landing-corporativo`.
@@ -26,6 +25,7 @@ Actualizado el 24 de diciembre de 2026.
 
 ## Hecho
 
+- T-02 · [Medidas de Tailscale, Vercel y Culqi](docs/ingenieria-inversa/servicios-ti-pymes.md#medido).
 - T-01 · Referencias visuales y dirección de partida ([#2](https://github.com/marksato13/ninjatech-forja/pull/2)).
 - Andamiaje de la landing con contenido validado y CI. Criterios de adopción en [ACEPTACION.md](docs/ACEPTACION.md).
 
