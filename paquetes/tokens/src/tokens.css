@@ -25,7 +25,8 @@
   --texto-32: 2rem;
   --texto-48: 3rem;
   --texto-64: 4rem;
-  --medida-linea: 66ch;
+  /* Unos 66 caracteres: en esta fuente el cero, que define `ch`, es ancho. */
+  --medida-linea: 48ch;
 
   --espacio-4: 0.25rem;
   --espacio-8: 0.5rem;

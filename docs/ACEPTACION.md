@@ -6,7 +6,7 @@ Un **consumidor** es el proyecto que incorpora una copia o instala una dependenc
 
 ## Qué hay disponible
 
-En la [revisión `d419931` de `main`](https://github.com/marksato13/ninjatech-forja/tree/d41993198de3b21072407917286acfafbf6aafc2), `landing-corporativo` incluye una [portada](../plantillas/landing-corporativo/app/page.tsx), [estilos básicos](../plantillas/landing-corporativo/app/globals.css) y [contenido de ejemplo](../plantillas/landing-corporativo/contenido/sitio.json). El [workspace](../pnpm-workspace.yaml) contempla `paquetes/*`. Los paquetes compartidos de UI y tokens siguen pendientes.
+En la [revisión `d419931` de `main`](https://github.com/marksato13/ninjatech-forja/tree/d41993198de3b21072407917286acfafbf6aafc2), `landing-corporativo` incluye una [portada](../plantillas/landing-corporativo/app/page.tsx), [estilos básicos](../plantillas/landing-corporativo/app/globals.css) y [contenido de ejemplo](../plantillas/landing-corporativo/contenido/sitio.json). El [workspace](../pnpm-workspace.yaml) contempla `paquetes/*`. Después de esa revisión, [`paquetes/tokens`](../paquetes/tokens/) añade las variables del [sistema de diseño](DESIGN.md) y la landing ya las usa. El paquete compartido de UI sigue pendiente.
 
 Si el diseño de arquitectura menciona las bases A–G, úsalas para organizar carpetas. Son esquemas sin código funcional y quedan fuera de esta revisión de Forja.
 
@@ -42,20 +42,22 @@ En una copia aislada, desde la raíz, reproduce los pasos del [flujo de integrac
 pnpm install --frozen-lockfile
 pnpm typecheck
 pnpm lint:check
+pnpm test
 pnpm build
 ```
 
-El flujo cubre instalación, tipos, estilo y compilación. Completa la aceptación en el proyecto adaptado. Para la portada, inicia la versión compilada con `pnpm --filter landing-corporativo start`. Usa contenido ficticio y ejecuta cada prueba de rechazo en una copia temporal.
+El flujo cubre instalación, tipos, estilo, pruebas y compilación. Completa la aceptación en el proyecto adaptado. Para la portada, inicia la versión compilada con `pnpm --filter landing-corporativo start`, que descarga `serve` y publica la carpeta `out` en local. Usa contenido ficticio y ejecuta cada prueba de rechazo en una copia temporal.
 
 | Caso de ejemplo | Resultado esperado | Evidencia |
 | --- | --- | --- |
 | Cambiar marca, correo y orden de secciones en el JSON | La cabecera, el pie, la acción de contacto y el orden coinciden con lo aprobado. Revisa por separado los destinos `mailto:` escritos en las acciones. | Captura de móvil y escritorio con el destino revisado |
+| Cambiar el acento en `marca.colores` por uno legible y luego por uno claro, como `#ff7800` | El legible cambia botones y enlaces sin tocar componentes. El claro detiene la compilación y dice cuánto contraste le falta. | Captura y salida de la compilación |
 | Probar el sitio con teclado | El enlace de salto lleva al contenido, el foco se ve y las preguntas se abren y cierran. | Registro del recorrido y navegador |
 | Introducir un correo inválido y luego, por separado, un ancla de navegación ausente | Cada compilación falla por el dato alterado. Al restaurar el contenido válido, compila de nuevo. | Salidas de ambas pruebas y de la recuperación |
-| Seguir acciones, enlaces de servicios y páginas ofrecidas | Cada enlace lleva al destino previsto. Cada ruta interna muestra su página. | Lista de rutas visitadas y resultado |
+| Seguir la navegación, las acciones y los enlaces de servicios | Cada enlace lleva al destino previsto, también desde la página 404. | Lista de rutas visitadas y resultado |
 | Instalar un futuro paquete en un consumidor limpio | La versión fijada se instala y su interfaz pública permite compilar y ejecutar el caso acordado. | Versiones, importación mínima y resultado |
 
-El [esquema](../plantillas/landing-corporativo/contenido/esquema.ts) valida la forma del contenido. La [comprobación de destinos](../plantillas/landing-corporativo/contenido/cargar.ts) recorre la navegación y los enlaces del pie. Declarar una ruta en `paginas` puede satisfacer esa comprobación aunque falte la página. Abre cada ruta antes de aceptarla.
+El [esquema](../plantillas/landing-corporativo/contenido/esquema.ts) valida la forma del contenido. La [comprobación de destinos](../plantillas/landing-corporativo/contenido/cargar.ts) recorre la navegación, las acciones, los servicios y los enlaces del pie. No visita las direcciones externas: ábrelas antes de aceptar. La plantilla tiene una sola página y no admite rutas internas.
 
 ## Versionar, actualizar y revertir
 

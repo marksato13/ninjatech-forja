@@ -6,11 +6,12 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "pnpm dlx serve@14 out",
     "typecheck": "tsc --noEmit",
     "lint:check": "eslint ."
   },
   "dependencies": {
+    "@forja/tokens": "workspace:*",
     "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
