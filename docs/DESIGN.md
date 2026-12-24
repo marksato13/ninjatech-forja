@@ -1,7 +1,7 @@
 # Sistema de diseño de la Forja
 
-Estado: **propuesta, pendiente de la aprobación de Mark (T-04)**. Sale del
-[estudio de referencias](ingenieria-inversa/servicios-ti-pymes.md) y se convierte en
+Estado: **aprobado por Mark el 24 de diciembre de 2026 (T-04)**. Sale del
+[estudio de referencias](ingenieria-inversa/servicios-ti-pymes.md) y está en
 código en `paquetes/tokens` (T-05).
 
 ## Idea

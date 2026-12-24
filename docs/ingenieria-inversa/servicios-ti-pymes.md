@@ -4,7 +4,7 @@ Sector: ciberseguridad, infraestructura y desarrollo de software para pymes
 peruanas sin área de sistemas propia. Alimenta `paquetes/tokens` y, a través de
 ellos, los siete sistemas base (A-G).
 
-Estado: **medido · sistema propuesto, pendiente de aprobar (T-04)**.
+Estado: **medido · sistema aprobado (T-04)**.
 
 ## Referencias
 
