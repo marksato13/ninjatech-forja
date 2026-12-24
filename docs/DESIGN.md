@@ -24,11 +24,12 @@ El cliente cambia su marca en `contenido/sitio.json`, sin tocar los componentes:
 |---|---|---|
 | Nombre y descriptor | Sí | Se ven en la cabecera |
 | Color de acento | No. Por defecto, el de NinjaTech | Contraste de 4,5:1 o más sobre el fondo y la superficie |
-| Color de tinta | No. Por defecto, el de NinjaTech | Contraste de 7:1 o más sobre el fondo |
+| Color de tinta | No. Por defecto, el de NinjaTech | Contraste de 10:1 o más sobre el fondo, porque de ella sale el texto suave |
 
-El texto que va sobre el acento se elige solo, entre blanco y tinta, según cuál contraste
-más. Si un color no cumple, la compilación falla y dice qué par corregir. Kuro no forma
-parte de la plantilla.
+El texto sobre el acento es siempre blanco: un acento que cumple sobre el fondo también
+cumple con el blanco. Una marca clara, como un naranja o un amarillo, usa aquí una versión
+más oscura de su color. Si un color no cumple, la compilación falla y dice cuánto le
+falta. Kuro no forma parte de la plantilla.
 
 ## Color
 
@@ -61,8 +62,8 @@ constante, y siete tamaños bastan.
 |---|---|---|
 | 14 px | 1,5 | Notas y pie |
 | 16 px | 1,5 | Texto en móvil y controles |
-| 18 px | 1,55 | Texto desde 768 px |
-| 24 px | 1,3 | Título de servicio y de pregunta |
+| 18 px | 1,55 | Texto desde 768 px y preguntas |
+| 24 px | 1,3 | Título de servicio |
 | 32 px | 1,2 | Título de sección y titular en móvil |
 | 48 px | 1,1 | Titular desde 768 px |
 | 64 px | 1,05 | Titular de hasta 40 caracteres, desde 1024 px |

@@ -11,6 +11,7 @@
     "build": "pnpm -r build",
     "dev": "pnpm --filter landing-corporativo dev",
     "typecheck": "pnpm -r typecheck",
-    "lint:check": "pnpm -r lint:check"
+    "lint:check": "pnpm -r lint:check",
+    "test": "pnpm -r test"
   }
 }
