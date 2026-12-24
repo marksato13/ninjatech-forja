@@ -1,0 +1,15 @@
+# Una instancia por proyecto: despliegue@miproyecto.service lee
+# /etc/despliegue/miproyecto.env (ver despliegue.env.example).
+[Unit]
+Description=Desplegar %i si su rama avanzó
+After=docker.service network-online.target
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/env bash /opt/despliegue/actualizar.sh /etc/despliegue/%i.env
+# Un despliegue colgado no puede bloquear al siguiente.
+TimeoutStartSec=900
+# El script ya revierte si la versión nueva no levanta; reintentar encima
+# solo duplicaría el trabajo.
+Restart=no

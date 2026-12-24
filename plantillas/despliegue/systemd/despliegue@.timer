@@ -1,0 +1,15 @@
+[Unit]
+Description=Comprobar la rama de %i cada 5 minutos
+
+[Timer]
+# Lo bastante rápido para que un merge se vea casi en caliente, y lo bastante
+# espaciado para no castigar a GitHub ni a un servidor pequeño. Un git fetch
+# sin novedad tarda alrededor de un segundo.
+OnBootSec=3min
+OnUnitActiveSec=5min
+# Sin esto, tras un reinicio todos los temporizadores arrancan a la vez.
+RandomizedDelaySec=30
+Persistent=true
+
+[Install]
+WantedBy=timers.target

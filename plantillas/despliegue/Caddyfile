@@ -1,0 +1,68 @@
+# Caddy: HTTPS automático, cabeceras de seguridad y reparto entre API y web.
+#
+# Sacado del portal de NinjaSec (py-00), donde lleva meses en producción.
+# Todo lo que cambia de un proyecto a otro llega por variables del .env:
+#
+#   DOMINIO        el dominio público (obligatorio)
+#   API_DESTINO    servicio:puerto de la API     (por defecto api:8000)
+#   WEB_DESTINO    servicio:puerto del frontend  (por defecto web:3000)
+#
+# SIN `email` A PROPÓSITO. Caddy obtiene el certificado igual sin él, y una
+# línea `email {$ACME_EMAIL}` con la variable vacía impide que arranque. Así
+# el servidor no necesita un Caddyfile distinto del repositorio: un cambio
+# local bloquearía el despliegue continuo (`git merge --ff-only`).
+
+{
+	# Para una red interna sin dominio público, descomentar:
+	# local_certs
+}
+
+{$DOMINIO} {
+	log {
+		output file /data/access.log {
+			roll_size 100MB
+			roll_keep 7
+		}
+		format json
+	}
+
+	encode zstd gzip
+
+	# Cabeceras de seguridad (recomendaciones OWASP).
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options    "nosniff"
+		X-Frame-Options           "SAMEORIGIN"
+		Referrer-Policy           "strict-origin-when-cross-origin"
+		Permissions-Policy        "geolocation=(), microphone=(), camera=()"
+		-Server
+	}
+
+	# Lo responde Caddy sin mirar la aplicación: sirve para el monitoreo
+	# externo, no para saber si la aplicación está sana. Eso lo decide el
+	# healthcheck de cada contenedor (ver actualizar.sh).
+	handle /health {
+		respond "ok" 200
+	}
+
+	handle /api/* {
+		reverse_proxy {$API_DESTINO:api:8000} {
+			header_up X-Real-IP        {remote_host}
+			header_up X-Forwarded-For  {remote_host}
+			header_up X-Forwarded-Host {host}
+		}
+	}
+
+	handle {
+		reverse_proxy {$WEB_DESTINO:web:3000} {
+			header_up X-Real-IP        {remote_host}
+			header_up X-Forwarded-For  {remote_host}
+			header_up X-Forwarded-Host {host}
+		}
+	}
+}
+
+# Sitios adicionales en el mismo Caddy (por ejemplo un staging). Cada uno es
+# un archivo `sitios/<nombre>.caddy` que se crea en el servidor y no se
+# versiona. Sin archivos, Caddy avisa y sigue igual.
+import /etc/caddy/sitios/*.caddy

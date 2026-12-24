@@ -1,0 +1,32 @@
+# Ejemplo de lo que pone cada proyecto: su API y su web.
+#
+# Copiar como compose.app.yml y cambiar las imágenes o los `build`. Lo único
+# que el kit exige es que cada contenedor tenga un `healthcheck` de verdad:
+# actualizar.sh decide si la versión nueva quedó bien mirando esos
+# healthchecks, y si no lo están, vuelve a la anterior.
+
+services:
+  api:
+    build: ../api
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 4
+    networks: [red]
+
+  web:
+    build: ../web
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/"]
+      interval: 15s
+      timeout: 5s
+      retries: 4
+    networks: [red]

@@ -27,12 +27,13 @@ que otros proyectos podrían reutilizar. Los paquetes de tokens y UI están prev
 ```
 ninjatech-forja/
 ├── plantillas/
-│   └── landing-corporativo/     Plantilla 01: landing + sitio corporativo
+│   ├── landing-corporativo/     Plantilla 01: landing + sitio corporativo
+│   └── despliegue/              Kit de despliegue: Caddy, PostgreSQL, respaldos y CD
 ├── docs/
 │   ├── ACEPTACION.md            Criterios de adopción y actualización
 │   ├── CATALOGO.md              Qué plantilla sirve para qué venta
 │   └── ingenieria-inversa/      Sistemas de diseño medidos de sitios de referencia
-└── .github/workflows/           CI de tipos, lint y compilación
+└── .github/workflows/           CI de tipos, lint, compilación y kit de despliegue
 ```
 
 ## Stack
@@ -60,6 +61,7 @@ Qué está en curso y qué sigue: [PLAN.md](PLAN.md).
 | Plantilla | Estado |
 |---|---|
 | `landing-corporativo` | Andamiaje. Pendiente el sistema de diseño. |
+| `despliegue` | Scripts probados en el CI. Falta el primer uso en un servidor. Sacado del portal de NinjaSec (T-32, paso 1). |
 
 El sistema de diseño se extrae de sitios de referencia con el método descrito en
 [`docs/ingenieria-inversa/METODO.md`](docs/ingenieria-inversa/METODO.md).

@@ -27,3 +27,8 @@ docs/ingenieria-inversa/capturas/
 
 # Generado por Next en cada arranque
 next-env.d.ts
+
+# Kit de despliegue: secretos, respaldos y sitios propios de cada servidor
+plantillas/despliegue/.env
+plantillas/despliegue/copias/
+plantillas/despliegue/sitios/*.caddy

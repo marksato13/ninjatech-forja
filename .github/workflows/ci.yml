@@ -39,3 +39,26 @@ jobs:
 
       - name: Construir
         run: pnpm build
+
+  kit-despliegue:
+    name: Kit de despliegue
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      # shellcheck viene instalado en ubuntu-latest.
+      - name: Revisar los scripts con shellcheck
+        working-directory: plantillas/despliegue
+        run: shellcheck actualizar.sh respaldos/respaldar.sh pruebas/*.sh
+
+      - name: Validar los compose
+        working-directory: plantillas/despliegue
+        run: |
+          sed 's/^POSTGRES_PASSWORD=$/POSTGRES_PASSWORD=solo-para-validar/' .env.example > "$RUNNER_TEMP/kit.env"
+          docker compose --env-file "$RUNNER_TEMP/kit.env" -f compose.base.yml -f compose.app.ejemplo.yml config --quiet
+
+      - name: Probar actualizar.sh
+        run: bash plantillas/despliegue/pruebas/probar_actualizar.sh
+
+      - name: Probar respaldar.sh
+        run: sh plantillas/despliegue/pruebas/probar_respaldo.sh
