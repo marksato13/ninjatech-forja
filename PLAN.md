@@ -2,13 +2,12 @@
 
 Actualizado el 24 de diciembre de 2026.
 
-**Estado:** cinco PR abiertos con el CI en verde. La landing tiene andamiaje y falta su sistema de diseño.
+**Estado:** referencias visuales aceptadas. Cuatro PR abiertos con el CI en verde. La landing tiene andamiaje y falta su sistema de diseño.
 
 ## Ahora
 
 | ID | Tarea | Responsable | Estado | Hecho cuando |
 |---|---|---|---|---|
-| T-01 | Referencias visuales ([#2](https://github.com/marksato13/ninjatech-forja/pull/2)) | Mark | EN CURSO | Mark acepta la dirección y el PR se fusiona |
 | T-32 | Kit de despliegue ([#4](https://github.com/marksato13/ninjatech-forja/pull/4)) | Claude | EN CURSO | Un portal independiente arranca con datos ficticios |
 | T-14 | Núcleo de servicios ([#1](https://github.com/marksato13/ninjatech-forja/pull/1) y [#6](https://github.com/marksato13/ninjatech-forja/pull/6)) | Claude | EN CURSO | Un proyecto lo adopta y pasan sus pruebas |
 | T-25 | Facturación por OSE ([#3](https://github.com/marksato13/ninjatech-forja/pull/3)) | Claude | EN CURSO | Se prueban emisión, rechazo y reintento con el OSE elegido |
@@ -22,11 +21,12 @@ Actualizado el 24 de diciembre de 2026.
 
 ## Decisiones pendientes
 
-- Mark: aceptar las referencias (T-01) y elegir el OSE (T-25).
+- Mark: elegir el OSE (T-25).
 - Mark: decidir si la landing vive aquí o en [`ninjatech-base-web-corporativa`](https://github.com/marksato13/ninjatech-base-web-corporativa). Hoy está en los dos.
 
 ## Hecho
 
+- T-01 · Referencias visuales y dirección de partida ([#2](https://github.com/marksato13/ninjatech-forja/pull/2)).
 - Andamiaje de la landing con contenido validado y CI. Criterios de adopción en [ACEPTACION.md](docs/ACEPTACION.md).
 
 ## Dónde está el detalle

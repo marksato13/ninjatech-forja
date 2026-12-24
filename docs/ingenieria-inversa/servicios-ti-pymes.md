@@ -33,21 +33,24 @@ medir las tres referencias (paso 2 del método) y se escriben más abajo, cada u
 con su porqué.
 
 - **Paleta:** base neutra casi monocroma (de Vercel), con un solo color de acento
-  para acciones y estados. El acento sale de la marca NinjaTech, no de las
-  referencias. Los colores de estado (riesgo, correcto, aviso) se reservan para
-  datos, no para decorar.
+  para acciones y estados. El acento sale de la marca de cada proyecto, no de las
+  referencias. El de NinjaTech es solo el valor por defecto: se cambia sin tocar
+  los componentes y se comprueba el contraste del nuevo. Los colores de estado
+  (riesgo, correcto, aviso) se reservan para datos, no para decorar.
 - **Tipografía:** una sola familia sans de lectura cómoda, más una monoespaciada
   para datos técnicos (IP, versiones, código). Escala con razón constante y pocos
   tamaños. Titulares cortos y afirmativos.
 - **Densidad:** aire generoso en las páginas públicas (sitio corporativo, CMS) y
-  densidad media en los sistemas con sesión (portal, intranet, CRM, ERP,
-  marketplace), sobre la misma cuadrícula y la misma escala de espaciado.
-- **Tono visual:** técnico pero cercano. Diagramas planos y la mascota Kuro como
-  ilustración puntual (de Tailscale), nunca como decoración de fondo. Nada de
-  candados brillantes, hackers encapuchados ni fondos de código verde.
-- **Tono del texto:** español peruano directo, de usted en lo comercial, frases
-  cortas que dicen qué se hace y qué se entrega (de Culqi y del contenido actual
-  de `sitio.json`).
+  densidad media en portal, intranet y marketplace, y densidad alta en CRM y ERP,
+  donde se trabaja todo el día con tablas y listas. Las tres comparten la misma
+  cuadrícula y la misma escala de espaciado.
+- **Tono visual:** técnico pero cercano. Diagramas planos (de Tailscale) e
+  ilustración puntual, nunca como decoración de fondo. Kuro ilustra solo los
+  sitios de NinjaTech; un cliente usa la suya o ninguna. Nada de candados
+  brillantes, hackers encapuchados ni fondos de código verde.
+- **Tono del texto:** español peruano directo y de usted en lo comercial, como ya hace
+  `sitio.json`. De Culqi se toman las frases cortas que dicen qué se hace y qué se
+  entrega, no el tuteo.
 
 ## Medido
 
