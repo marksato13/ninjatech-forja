@@ -1,5 +1,6 @@
 import { HEXADECIMAL, problemasDeMarca } from "@forja/tokens/marca";
 import { z } from "zod";
+import { rucValido } from "./ruc";
 
 /**
  * Esquema del contenido de un sitio.
@@ -100,8 +101,8 @@ const Contacto = z.strictObject({
     .optional(),
   direccion: z.string().optional(),
   ciudad: z.string().optional(),
-  /** RUC u otro identificador fiscal, si el cliente lo quiere visible. */
-  identificacionFiscal: z.string().optional(),
+  /** RUC, si el cliente lo quiere visible. Una errata detiene la construcción. */
+  identificacionFiscal: z.string().refine(rucValido, "El RUC no es válido: revisa los 11 dígitos").optional(),
 });
 
 /** Diagrama de la portada: lo que se revisa u ofrece, agrupado en ramas. */
