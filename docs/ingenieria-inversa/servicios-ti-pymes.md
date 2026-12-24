@@ -4,7 +4,7 @@ Sector: ciberseguridad, infraestructura y desarrollo de software para pymes
 peruanas sin área de sistemas propia. Alimenta `paquetes/tokens` y, a través de
 ellos, los siete sistemas base (A-G).
 
-Estado: **medido · sistema pendiente (T-03)**.
+Estado: **medido · sistema propuesto, pendiente de aprobar (T-04)**.
 
 ## Referencias
 
@@ -38,7 +38,7 @@ con su porqué.
   los componentes y se comprueba el contraste del nuevo. Los colores de estado
   (riesgo, correcto, aviso) se reservan para datos, no para decorar.
 - **Tipografía:** una sola familia sans de lectura cómoda, más una monoespaciada
-  para datos técnicos (IP, versiones, código). Escala con razón constante y pocos
+  para datos técnicos (IP, versiones, código). Escala corta, de pocos
   tamaños. Titulares cortos y afirmativos.
 - **Densidad:** aire generoso en las páginas públicas (sitio corporativo, CMS) y
   densidad media en portal, intranet y marketplace, y densidad alta en CRM y ERP,
@@ -161,4 +161,5 @@ Lo medido apoya la dirección en casi todo. Quedan estos puntos por decidir:
 
 ## Sistema resultante
 
-Pendiente. Cuando se apruebe, se vuelca a `paquetes/tokens`.
+Está en [DESIGN.md](../DESIGN.md). Decide los puntos anteriores: lista corta de tamaños,
+texto de 16 a 18 px y densidad alta aplazada hasta medir una referencia de ese tipo.

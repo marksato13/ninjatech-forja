@@ -8,18 +8,19 @@ Actualizado el 24 de diciembre de 2026.
 
 | ID | Tarea | Responsable | Estado | Hecho cuando |
 |---|---|---|---|---|
+| T-03 | [Sistema de diseño](docs/DESIGN.md) ([#9](https://github.com/marksato13/ninjatech-forja/pull/9)) | Claude | EN CURSO | Mark lo aprueba (T-04) |
 | T-32 | Kit de despliegue ([#4](https://github.com/marksato13/ninjatech-forja/pull/4)) | Claude | EN CURSO | Un portal independiente arranca con datos ficticios |
 | T-14 | Núcleo de servicios ([#1](https://github.com/marksato13/ninjatech-forja/pull/1) y [#6](https://github.com/marksato13/ninjatech-forja/pull/6)) | Claude | EN CURSO | Un proyecto lo adopta y pasan sus pruebas |
 | T-25 | Facturación por OSE ([#3](https://github.com/marksato13/ninjatech-forja/pull/3)) | Claude | EN CURSO | Se prueban emisión, rechazo y reintento con el OSE elegido |
 
 ## Después
 
-- T-03 y T-04 · Redactar y aprobar el sistema de diseño.
 - T-05 · Convertirlo en variables de color, tipografía, espacio y movimiento.
 - T-06 · Terminar la interfaz de `landing-corporativo`.
 
 ## Decisiones pendientes
 
+- Mark: aprobar el sistema de diseño (T-04).
 - Mark: elegir el OSE (T-25).
 - Mark: decidir si la landing vive aquí o en [`ninjatech-base-web-corporativa`](https://github.com/marksato13/ninjatech-base-web-corporativa). Hoy está en los dos.
 
