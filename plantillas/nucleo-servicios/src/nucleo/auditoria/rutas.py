@@ -30,7 +30,7 @@ class Registro(BaseModel):
 @router.get("", response_model=list[Registro])
 def listar(
     limite: int = Query(default=100, ge=1, le=500),
-    t: Trabajo = Depends(requiere(Permiso.AUDITORIA_LEER)),
+    t: Trabajo = Depends(requiere(Permiso.AUDITORIA_LEER), scope="function"),
 ) -> list[Registro]:
     filas = t.db.scalars(
         select(RegistroAuditoria)

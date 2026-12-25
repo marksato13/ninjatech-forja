@@ -43,9 +43,21 @@ falta. Kuro no forma parte de la plantilla.
 | `--color-borde` | `#64748B` | Borde de controles | 4,4:1 (mínimo 3:1) |
 | `--color-acento` | `#2563EB` | Acción principal y enlaces | 4,8:1 |
 
-Los neutros tiran a azul para acompañar a la tinta de la marca. Los colores de estado
-(riesgo, correcto, aviso) se definen cuando una plantilla muestre datos; la landing no
-los necesita. El tema oscuro tampoco entra en esta versión.
+Los neutros tiran a azul para acompañar a la tinta de la marca. El tema oscuro no
+entra en esta versión.
+
+### Estados
+
+Propuestos con la plantilla 04, pendientes de aprobación. Todos superan 4,5:1 sobre el
+fondo y la superficie, y una prueba lo comprueba.
+
+| Variable | Valor | Uso | Forma de la marca |
+|---|---|---|---|
+| `--color-correcto` | `#0B6B45` | Resuelto, pagado, con acceso | Cuadrado lleno |
+| `--color-aviso` | `#8A5300` | Alguien tiene que actuar | Rombo vacío |
+| `--color-riesgo` | `#B42318` | Vencido, error, acción que quita algo | Rombo lleno |
+
+El estado siempre se escribe. El color y la forma solo ayudan a encontrarlo.
 
 ## Tipografía
 
@@ -84,8 +96,14 @@ para respetar el tamaño de letra del navegador.
 | Nivel | Dónde | Estado |
 |---|---|---|
 | Amplia | Páginas públicas | Definida aquí |
-| Media | Portal, intranet y marketplace | Pendiente, con la primera de esas plantillas |
+| Media | Portal, intranet y marketplace | Propuesta en `paquetes/panel`, pendiente de aprobación |
 | Alta | CRM y ERP | Pendiente: hace falta medir una referencia de ese tipo |
+
+En la densidad media, el título de página es de 32 px y el de sección de 24 px. El texto
+queda en 16 px y las filas de tabla llevan 12 px de aire. El menú va a la izquierda desde
+1024 px y tras un botón por debajo. Una tabla con menos de 672 px pasa a fichas. No hay
+animaciones de entrada: es una herramienta de uso diario. El tronco con ramas del plano
+se reutiliza para lo pendiente y para las conversaciones.
 
 ## Movimiento
 

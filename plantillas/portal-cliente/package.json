@@ -1,0 +1,29 @@
+{
+  "name": "portal-cliente",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Plantilla 04: portal donde cada cliente ve lo suyo",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "next typegen && tsc --noEmit",
+    "lint:check": "eslint ."
+  },
+  "dependencies": {
+    "@forja/panel": "workspace:*",
+    "@forja/tokens": "workspace:*",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^10.17.0",
+    "eslint-config-next": "^16.5.3",
+    "typescript": "~5.9.3"
+  }
+}

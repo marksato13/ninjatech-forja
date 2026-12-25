@@ -18,9 +18,9 @@ from nucleo.auth.guardia import (
     requiere,
     requiere_plataforma,
 )
-from nucleo.auth.roles import Permiso
+from nucleo.auth.roles import ROL_CLIENTE, Permiso
 from nucleo.comun.documento import ruc_valido
-from nucleo.db import transaccion
+from nucleo.db import EQUIPO, transaccion
 from nucleo.modelos import Membresia, Organizacion, RegistroAuditoria, Usuario
 from nucleo.organizaciones.servicio import usuario_por_invitacion
 
@@ -84,7 +84,7 @@ def crear_organizacion(datos: NuevaOrganizacion, ident: Identidad = Depends(requ
         raise REAUTENTICACION_REQUERIDA
     organizacion_id = uuid4()
     # La transacción fija la empresa nueva: la membresía y la auditoría pasan por RLS como cualquier otra.
-    with transaccion(organizacion=organizacion_id, usuario=ident.usuario_id) as db:
+    with transaccion(organizacion=organizacion_id, usuario=ident.usuario_id, alcance=EQUIPO) as db:
         if db.scalar(select(Organizacion.id).where(Organizacion.ruc == datos.ruc)) is not None:
             raise HTTPException(status.HTTP_409_CONFLICT, "Ya existe una organización con ese RUC")
         db.add(Organizacion(id=organizacion_id, razon_social=datos.razon_social, ruc=datos.ruc, estado="activa"))
@@ -109,7 +109,7 @@ def crear_organizacion(datos: NuevaOrganizacion, ident: Identidad = Depends(requ
 
 
 @miembros.get("", response_model=list[Miembro])
-def listar_miembros(t: Trabajo = Depends(requiere(Permiso.MIEMBRO_LEER))) -> list[Miembro]:
+def listar_miembros(t: Trabajo = Depends(requiere(Permiso.MIEMBRO_LEER), scope="function")) -> list[Miembro]:
     filas = t.db.execute(
         select(Membresia, Usuario)
         .join(Usuario, Usuario.id == Membresia.usuario_id)
@@ -124,7 +124,7 @@ def listar_miembros(t: Trabajo = Depends(requiere(Permiso.MIEMBRO_LEER))) -> lis
 
 @miembros.post("", response_model=MiembroCreado, status_code=status.HTTP_201_CREATED)
 def invitar(
-    datos: Invitacion, t: Trabajo = Depends(requiere(Permiso.MIEMBRO_INVITAR, reautenticacion=True))
+    datos: Invitacion, t: Trabajo = Depends(requiere(Permiso.MIEMBRO_INVITAR, reautenticacion=True), scope="function")
 ) -> MiembroCreado:
     org = t.contexto.organizacion_id
     usuario, token = usuario_por_invitacion(t.db, datos.correo, datos.nombre)
@@ -181,10 +181,13 @@ def _no_a_si_mismo(ctx: Contexto, m: Membresia) -> None:
 def cambiar_rol(
     membresia_id: UUID,
     datos: CambioDeRol,
-    t: Trabajo = Depends(requiere(Permiso.MIEMBRO_CAMBIAR_ROL, reautenticacion=True)),
+    t: Trabajo = Depends(requiere(Permiso.MIEMBRO_CAMBIAR_ROL, reautenticacion=True), scope="function"),
 ) -> Miembro:
     m = _membresia_de_mi_empresa(t, membresia_id)
     _no_a_si_mismo(t.contexto, m)
+    if m.rol == ROL_CLIENTE:
+        # Pasar a alguien externo al equipo le abriría los datos de todos los clientes.
+        raise HTTPException(status.HTTP_409_CONFLICT, "Una persona cliente no puede pasar al equipo")
     if datos.rol != "admin":
         _proteger_ultimo_admin(t, m)
     antes = m.rol
@@ -204,7 +207,8 @@ def cambiar_rol(
 
 @miembros.post("/{membresia_id}/desactivar", response_model=Miembro)
 def desactivar(
-    membresia_id: UUID, t: Trabajo = Depends(requiere(Permiso.MIEMBRO_DESACTIVAR, reautenticacion=True))
+    membresia_id: UUID,
+    t: Trabajo = Depends(requiere(Permiso.MIEMBRO_DESACTIVAR, reautenticacion=True), scope="function"),
 ) -> Miembro:
     """Rige en la petición siguiente del afectado: la guardia lee la membresía cada vez."""
     m = _membresia_de_mi_empresa(t, membresia_id)

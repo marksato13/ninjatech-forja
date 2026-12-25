@@ -22,6 +22,7 @@ test("los colores por defecto cumplen lo que promete DESIGN.md", () => {
     assert.ok(contraste(variable("tinta-suave"), fondo) >= 4.5);
     assert.ok(contraste(variable("acento"), fondo) >= 4.5);
     assert.ok(contraste(variable("borde"), fondo) >= 3);
+    for (const estado of ["correcto", "aviso", "riesgo"]) assert.ok(contraste(variable(estado), fondo) >= 4.5, estado);
   }
   assert.ok(contraste(variable("sobre-oscuro"), variable("acento")) >= 4.5);
   assert.ok(contraste(variable("sobre-oscuro"), variable("tinta")) >= 4.5);

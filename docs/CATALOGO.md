@@ -26,7 +26,7 @@ dice una, conviene confirmar cuál de estas quiere decir.
 | 01 | Landing + corporativo | Altísima | Bajo-medio | En curso |
 | 02 | Núcleo sobre el backend FastAPI existente (auth, multi-tenant, colas), según T-11 del 19 dic 2026 | Base de todo | — | En curso: rebanadas 1 y 2 de 6 |
 | 03 | Facturación electrónica SUNAT | Alta, obligatoria por ley | Medio-alto | Pendiente |
-| 04 | Portal del cliente | Media-alta | Medio-alto | Pendiente |
+| 04 | [Portal del cliente](../plantillas/portal-cliente/README.md) | Media-alta | Medio-alto | En revisión |
 | 05 | Reservas y citas | Alta | Medio | Pendiente |
 | 06 | E-commerce con pasarela peruana | Alta | Medio | Pendiente |
 | 07 | Portafolio de un profesional | Por medir | Bajo | Lista para probar con un cliente |
@@ -43,8 +43,8 @@ las tres plantillas que siguen. Hacerlo después obliga a rehacerlas.
 la ofrece integrada y convierte un proyecto de una vez en una suscripción
 mensual. Es la única de la lista que cambia el modelo de negocio.
 
-**04 ya existe a medias** dentro de `ninjasec-platform`: hay que extraerlo, no
-escribirlo de cero.
+**04 se apoya en 02**: usa su sesión, sus roles y su aislamiento, y añade solo lo que
+ve un cliente. De ella sale `paquetes/panel`, la base de los demás sistemas con sesión.
 
 ## Lo que deliberadamente no está en la lista
 
@@ -52,4 +52,5 @@ escribirlo de cero.
 - **Intranet**: se vende bien pero cada una es distinta; no se deja plantillar.
 - **LMS**: mercado real, pero compite con Moodle y Classroom gratis.
 
-Se revisará cuando las seis primeras estén cerradas.
+Mark pidió el 25 de diciembre de 2026 construir también marketplace e intranet, después
+del portal. El riesgo de arriba sigue vigente: se entregan como punto de partida.

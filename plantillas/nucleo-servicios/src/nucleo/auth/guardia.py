@@ -16,6 +16,7 @@ Cualquier error al comprobar termina en rechazo, nunca en paso (V16.5.3).
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
+from enum import StrEnum
 from uuid import UUID
 
 from fastapi import Depends, Header, HTTPException, Request, status
@@ -24,11 +25,11 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from nucleo.auditoria.bitacora import registrar_evento
-from nucleo.auth.roles import ROLES_DE_PLATAFORMA, Permiso, permisos_de
+from nucleo.auth.roles import ROL_CLIENTE, ROLES_DE_PLATAFORMA, permisos_de
 from nucleo.auth.seguridad import leer_token
 from nucleo.comun.peticion import DatosPeticion, datos_de_peticion
 from nucleo.config import configuracion
-from nucleo.db import transaccion
+from nucleo.db import EQUIPO, transaccion
 from nucleo.modelos import Membresia, Organizacion, SesionUsuario, Usuario
 
 _portador = HTTPBearer(auto_error=False)
@@ -56,10 +57,16 @@ class Contexto:
     usuario_id: UUID
     organizacion_id: UUID
     rol: str
-    permisos: frozenset[Permiso]
+    permisos: frozenset[StrEnum]
     peticion: DatosPeticion
     sesion_id: UUID | None = None
     reautenticada_en: datetime | None = None
+    cliente_id: UUID | None = None
+
+    @property
+    def alcance(self) -> str | UUID | None:
+        """Un `cliente` sin cliente no recibe alcance: la base no le entrega nada."""
+        return self.cliente_id if self.rol == ROL_CLIENTE else EQUIPO
 
 
 @dataclass
@@ -114,7 +121,7 @@ def contexto_de_empresa(
 
     with transaccion(usuario=ident.usuario_id) as db:
         fila = db.execute(
-            select(Membresia.rol)
+            select(Membresia.rol, Membresia.cliente_id)
             .join(Organizacion, Organizacion.id == Membresia.organization_id)
             .where(
                 Membresia.usuario_id == ident.usuario_id,
@@ -132,7 +139,7 @@ def contexto_de_empresa(
             detalle={"organizacion_pedida": str(organizacion_id)},
         )
         raise NO_ENCONTRADO
-    rol = fila[0]
+    rol, cliente_id = fila
     return Contexto(
         ident.usuario_id,
         organizacion_id,
@@ -141,6 +148,7 @@ def contexto_de_empresa(
         ident.peticion,
         ident.sesion_id,
         ident.reautenticada_en,
+        cliente_id,
     )
 
 
@@ -150,8 +158,11 @@ def reautenticacion_vigente(reautenticada_en: datetime | None) -> bool:
     return reautenticada_en + timedelta(minutes=configuracion().reautenticacion_minutos) > datetime.now(UTC)
 
 
-def requiere(permiso: Permiso, *, reautenticacion: bool = False) -> Callable[..., Iterator[Trabajo]]:
+def requiere(permiso: StrEnum, *, reautenticacion: bool = False) -> Callable[..., Iterator[Trabajo]]:
     """Dependencia de ruta: exige un permiso y entrega la transacción con contexto.
+
+    Se usa como `Depends(requiere(...), scope="function")`: así la transacción se
+    confirma antes de responder. Con el alcance normal, FastAPI responde primero.
 
     Con `reautenticacion=True` exige además clave + código confirmados hace poco
     (V7.5.3, L3 adoptado): asignar roles, invitar y desactivar usuarios.
@@ -178,7 +189,7 @@ def requiere(permiso: Permiso, *, reautenticacion: bool = False) -> Callable[...
                 detalle={"permiso": permiso.value},
             )
             raise REAUTENTICACION_REQUERIDA
-        with transaccion(organizacion=ctx.organizacion_id, usuario=ctx.usuario_id) as db:
+        with transaccion(organizacion=ctx.organizacion_id, usuario=ctx.usuario_id, alcance=ctx.alcance) as db:
             yield Trabajo(ctx, db)
 
     dependencia.permiso = permiso  # type: ignore[attr-defined]  # lo lee la prueba de rutas

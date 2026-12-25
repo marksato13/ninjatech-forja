@@ -46,6 +46,8 @@ class Membresia(Base):
     organization_id: Mapped[UUID] = mapped_column(ForeignKey("organizaciones.id"))
     usuario_id: Mapped[UUID] = mapped_column(ForeignKey("usuarios.id"))
     rol: Mapped[str] = mapped_column(String(40))
+    # Solo con rol `cliente`: a qué cliente pertenece esta persona.
+    cliente_id: Mapped[UUID | None]
     estado: Mapped[str] = mapped_column(String(20))
     creada_en: Mapped[datetime] = mapped_column(server_default=func.now())
 
