@@ -31,6 +31,7 @@ ninjatech-forja/
 │   ├── landing-corporativo/     Plantilla 01: landing + sitio corporativo
 │   ├── nucleo-servicios/        Plantilla 02: núcleo FastAPI (auth, multi-empresa, auditoría)
 │   ├── portal-cliente/          Plantilla 04: portal donde cada cliente ve lo suyo
+│   ├── intranet/                Plantilla 08: intranet con la cuenta de la empresa
 │   └── portafolio-profesional/  Plantilla 07: portafolio de una persona, seis diseños
 ├── paquetes/
 │   ├── panel/                   Sesión, entrada con MFA, estructura, tablas y formularios

@@ -9,8 +9,9 @@ Actualizado el 25 de diciembre de 2026.
 | ID | Tarea | Responsable | Estado | Hecho cuando |
 |---|---|---|---|---|
 | T-32 | Kit de despliegue ([#4](https://github.com/marksato13/ninjatech-forja/pull/4)) | Claude | BLOQUEADA: falta un proyecto que la pida | Un portal independiente arranca con datos ficticios |
-| T-14 | Núcleo de servicios ([#1](https://github.com/marksato13/ninjatech-forja/pull/1) y [#6](https://github.com/marksato13/ninjatech-forja/pull/6)) | Claude | BLOQUEADA: falta un proyecto que la pida | Un proyecto lo adopta y pasan sus pruebas |
-| Plantilla 04 | [Portal de cliente](plantillas/portal-cliente/README.md): solicitudes, documentos y pagos, con `paquetes/panel` para las que siguen | Claude | EN CURSO: PR abierto sobre #6 | Un cliente la prueba con sus datos |
+| Plantilla 08 | [Intranet](plantillas/intranet/README.md): cuenta de la empresa, trámites, documentos, comunicados y personas | Claude | EN CURSO: PR abierto | CI en verde y fusión autorizada |
+| Plantillas 09 a 12 | CRM, ERP, marketplace y portal de contenidos | Claude | PENDIENTE: después de la 08 | Cada una con su PR |
+| T-14 | [Núcleo de servicios](plantillas/nucleo-servicios/README.md): rebanadas 3 a 6 | Claude | BLOQUEADA: falta un proyecto que las pida | Un proyecto lo adopta y pasan sus pruebas |
 | T-25 | Facturación por OSE ([#3](https://github.com/marksato13/ninjatech-forja/pull/3)) | Claude | BLOQUEADA: falta un proyecto que la pida | Se prueban emisión, rechazo y reintento con el OSE elegido |
 
 ## Decisiones pendientes
@@ -19,6 +20,8 @@ Actualizado el 25 de diciembre de 2026.
 
 ## Hecho
 
+- Plantilla 04 · [Portal de cliente](plantillas/portal-cliente/README.md) con `paquetes/panel` ([#16](https://github.com/marksato13/ninjatech-forja/pull/16)). Falta probarla con un cliente real.
+- T-14, rebanadas 1 y 2 · Núcleo de servicios: empresas, roles, auditoría, MFA y sesiones ([#1](https://github.com/marksato13/ninjatech-forja/pull/1) y [#6](https://github.com/marksato13/ninjatech-forja/pull/6)).
 - Plantilla `portafolio-profesional`: un contenido, seis diseños y formulario de edición. Falta probarla con una persona real.
 - La landing vive solo aquí. Mark archivó los siete repositorios `ninjatech-base-*` el 24 de diciembre de 2026.
 - Landing para buscadores: `robots.txt`, `sitemap.xml`, datos de la empresa y validación del RUC, rescatados de `ninjatech-base-web-corporativa` ([#13](https://github.com/marksato13/ninjatech-forja/pull/13)).
