@@ -1,0 +1,125 @@
+# Qué puede editar la persona desde https://app.pagescms.org
+# Este archivo va en la raíz del repositorio del portafolio. Los campos siguen a contenido/esquema.ts.
+media:
+  input: public/fotos
+  output: /fotos
+  categories: [image]
+  extensions: [jpg, jpeg, png, webp]
+  rename: safe
+  maxsize: 2MB
+settings:
+  content:
+    merge: true
+content:
+  - name: portafolio
+    label: Mi portafolio
+    type: file
+    path: contenido/portafolio.json
+    fields:
+      - name: diseno
+        label: Diseño
+        type: select
+        required: true
+        options:
+          values:
+            - { value: carta, label: "Carta: presenta a la persona" }
+            - { value: consulta, label: "Consulta: parte de lo que necesita quien visita" }
+            - { value: ficha, label: "Ficha: compara obras en una tabla" }
+            - { value: corte, label: "Corte: obras sobre un perfil de terreno" }
+            - { value: lamina, label: "Lámina: un dibujo grande por proyecto" }
+            - { value: indice, label: "Índice: lista de nombres que se abre" }
+      - { name: acento, label: Color de enlaces, type: string, pattern: "^#[0-9a-fA-F]{6}$", description: "Formato #rrggbb. Vacío usa el del diseño." }
+      - name: persona
+        label: Sobre mí
+        type: object
+        fields:
+          - { name: nombre, label: Nombre, type: string, required: true }
+          - { name: profesion, label: Profesión, type: string, required: true }
+          - { name: especialidad, label: Especialidad, type: string }
+          - { name: ciudad, label: Ciudad, type: string, required: true }
+          - { name: colegiatura, label: Colegio profesional y número, type: string }
+          - { name: foto, label: Foto, type: image }
+      - name: presentacion
+        label: Presentación
+        type: object
+        fields:
+          - { name: titular, label: Frase principal, type: string, required: true, description: "Hasta 110 letras." }
+          - { name: parrafos, label: Párrafos, type: text, list: { min: 1, max: 5 } }
+      - name: servicios
+        label: Servicios
+        type: object
+        fields:
+          - { name: titulo, label: Título, type: string, required: true }
+          - name: elementos
+            label: Servicio
+            type: object
+            list: { min: 1, max: 8 }
+            fields:
+              - { name: titulo, label: Nombre, type: string, required: true }
+              - { name: descripcion, label: Qué incluye, type: text, required: true }
+      - name: trabajos
+        label: Trabajos
+        type: object
+        fields:
+          - { name: titulo, label: Título de la sección, type: string, required: true }
+          - name: elementos
+            label: Trabajo
+            type: object
+            list: { max: 12 }
+            fields:
+              - { name: titulo, label: Nombre, type: string, required: true }
+              - { name: anio, label: Año, type: number, required: true }
+              - { name: lugar, label: Lugar, type: string }
+              - { name: funcion, label: Qué hice yo, type: string, required: true, description: "Si fue en equipo, dígalo." }
+              - name: estado
+                label: Estado
+                type: select
+                required: true
+                options:
+                  values: [Terminado, En curso, Proyecto sin construir, Trabajo académico]
+              - { name: resumen, label: Resumen, type: text, required: true }
+              - name: datos
+                label: Dato
+                type: object
+                list: { max: 4 }
+                fields:
+                  - { name: nombre, label: Nombre, type: string, required: true }
+                  - { name: valor, label: Valor, type: string, required: true }
+              - { name: imagen, label: Imagen, type: image, description: "Horizontal, en proporción 3:2." }
+              - { name: descripcionImagen, label: Qué se ve en la imagen, type: string, description: "Obligatorio si hay imagen." }
+      - name: formacion
+        label: Formación
+        type: object
+        list: true
+        fields:
+          - { name: titulo, label: Título, type: string, required: true }
+          - { name: institucion, label: Institución, type: string, required: true }
+          - { name: anio, label: Año, type: number, required: true }
+      - name: preguntas
+        label: Preguntas frecuentes
+        type: object
+        list: { max: 8 }
+        fields:
+          - { name: pregunta, label: Pregunta, type: string, required: true }
+          - { name: respuesta, label: Respuesta, type: text, required: true }
+      - name: contacto
+        label: Contacto
+        type: object
+        fields:
+          - { name: invitacion, label: Qué debe escribirme, type: text, required: true }
+          - { name: correo, label: Correo, type: string, required: true }
+          - { name: whatsapp, label: WhatsApp, type: string, description: "Con código de país: +51 900 000 000." }
+          - { name: atencion, label: Horario, type: string }
+      - name: redes
+        label: Red o enlace
+        type: object
+        list: true
+        fields:
+          - { name: nombre, label: Nombre, type: string, required: true }
+          - { name: url, label: Dirección, type: string, required: true }
+      - name: seo
+        label: Para buscadores
+        type: object
+        fields:
+          - { name: descripcion, label: Descripción, type: text, required: true, description: "Hasta 160 letras." }
+          - { name: url, label: Dirección de la web, type: string, required: true, readonly: true }

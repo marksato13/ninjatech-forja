@@ -1,0 +1,128 @@
+/* Amarillo de papel de croquis, el que se pone encima del plano para corregirlo. */
+[data-diseno="indice"] {
+  --fondo: #ecc94b;
+  --tinta: #1c1a12;
+  --suave: #4a4220;
+  --acento: #6b1d12;
+  --fuente: var(--f-indice);
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 2rem;
+    align-items: baseline;
+    padding: 1.25rem var(--margen);
+  }
+  header a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .oficio span {
+    display: inline;
+  }
+  .oficio span::before {
+    content: ". ";
+  }
+  h1 {
+    max-width: 34ch;
+    padding: 1.5rem var(--margen) 3rem;
+    font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  .lista details {
+    border-top: 2px solid var(--tinta);
+  }
+  .lista details:last-child {
+    border-bottom: 2px solid var(--tinta);
+  }
+  .lista summary {
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0.5rem var(--margen);
+    transition: background-color 120ms;
+  }
+  .lista summary::-webkit-details-marker {
+    display: none;
+  }
+  .lista summary:focus-visible {
+    outline-offset: -3px;
+  }
+  .lista h3 {
+    font-size: clamp(2.25rem, 8.5vw, 7rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .lista summary span {
+    font-size: 1.25rem;
+    white-space: nowrap;
+  }
+  .lista summary span::after {
+    content: " +" / "";
+  }
+  .lista [open] summary span::after {
+    content: " −" / "";
+  }
+  @media (hover: hover) {
+    .lista summary:hover {
+      background: #f6dc7a;
+    }
+  }
+  .abierto {
+    display: grid;
+    gap: 1.5rem 3rem;
+    padding: 1rem var(--margen) 2.5rem;
+  }
+  .abierto .imagen {
+    background: #fbfbfd;
+  }
+  h2 {
+    font-size: 2rem;
+  }
+  .servicios h3 {
+    font-size: 1.25rem;
+  }
+  .servicios li + li {
+    margin-top: 1.25rem;
+  }
+  main > section:not(.lista) {
+    display: grid;
+    gap: 1rem 4rem;
+    padding: calc(var(--seccion) / 1.5) var(--margen) 0;
+  }
+  .contacto {
+    margin-top: var(--seccion);
+    padding: var(--seccion) var(--margen);
+    color: var(--fondo);
+    background: var(--tinta);
+  }
+  .contacto h2 {
+    margin-bottom: 1rem;
+  }
+  .contacto a:not(.principal) {
+    color: inherit;
+  }
+  .contacto .principal {
+    color: var(--tinta);
+    background: var(--fondo);
+  }
+  .contacto :focus-visible {
+    outline-color: var(--fondo);
+  }
+  .contacto .vias {
+    margin-top: 1.5rem;
+  }
+
+  @media (min-width: 56rem) {
+    .abierto {
+      grid-template-columns: 3fr 2fr;
+    }
+    main > section:not(.lista) {
+      grid-template-columns: 1fr 2fr;
+    }
+  }
+}

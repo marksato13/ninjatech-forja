@@ -1,0 +1,50 @@
+/*
+ * Variables del sistema de diseño. El porqué de cada valor está en docs/DESIGN.md.
+ *
+ * La marca de un cliente solo sustituye --color-acento, --color-tinta y
+ * --color-tinta-suave. Lo hace variablesDeMarca(), no este archivo.
+ */
+:root {
+  --color-fondo: #f6f7f9;
+  --color-superficie: #ffffff;
+  --color-tinta: #0f1c2e;
+  --color-tinta-suave: #495971;
+  --color-linea: #d5dbe4;
+  --color-borde: #64748b;
+  --color-acento: #2563eb;
+  --color-acento-fuerte: color-mix(in srgb, var(--color-acento) 82%, var(--color-tinta));
+  --color-sobre-oscuro: #ffffff;
+
+  /* La plantilla define --fuente-cargada con la fuente que sirve ella misma. */
+  --fuente-texto: var(--fuente-cargada, system-ui), sans-serif;
+
+  --texto-14: 0.875rem;
+  --texto-16: 1rem;
+  --texto-18: 1.125rem;
+  --texto-24: 1.5rem;
+  --texto-32: 2rem;
+  --texto-48: 3rem;
+  --texto-64: 4rem;
+  /* Unos 66 caracteres: en esta fuente el cero, que define `ch`, es ancho. */
+  --medida-linea: 48ch;
+
+  --espacio-4: 0.25rem;
+  --espacio-8: 0.5rem;
+  --espacio-12: 0.75rem;
+  --espacio-16: 1rem;
+  --espacio-24: 1.5rem;
+  --espacio-32: 2rem;
+  --espacio-48: 3rem;
+  --espacio-64: 4rem;
+  --espacio-96: 6rem;
+
+  --ancho-contenido: 75rem;
+  --radio-control: 6px;
+  --radio-superficie: 12px;
+  --area-toque: 44px;
+
+  --duracion-respuesta: 120ms;
+  --duracion-apertura: 180ms;
+  --duracion-plano: 600ms;
+  --curva: cubic-bezier(0.2, 0, 0, 1);
+}

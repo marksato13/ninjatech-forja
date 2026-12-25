@@ -27,7 +27,16 @@
       "acciones": [
         { "etiqueta": "Pedir un diagnóstico", "destino": "#llamada", "enfasis": "principal" },
         { "etiqueta": "Ver los servicios", "destino": "#servicios", "enfasis": "secundaria" }
-      ]
+      ],
+      "plano": {
+        "titulo": "Lo primero que revisamos",
+        "centro": "Su empresa",
+        "ramas": [
+          { "nombre": "Red", "elementos": ["Firewall", "Segmentación"] },
+          { "nombre": "Servidores", "elementos": ["Respaldos", "Directorio activo"] },
+          { "nombre": "Accesos", "elementos": ["Quién entra", "Qué está expuesto"] }
+        ]
+      }
     },
     {
       "tipo": "servicios",
@@ -88,7 +97,6 @@
       ]
     }
   ],
-  "paginas": [],
   "pie": {
     "enlaces": [
       { "etiqueta": "Servicios", "destino": "#servicios" },

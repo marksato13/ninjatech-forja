@@ -29,6 +29,7 @@ dice una, conviene confirmar cuál de estas quiere decir.
 | 04 | Portal del cliente | Media-alta | Medio-alto | Pendiente |
 | 05 | Reservas y citas | Alta | Medio | Pendiente |
 | 06 | E-commerce con pasarela peruana | Alta | Medio | Pendiente |
+| 07 | Portafolio de un profesional | Por medir | Bajo | Lista para probar con un cliente |
 
 ## Por qué este orden
 

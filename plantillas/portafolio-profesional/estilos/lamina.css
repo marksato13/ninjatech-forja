@@ -1,0 +1,109 @@
+/* Papel blanco y azul de copia. Jost viene de las geométricas con que se rotulaban planos. */
+[data-diseno="lamina"] {
+  --fondo: #fbfbfd;
+  --tinta: #1b1c22;
+  --suave: #565a68;
+  --acento: #1b47a8;
+  --fuente: var(--f-lamina);
+  font-size: 1.125rem;
+
+  .portada {
+    display: grid;
+    gap: 2rem 4rem;
+    padding: var(--seccion) var(--margen);
+  }
+  h1 {
+    font-size: clamp(2.25rem, 6vw, 4.5rem);
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+  }
+  .portada a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .laminas article {
+    margin: 0 clamp(0.75rem, 2vw, 2rem) clamp(1.5rem, 4vw, 4rem);
+    border: 2px solid var(--tinta);
+  }
+  .laminas .imagen {
+    max-height: 82svh;
+    object-fit: contain;
+    padding: clamp(0.5rem, 3vw, 3rem);
+  }
+  .cajetin {
+    display: grid;
+  }
+  .imagen + .cajetin {
+    border-top: 2px solid var(--tinta);
+  }
+  .cajetin > * {
+    padding: 1rem 1.25rem;
+  }
+  .cajetin h3 {
+    font-size: 1.75rem;
+    font-weight: 500;
+  }
+  .cajetin p,
+  .cajetin .datos {
+    margin: 0;
+    border-top: 1px solid var(--tinta);
+  }
+  h2 {
+    font-size: 1.75rem;
+    font-weight: 500;
+  }
+  .servicios h3 {
+    font-size: 1.25rem;
+    font-weight: 500;
+  }
+  .servicios li + li {
+    margin-top: 1.25rem;
+  }
+  main > .quien,
+  main > .servicios,
+  main > .preguntas,
+  main > .formacion,
+  .contacto {
+    display: grid;
+    gap: 1rem 4rem;
+    padding: calc(var(--seccion) / 2) var(--margen);
+  }
+  .contacto {
+    margin-top: var(--seccion);
+    color: #ffffff;
+    background: var(--acento);
+  }
+  .contacto a:not(.principal) {
+    color: inherit;
+  }
+  .contacto .principal {
+    color: var(--acento);
+    background: #ffffff;
+  }
+  .contacto :focus-visible {
+    outline-color: #ffffff;
+  }
+
+  @media (min-width: 56rem) {
+    .portada {
+      grid-template-columns: 3fr 1fr;
+      align-items: end;
+    }
+    .cajetin {
+      grid-template-columns: 1.2fr 2fr 2fr;
+    }
+    .cajetin p,
+    .cajetin .datos {
+      border-top: 0;
+      border-left: 1px solid var(--tinta);
+    }
+    main > .quien,
+    main > .servicios,
+    main > .preguntas,
+    main > .formacion {
+      grid-template-columns: 1fr 2fr;
+    }
+  }
+}
