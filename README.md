@@ -17,10 +17,11 @@ En `landing-corporativo`, empieza por el contenido y comprueba el resultado en p
 | Archivo | Qué controla |
 |---|---|
 | `contenido/sitio.json` | Textos, orden de secciones, servicios y contacto |
-| `app/globals.css` | Estilos básicos de la plantilla |
+| `app/globals.css` | Estilos de la plantilla |
+| `paquetes/tokens` | Colores, tipografía y espacios. La marca del cliente se define en `sitio.json` |
 
 Si hace falta cambiar código, distingue lo específico del cliente de las mejoras
-que otros proyectos podrían reutilizar. Los paquetes de tokens y UI están previstos.
+que otros proyectos podrían reutilizar. El paquete de UI está previsto.
 
 ## Estructura
 
@@ -28,9 +29,13 @@ que otros proyectos podrían reutilizar. Los paquetes de tokens y UI están prev
 ninjatech-forja/
 ├── plantillas/
 │   ├── landing-corporativo/     Plantilla 01: landing + sitio corporativo
-│   └── nucleo-servicios/        Plantilla 02: núcleo FastAPI (auth, multi-empresa, auditoría)
+│   ├── nucleo-servicios/        Plantilla 02: núcleo FastAPI (auth, multi-empresa, auditoría)
+│   └── portafolio-profesional/  Plantilla 07: portafolio de una persona, seis diseños
+├── paquetes/
+│   └── tokens/                  Variables del sistema de diseño y marca del cliente
 ├── docs/
 │   ├── ACEPTACION.md            Criterios de adopción y actualización
+│   ├── DESIGN.md                Sistema de diseño aprobado
 │   ├── CATALOGO.md              Qué plantilla sirve para qué venta
 │   └── ingenieria-inversa/      Sistemas de diseño medidos de sitios de referencia
 └── .github/workflows/           CI de tipos, lint y compilación
@@ -41,7 +46,7 @@ ninjatech-forja/
 - **Next.js 16** (App Router) + **TypeScript** en modo estricto
 - **pnpm workspaces** para el monorepo
 - Contenido en JSON validado con **Zod** al compilar
-- Componentes de la portada en `app/page.tsx`
+- Componentes de la portada en `componentes/`
 
 Núcleo de servicios (T-11): **FastAPI** + PostgreSQL, gestionado con **uv**,
 fuera del workspace de pnpm. Detalle en su [README](plantillas/nucleo-servicios/README.md).
@@ -59,12 +64,13 @@ pnpm --filter landing-corporativo dev
 
 ## Estado
 
+Qué está en curso y qué sigue: [PLAN.md](PLAN.md).
+
 | Plantilla | Estado |
 |---|---|
-| `landing-corporativo` | Andamiaje. Pendiente el sistema de diseño. |
+| `landing-corporativo` | Lista para adaptar a un cliente. Falta el icono del sitio. |
+| `portafolio-profesional` | [Seis diseños](plantillas/portafolio-profesional/README.md), con ejemplos de psicología, ingeniería civil y arquitectura. Falta probar la edición con un cliente. |
 | `nucleo-servicios` | Rebanadas 1 y 2 de 6: identidad, MFA, RLS, auditoría y sesión completa. Ver su [README](plantillas/nucleo-servicios/README.md). |
 
-El sistema de diseño se extrae de sitios de referencia con el método descrito en
-[`docs/ingenieria-inversa/METODO.md`](docs/ingenieria-inversa/METODO.md).
-Hasta que exista esa dirección, no se escribe interfaz: una interfaz sin
-dirección sale genérica y no se puede vender dos veces.
+El [sistema de diseño](docs/DESIGN.md) parte de medidas tomadas en sitios de
+referencia con [este método](docs/ingenieria-inversa/METODO.md).

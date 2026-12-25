@@ -1,9 +1,19 @@
+import { FONDO, variablesDeMarca } from "@forja/tokens/marca";
 import type { Metadata, Viewport } from "next";
+import { Atkinson_Hyperlegible_Next } from "next/font/google";
+import { Cabecera } from "@/componentes/Cabecera";
+import { Pie } from "@/componentes/Pie";
 import { sitio, verificarDestinos } from "@/contenido/cargar";
 import "./globals.css";
 
 // Se ejecuta al construir: detiene el build si hay un enlace sin destino.
 verificarDestinos();
+
+// Se descarga al construir y se sirve desde el propio sitio.
+const fuente = Atkinson_Hyperlegible_Next({
+  subsets: ["latin"],
+  variable: "--fuente-cargada",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(sitio.seo.url),
@@ -19,60 +29,29 @@ export const metadata: Metadata = {
     siteName: sitio.marca.nombre,
     locale: sitio.seo.idioma.replace("-", "_"),
     type: "website",
+    ...(sitio.seo.imagenCompartir && { images: [sitio.seo.imagenCompartir] }),
   },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  themeColor: FONDO,
   // Sin maximumScale ni userScalable: impedir el zoom rompe la accesibilidad.
 };
 
 export default function RaizDelDocumento({ children }: { children: React.ReactNode }) {
   return (
-    <html lang={sitio.seo.idioma}>
+    <html lang={sitio.seo.idioma} className={fuente.variable} style={variablesDeMarca(sitio.marca.colores)}>
       <body>
         <a className="saltar" href="#contenido">
           Saltar al contenido
         </a>
-
-        <header>
-          <p className="marca">
-            <strong>{sitio.marca.nombre}</strong> <span>{sitio.marca.descriptor}</span>
-          </p>
-          <nav aria-label="Principal">
-            <ul>
-              {sitio.navegacion.map((elemento) => (
-                <li key={elemento.destino}>
-                  <a href={elemento.destino}>{elemento.etiqueta}</a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </header>
-
-        <main id="contenido">{children}</main>
-
-        <footer>
-          <p>
-            {sitio.pie.razonSocial ?? sitio.marca.nombre}
-            {sitio.contacto.ciudad ? ` · ${sitio.contacto.ciudad}` : ""}
-          </p>
-          <p>
-            <a href={`mailto:${sitio.contacto.correo}`}>{sitio.contacto.correo}</a>
-          </p>
-          {sitio.pie.enlaces.length > 0 && (
-            <nav aria-label="Pie de página">
-              <ul>
-                {sitio.pie.enlaces.map((elemento) => (
-                  <li key={elemento.destino}>
-                    <a href={elemento.destino}>{elemento.etiqueta}</a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          )}
-        </footer>
+        <Cabecera />
+        <main id="contenido" tabIndex={-1}>
+          {children}
+        </main>
+        <Pie />
       </body>
     </html>
   );
