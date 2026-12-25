@@ -1,8 +1,9 @@
 import { z } from "zod";
-import { invitarAlEquipo, quitarAcceso } from "../acciones/cuenta.ts";
+import { invitarAlEquipo } from "../acciones/cuenta.ts";
 import { leer } from "../api.ts";
 import { Estado } from "../componentes/Estado.tsx";
 import { Campo, Formulario, Seleccion } from "../componentes/Formulario.tsx";
+import { QuitarAcceso } from "../componentes/QuitarAcceso.tsx";
 import { Tabla } from "../componentes/Tabla.tsx";
 import { sesionActual } from "../sesion.ts";
 
@@ -31,9 +32,7 @@ export async function PaginaEquipo() {
             ROL[m.rol],
             m.estado === "activa" ? <Estado tono="correcto">Con acceso</Estado> : <Estado tono="neutro">Sin acceso</Estado>,
             m.estado === "activa" && m.usuario_id !== yo.id ? (
-              <Formulario key="quitar" accion={quitarAcceso} boton="Quitar acceso" enCurso="Quitando…" enfasis="peligro">
-                <input type="hidden" name="id" value={m.membresia_id} />
-              </Formulario>
+              <QuitarAcceso key="quitar" membresia={m.membresia_id} persona={m.nombre} />
             ) : null,
           ],
         }))}

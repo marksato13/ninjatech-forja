@@ -1,6 +1,6 @@
-import { quitarAcceso } from "@forja/panel/acciones/cuenta";
 import { Estado, type Tono } from "@forja/panel/componentes/Estado";
 import { Campo, Formulario } from "@forja/panel/componentes/Formulario";
+import { QuitarAcceso } from "@forja/panel/componentes/QuitarAcceso";
 import { Tabla } from "@forja/panel/componentes/Tabla";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -49,9 +49,7 @@ export default async function FichaDeCliente({ params }: Props) {
                     {ACCESO[p.estado]!.texto}
                   </Estado>,
                   p.estado !== "desactivada" ? (
-                    <Formulario key="q" accion={quitarAcceso} boton="Quitar acceso" enCurso="Quitando…" enfasis="peligro">
-                      <input type="hidden" name="id" value={p.membresia_id} />
-                    </Formulario>
+                    <QuitarAcceso key="q" membresia={p.membresia_id} persona={p.nombre} />
                   ) : null,
                 ],
               }))}

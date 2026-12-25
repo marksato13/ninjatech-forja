@@ -49,7 +49,7 @@ test("después de entrar solo se vuelve a páginas propias", () => {
 test("los importes conservan sus céntimos y las fechas su día", () => {
   assert.match(dinero("9999999999.99", "PEN"), /^S\/\s9,999,999,999\.99$/);
   assert.match(diaCivil("2026-12-31"), /31/);
-  assert.equal(tamano(10), "1 KB");
-  assert.equal(tamano(1.5 * 1024 ** 2), "1.5 MB");
+  assert.equal(tamano(10), "1\u00a0KB");
+  assert.equal(tamano(1.5 * 1024 ** 2), "1.5\u00a0MB");
   assert.equal(cuenta(1, "solicitud", "solicitudes"), "1 solicitud");
 });

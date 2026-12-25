@@ -140,6 +140,7 @@ export function CampoDeCodigo({ nombre }: { nombre: string }) {
       className="codigo"
       inputMode="numeric"
       autoComplete="one-time-code"
+      spellCheck={false}
       maxLength={7}
       required
     />

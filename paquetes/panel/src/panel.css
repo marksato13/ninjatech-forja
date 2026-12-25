@@ -74,6 +74,12 @@ a {
   text-underline-offset: 0.2em;
 }
 
+a,
+button,
+summary {
+  touch-action: manipulation;
+}
+
 code {
   font-family: ui-monospace, monospace;
   overflow-wrap: anywhere;
@@ -363,6 +369,13 @@ summary {
     border-color: var(--color-acento-fuerte);
   }
 
+  a:not(.boton):hover,
+  summary:hover,
+  .enlace:hover {
+    color: var(--color-acento-fuerte);
+    text-decoration-thickness: 2px;
+  }
+
   .menu nav a:hover,
   .filtro a:hover {
     background: var(--color-fondo);
@@ -576,8 +589,8 @@ td .formulario {
   min-width: min(16rem, 100%);
 }
 
-td details[open] > .formulario {
-  margin-block-start: var(--espacio-24);
+td details[open] > :is(p, .formulario) {
+  margin-block-start: var(--espacio-16);
 }
 
 td .formulario:has(.identidad) .boton,

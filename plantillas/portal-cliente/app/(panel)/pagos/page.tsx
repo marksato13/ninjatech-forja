@@ -57,6 +57,7 @@ export default async function Pagos({ searchParams }: PageProps<"/pagos">) {
                         <Campo nombre="pagado_el" etiqueta="Fecha del pago" type="date" required />
                         <Campo nombre="referencia" etiqueta="Número de operación (opcional)" maxLength={100} />
                       </Formulario>
+                      <p>Si se registró por error, anúlelo. No se puede deshacer.</p>
                       <Formulario accion={anularCobro} boton="Anular cobro" enCurso="Anulando…" enfasis="peligro">
                         <input type="hidden" name="id" value={c.id} />
                       </Formulario>
