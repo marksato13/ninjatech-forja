@@ -8,6 +8,11 @@ from ayudas import area_nueva, publicar, subir
 def test_llega_a_su_area_y_registra_quien_falta(elena, persona):
     area = f"Área {uuid4().hex[:6]}"
     a, b, fuera = persona(area=area), persona(area=area), persona()
+
+    def pendientes():
+        return a.get("/intranet/resumen").json()["comunicados_por_confirmar"]
+
+    antes = pendientes()
     assert publicar(a).status_code == 403
     assert publicar(elena, area="No existe").status_code == 409
     c = publicar(elena, area=area, pide_confirmar=True).json()
@@ -15,10 +20,10 @@ def test_llega_a_su_area_y_registra_quien_falta(elena, persona):
     assert c["destinatarios"] == 2 and len(c["faltan"]) == 2 and c["por_confirmar"] is False
     assert fuera.get(ruta).status_code == 404 and fuera.post(f"{ruta}/confirmar").status_code == 404
     assert a.get(ruta).json()["por_confirmar"] is True and a.get(ruta).json()["faltan"] is None
-    assert a.get("/intranet/resumen").json()["comunicados_por_confirmar"] == 1
+    assert pendientes() == antes + 1
     for _ in range(2):
         assert a.post(f"{ruta}/confirmar").status_code == 204
-    assert a.get("/intranet/resumen").json()["comunicados_por_confirmar"] == 0
+    assert pendientes() == antes
     assert elena.get(ruta).json()["faltan"] == [b.get("/auth/yo").json()["nombre"]]
     assert elena.post(f"{ruta}/retirar").status_code == 204
     assert a.get(ruta).status_code == 404
