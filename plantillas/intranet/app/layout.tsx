@@ -3,7 +3,6 @@ import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible_Next } from "next/font/google";
 import { sitio } from "@/contenido/cargar";
 import "@forja/panel/panel.css";
-import "./intranet.css";
 
 // Se descarga al construir y se sirve desde el propio sitio.
 const fuente = Atkinson_Hyperlegible_Next({ subsets: ["latin"], variable: "--fuente-cargada" });

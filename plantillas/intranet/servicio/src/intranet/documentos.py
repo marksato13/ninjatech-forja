@@ -10,11 +10,12 @@ from fastapi.responses import FileResponse
 from nucleo.auditoria.servicio import registrar
 from nucleo.auth.guardia import NO_ENCONTRADO, Trabajo, requiere
 from nucleo.comun.archivos import AlmacenLocal, recibir
+from nucleo.comun.consultas import contiene, nombres
 from nucleo.comun.entrada import FILAS_POR_PAGINA, Entrada, Pagina
 from pydantic import BaseModel, Field
 from sqlalchemy import func, or_, select
 
-from intranet.comun import contiene, es_admin, nombres
+from intranet.comun import es_admin
 from intranet.config import configuracion
 from intranet.modelos import Documento, Version
 from intranet.permisos import PermisoIntranet

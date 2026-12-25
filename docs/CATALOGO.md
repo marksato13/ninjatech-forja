@@ -30,7 +30,8 @@ dice una, conviene confirmar cuál de estas quiere decir.
 | 05 | Reservas y citas | Alta | Medio | Pendiente |
 | 06 | E-commerce con pasarela peruana | Alta | Medio | Pendiente |
 | 07 | Portafolio de un profesional | Por medir | Bajo | Lista para probar con un cliente |
-| 08 | [Intranet](../plantillas/intranet/README.md) | Media | Medio-alto | En revisión |
+| 08 | [Intranet](../plantillas/intranet/README.md) | Media | Medio-alto | Lista para probar con un cliente |
+| 09 | [CRM](../plantillas/crm/README.md) | Por medir | Medio-alto | En revisión |
 
 ## Por qué este orden
 

@@ -1,7 +1,7 @@
 import { dia } from "@forja/panel/formato";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Buscador } from "@/componentes/Buscador";
+import { Buscador } from "@forja/panel/componentes/Buscador";
 import { buscar } from "@/lib/datos";
 
 export const metadata: Metadata = { title: "Buscar" };
@@ -16,7 +16,7 @@ export default async function Buscar({ searchParams }: PageProps<"/buscar">) {
       <header className="titulo">
         <h1>Buscar</h1>
       </header>
-      <Buscador key={texto} valor={texto} />
+      <Buscador ruta="/buscar" etiqueta="Buscar personas, documentos o comunicados" obligatorio key={texto} valor={texto} />
       {r && total === 0 && (
         <p role="status">
           No hay nada con «{texto}». Pruebe con menos palabras.

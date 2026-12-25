@@ -2,7 +2,7 @@ import { Formulario } from "@forja/panel/componentes/Formulario";
 import { cuenta, dia } from "@forja/panel/formato";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Retirar } from "@/componentes/Retirar";
+import { Retirar } from "@forja/panel/componentes/Retirar";
 import { confirmarLectura, retirarComunicado } from "@/lib/acciones";
 import { comunicado, resumen } from "@/lib/datos";
 

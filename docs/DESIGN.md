@@ -97,13 +97,17 @@ para respetar el tamaño de letra del navegador.
 |---|---|---|
 | Amplia | Páginas públicas | Definida aquí |
 | Media | Portal, intranet y marketplace | Propuesta en `paquetes/panel`, pendiente de aprobación |
-| Alta | CRM y ERP | Pendiente: hace falta medir una referencia de ese tipo |
+| Alta | CRM y ERP | Propuesta en `paquetes/panel`, sin referencia medida y pendiente de aprobación |
 
 En la densidad media, el título de página es de 32 px y el de sección de 24 px. El texto
 queda en 16 px y las filas de tabla llevan 12 px de aire. El menú va a la izquierda desde
 1024 px y tras un botón por debajo. Una tabla con menos de 672 px pasa a fichas. No hay
 animaciones de entrada: es una herramienta de uso diario. El tronco con ramas del plano
 se reutiliza para lo pendiente y para las conversaciones.
+
+La densidad alta se pide con `data-densidad="alta"` y solo actúa con ratón y desde 1024 px:
+texto de 14 px, controles de 32 px y filas con 8 px de aire. Con el dedo, a cualquier ancho,
+todo conserva los 44 px y el texto de 16 px.
 
 ## Movimiento
 

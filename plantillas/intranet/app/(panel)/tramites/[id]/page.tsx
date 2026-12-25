@@ -3,7 +3,7 @@ import { dia, diaCivil, momento } from "@forja/panel/formato";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Decision } from "@/componentes/Decision";
-import { Retirar } from "@/componentes/Retirar";
+import { Retirar } from "@forja/panel/componentes/Retirar";
 import { cancelarTramite, decidirTramite } from "@/lib/acciones";
 import { estadoDeTramite, tramite } from "@/lib/datos";
 

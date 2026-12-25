@@ -73,12 +73,14 @@ export async function leerError(r: Response): Promise<ErrorDeApi> {
   return new ErrorDeApi(r.status, mensaje, r.headers.get("x-reautenticacion") === "requerida");
 }
 
-/** Lee datos para una página. Lo que no existe o no es suyo muestra la página 404. */
+const NO_ESTA = [403, 404, 422];
+
+/** Lee datos para una página. Lo que no existe, no es suyo o es una dirección mal escrita muestra la 404. */
 export async function leer<E extends z.ZodType>(ruta: string, esquema: E): Promise<z.output<E>> {
   try {
     return esquema.parse(await (await pedir(ruta)).json());
   } catch (error) {
-    if (error instanceof ErrorDeApi && (error.estado === 404 || error.estado === 403)) notFound();
+    if (error instanceof ErrorDeApi && NO_ESTA.includes(error.estado)) notFound();
     throw error;
   }
 }

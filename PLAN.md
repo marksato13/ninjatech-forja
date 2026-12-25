@@ -9,8 +9,9 @@ Actualizado el 25 de diciembre de 2026.
 | ID | Tarea | Responsable | Estado | Hecho cuando |
 |---|---|---|---|---|
 | T-32 | Kit de despliegue ([#4](https://github.com/marksato13/ninjatech-forja/pull/4)) | Claude | BLOQUEADA: falta un proyecto que la pida | Un portal independiente arranca con datos ficticios |
-| Plantilla 08 | [Intranet](plantillas/intranet/README.md): cuenta de la empresa, trámites, documentos, comunicados y personas | Claude | EN CURSO: PR abierto | CI en verde y fusión autorizada |
-| Plantillas 09 a 12 | CRM, ERP, marketplace y portal de contenidos | Claude | PENDIENTE: después de la 08 | Cada una con su PR |
+| Plantilla 08 | [Intranet](plantillas/intranet/README.md): cuenta de la empresa, trámites, documentos, comunicados y personas | Claude | HECHA: [#17](https://github.com/marksato13/ninjatech-forja/pull/17) | CI en verde y fusión autorizada |
+| Plantilla 09 | [CRM](plantillas/crm/README.md): embudo, contactos, tareas, correos en cola y entradas de interesados | Claude | EN CURSO: PR abierto | CI en verde y fusión autorizada |
+| Plantillas 10 a 12 | ERP, marketplace y portal de contenidos | Claude | PENDIENTE: después de la 09 | Cada una con su PR |
 | T-14 | [Núcleo de servicios](plantillas/nucleo-servicios/README.md): rebanadas 3 a 6 | Claude | BLOQUEADA: falta un proyecto que las pida | Un proyecto lo adopta y pasan sus pruebas |
 | T-25 | Facturación por OSE ([#3](https://github.com/marksato13/ninjatech-forja/pull/3)) | Claude | BLOQUEADA: falta un proyecto que la pida | Se prueban emisión, rechazo y reintento con el OSE elegido |
 
