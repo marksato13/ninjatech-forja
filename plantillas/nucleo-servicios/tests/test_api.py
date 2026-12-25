@@ -275,6 +275,10 @@ def test_toda_ruta_protegida_declara_permiso_o_identidad():
         assert con_permiso or requiere_plataforma in llamadas or identidad in llamadas, (
             f"{ruta.methods} {ruta.path} no pasa por la guardia"
         )
+        for d in ruta.dependant.dependencies:
+            if hasattr(d.call, "permiso"):
+                # Sin esto FastAPI responde antes del commit y un fallo al confirmar parecería un éxito.
+                assert d.scope == "function", f"{ruta.methods} {ruta.path} responde antes de confirmar"
         if ruta.path.startswith(("/clientes", "/miembros", "/auditoria")):
             assert con_permiso, f"{ruta.path} es de empresa y no declara permiso"
         if ruta.path.startswith("/miembros") and ruta.methods & {"POST", "PATCH"}:

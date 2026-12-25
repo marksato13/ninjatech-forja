@@ -109,7 +109,7 @@ def crear_organizacion(datos: NuevaOrganizacion, ident: Identidad = Depends(requ
 
 
 @miembros.get("", response_model=list[Miembro])
-def listar_miembros(t: Trabajo = Depends(requiere(Permiso.MIEMBRO_LEER))) -> list[Miembro]:
+def listar_miembros(t: Trabajo = Depends(requiere(Permiso.MIEMBRO_LEER), scope="function")) -> list[Miembro]:
     filas = t.db.execute(
         select(Membresia, Usuario)
         .join(Usuario, Usuario.id == Membresia.usuario_id)
@@ -124,7 +124,7 @@ def listar_miembros(t: Trabajo = Depends(requiere(Permiso.MIEMBRO_LEER))) -> lis
 
 @miembros.post("", response_model=MiembroCreado, status_code=status.HTTP_201_CREATED)
 def invitar(
-    datos: Invitacion, t: Trabajo = Depends(requiere(Permiso.MIEMBRO_INVITAR, reautenticacion=True))
+    datos: Invitacion, t: Trabajo = Depends(requiere(Permiso.MIEMBRO_INVITAR, reautenticacion=True), scope="function")
 ) -> MiembroCreado:
     org = t.contexto.organizacion_id
     usuario, token = usuario_por_invitacion(t.db, datos.correo, datos.nombre)
@@ -181,7 +181,7 @@ def _no_a_si_mismo(ctx: Contexto, m: Membresia) -> None:
 def cambiar_rol(
     membresia_id: UUID,
     datos: CambioDeRol,
-    t: Trabajo = Depends(requiere(Permiso.MIEMBRO_CAMBIAR_ROL, reautenticacion=True)),
+    t: Trabajo = Depends(requiere(Permiso.MIEMBRO_CAMBIAR_ROL, reautenticacion=True), scope="function"),
 ) -> Miembro:
     m = _membresia_de_mi_empresa(t, membresia_id)
     _no_a_si_mismo(t.contexto, m)
@@ -207,7 +207,8 @@ def cambiar_rol(
 
 @miembros.post("/{membresia_id}/desactivar", response_model=Miembro)
 def desactivar(
-    membresia_id: UUID, t: Trabajo = Depends(requiere(Permiso.MIEMBRO_DESACTIVAR, reautenticacion=True))
+    membresia_id: UUID,
+    t: Trabajo = Depends(requiere(Permiso.MIEMBRO_DESACTIVAR, reautenticacion=True), scope="function"),
 ) -> Miembro:
     """Rige en la petición siguiente del afectado: la guardia lee la membresía cada vez."""
     m = _membresia_de_mi_empresa(t, membresia_id)

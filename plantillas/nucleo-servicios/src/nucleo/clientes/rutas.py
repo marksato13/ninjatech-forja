@@ -48,7 +48,7 @@ def _salida(c: Cliente) -> ClienteSalida:
 
 
 @router.get("", response_model=list[ClienteSalida])
-def listar(t: Trabajo = Depends(requiere(Permiso.CLIENTE_LEER))) -> list[ClienteSalida]:
+def listar(t: Trabajo = Depends(requiere(Permiso.CLIENTE_LEER), scope="function")) -> list[ClienteSalida]:
     filas = t.db.scalars(
         select(Cliente).where(Cliente.organization_id == t.contexto.organizacion_id).order_by(Cliente.razon_social)
     )
@@ -56,7 +56,7 @@ def listar(t: Trabajo = Depends(requiere(Permiso.CLIENTE_LEER))) -> list[Cliente
 
 
 @router.get("/{cliente_id}", response_model=ClienteSalida)
-def ver(cliente_id: UUID, t: Trabajo = Depends(requiere(Permiso.CLIENTE_LEER))) -> ClienteSalida:
+def ver(cliente_id: UUID, t: Trabajo = Depends(requiere(Permiso.CLIENTE_LEER), scope="function")) -> ClienteSalida:
     c = t.db.scalar(
         select(Cliente).where(Cliente.id == cliente_id, Cliente.organization_id == t.contexto.organizacion_id)
     )
@@ -66,7 +66,9 @@ def ver(cliente_id: UUID, t: Trabajo = Depends(requiere(Permiso.CLIENTE_LEER))) 
 
 
 @router.post("", response_model=ClienteSalida, status_code=status.HTTP_201_CREATED)
-def crear(datos: NuevoCliente, t: Trabajo = Depends(requiere(Permiso.CLIENTE_CREAR))) -> ClienteSalida:
+def crear(
+    datos: NuevoCliente, t: Trabajo = Depends(requiere(Permiso.CLIENTE_CREAR), scope="function")
+) -> ClienteSalida:
     org = t.contexto.organizacion_id
     if t.db.scalar(select(Cliente.id).where(Cliente.organization_id == org, Cliente.ruc == datos.ruc)):
         raise HTTPException(status.HTTP_409_CONFLICT, "Ya existe un cliente con ese RUC")

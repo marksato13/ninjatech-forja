@@ -161,6 +161,9 @@ def reautenticacion_vigente(reautenticada_en: datetime | None) -> bool:
 def requiere(permiso: StrEnum, *, reautenticacion: bool = False) -> Callable[..., Iterator[Trabajo]]:
     """Dependencia de ruta: exige un permiso y entrega la transacción con contexto.
 
+    Se usa como `Depends(requiere(...), scope="function")`: así la transacción se
+    confirma antes de responder. Con el alcance normal, FastAPI responde primero.
+
     Con `reautenticacion=True` exige además clave + código confirmados hace poco
     (V7.5.3, L3 adoptado): asignar roles, invitar y desactivar usuarios.
     """
