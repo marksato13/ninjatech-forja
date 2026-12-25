@@ -1,30 +1,14 @@
 """Piezas que comparten las rutas del portal."""
 
-from datetime import date, datetime
 from uuid import UUID
-from zoneinfo import ZoneInfo
 
-from fastapi import HTTPException, Query, status
+from fastapi import HTTPException, status
 from nucleo.auth.guardia import NO_ENCONTRADO, Trabajo
+from nucleo.comun.entrada import FILAS_POR_PAGINA, Entrada, Pagina, hoy
 from nucleo.modelos import Cliente
-from pydantic import BaseModel
 from sqlalchemy import select
 
-FILAS_POR_PAGINA = 50
-_LIMA = ZoneInfo("America/Lima")
-
-Pagina = Query(default=1, ge=1, le=10_000)
-
-
-class Entrada(BaseModel):
-    """Cuerpo de una petición: sin campos de más y sin espacios sobrantes (V15.3.3)."""
-
-    model_config = {"extra": "forbid", "str_strip_whitespace": True}
-
-
-def hoy() -> date:
-    """El día en Perú. En UTC, un cobro vencería cinco horas antes."""
-    return datetime.now(_LIMA).date()
+__all__ = ["FILAS_POR_PAGINA", "Entrada", "Pagina", "cliente_destino", "hoy"]
 
 
 def cliente_destino(t: Trabajo, pedido: UUID | None) -> UUID:

@@ -1,3 +1,3 @@
 "use client";
 
-export { default } from "./(panel)/error";
+export { default } from "@forja/panel/paginas/fallo";

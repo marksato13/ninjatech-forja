@@ -3,15 +3,14 @@
 No hay URL pública: cada descarga pasa por la guardia y por el alcance de la base.
 """
 
-import hashlib
-import re
 from datetime import datetime
 from uuid import UUID, uuid4
 
-from fastapi import APIRouter, Depends, Form, HTTPException, UploadFile, status
+from fastapi import APIRouter, Depends, Form, UploadFile, status
 from fastapi.responses import FileResponse
 from nucleo.auditoria.servicio import registrar
 from nucleo.auth.guardia import NO_ENCONTRADO, Trabajo, requiere
+from nucleo.comun.archivos import recibir
 from nucleo.modelos import Cliente
 from pydantic import BaseModel
 from sqlalchemy import func, select
@@ -22,17 +21,6 @@ from portal.modelos import Documento
 from portal.permisos import PermisoPortal
 
 router = APIRouter(prefix="/portal/documentos", tags=["documentos"])
-
-_OFFICE = "application/vnd.openxmlformats-officedocument."
-# Extensión -> (tipo que se sirve, primeros bytes que debe tener el archivo).
-TIPOS: dict[str, tuple[str, bytes]] = {
-    "pdf": ("application/pdf", b"%PDF-"),
-    "png": ("image/png", b"\x89PNG\r\n\x1a\n"),
-    "jpg": ("image/jpeg", b"\xff\xd8\xff"),
-    "jpeg": ("image/jpeg", b"\xff\xd8\xff"),
-    "docx": (_OFFICE + "wordprocessingml.document", b"PK\x03\x04"),
-    "xlsx": (_OFFICE + "spreadsheetml.sheet", b"PK\x03\x04"),
-}
 
 
 class DocumentoSalida(BaseModel):
@@ -53,17 +41,6 @@ def _salida(d: Documento, cliente: str) -> DocumentoSalida:
     return DocumentoSalida(
         id=d.id, nombre=d.nombre, tamano=d.tamano, cliente_id=d.cliente_id, cliente=cliente, creado_en=d.creado_en
     )
-
-
-def _nombre_limpio(nombre: str | None) -> tuple[str, str]:
-    base = re.split(r"[\\/]", nombre or "")[-1]
-    base = "".join(c for c in base if c.isprintable()).strip()
-    extension = base.rpartition(".")[2].lower()
-    if extension not in TIPOS or len(base) <= len(extension) + 1:
-        raise HTTPException(
-            status.HTTP_415_UNSUPPORTED_MEDIA_TYPE, "Tipo de archivo no admitido. Use PDF, Word, Excel, PNG o JPG"
-        )
-    return base[-200:], extension
 
 
 @router.get("", response_model=ListaDeDocumentos)
@@ -95,25 +72,16 @@ def subir(
     t: Trabajo = Depends(requiere(PermisoPortal.DOCUMENTO_GESTIONAR), scope="function"),
 ) -> DocumentoSalida:
     cliente_id = cliente_destino(t, cliente_id)
-    nombre, extension = _nombre_limpio(archivo.filename)
-    tipo, firma = TIPOS[extension]
-    maximo = configuracion_portal().archivo_maximo_mb
-    contenido = archivo.file.read(maximo * 1024 * 1024 + 1)
-    if len(contenido) > maximo * 1024 * 1024:
-        raise HTTPException(status.HTTP_413_CONTENT_TOO_LARGE, f"El archivo pasa de {maximo} MB")
-    if not contenido.startswith(firma):
-        raise HTTPException(
-            status.HTTP_415_UNSUPPORTED_MEDIA_TYPE, f"El contenido no corresponde a un archivo .{extension}"
-        )
+    recibido = recibir(archivo, configuracion_portal().archivo_maximo_mb)
     org = t.contexto.organizacion_id
     d = Documento(
         id=uuid4(),
         organization_id=org,
         cliente_id=cliente_id,
-        nombre=nombre,
-        tipo=tipo,
-        tamano=len(contenido),
-        sha256=hashlib.sha256(contenido).hexdigest(),
+        nombre=recibido.nombre,
+        tipo=recibido.tipo,
+        tamano=recibido.tamano,
+        sha256=recibido.sha256,
         subido_por=t.contexto.usuario_id,
     )
     t.db.add(d)
@@ -123,11 +91,11 @@ def subir(
         accion="documento.subir",
         entidad="documento",
         entidad_id=d.id,
-        despues={"nombre": nombre, "cliente_id": str(cliente_id), "sha256": d.sha256},
+        despues={"nombre": d.nombre, "cliente_id": str(cliente_id), "sha256": d.sha256},
     )
     razon_social = t.db.scalar(select(Cliente.razon_social).where(Cliente.id == cliente_id))
     # Al final: si algo falló antes, no queda un archivo huérfano.
-    almacen().guardar(org, d.id, contenido)
+    almacen().guardar(org, d.id, recibido.contenido)
     return _salida(d, razon_social)
 
 
@@ -141,16 +109,9 @@ def _vigente(t: Trabajo, documento_id: UUID) -> Documento:
 @router.get("/{documento_id}/archivo", response_class=FileResponse)
 def descargar(documento_id: UUID, t: Trabajo = Depends(requiere(PermisoPortal.LEER), scope="function")) -> FileResponse:
     d = _vigente(t, documento_id)
-    ruta = almacen().ruta(d.organization_id, d.id)
-    if not ruta.is_file():
-        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "El archivo no está disponible ahora")
+    respuesta = almacen().entregar(d.organization_id, d.id, nombre=d.nombre, tipo=d.tipo)
     registrar(t, accion="documento.descargar", entidad="documento", entidad_id=d.id)
-    return FileResponse(
-        ruta,
-        media_type=d.tipo,
-        filename=d.nombre,  # siempre como descarga, nunca abierto dentro del portal
-        headers={"X-Content-Type-Options": "nosniff", "Cache-Control": "private, no-store"},
-    )
+    return respuesta
 
 
 @router.post("/{documento_id}/retirar", status_code=status.HTTP_204_NO_CONTENT)

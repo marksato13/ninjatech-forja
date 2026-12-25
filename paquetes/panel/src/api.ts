@@ -16,7 +16,26 @@ export class ErrorDeApi extends Error {
   }
 }
 
-type Opciones = { metodo?: "GET" | "POST" | "PATCH"; cuerpo?: object | FormData; token?: string };
+type Opciones = { metodo?: "GET" | "POST" | "PUT" | "PATCH"; cuerpo?: object | FormData; token?: string };
+
+/** El último salto lo escribe el proxy inverso de confianza; los anteriores los puede inventar el cliente. */
+async function pasarIp(envio: Headers): Promise<void> {
+  const ip = (await headers()).get("x-forwarded-for")?.split(",").at(-1)?.trim();
+  if (ip) envio.set("X-Forwarded-For", ip);
+}
+
+/** Llama a la API sin sesión, para entrar. `null` si no responde. */
+export async function pedirSinSesion(ruta: string, cuerpo: object): Promise<Response | null> {
+  const envio = new Headers({ "Content-Type": "application/json" });
+  await pasarIp(envio);
+  return fetch(urlDeLaApi(ruta), {
+    method: "POST",
+    headers: envio,
+    body: JSON.stringify(cuerpo),
+    cache: "no-store",
+    signal: AbortSignal.timeout(15_000),
+  }).catch(() => null);
+}
 
 /** Llama a la API con la sesión y la empresa de quien mira. Devuelve la respuesta sin leer. */
 export async function pedir(ruta: string, { metodo = "GET", cuerpo, token }: Opciones = {}): Promise<Response> {
@@ -26,9 +45,7 @@ export async function pedir(ruta: string, { metodo = "GET", cuerpo, token }: Opc
   const envio = new Headers({ Authorization: `Bearer ${acceso}` });
   const empresa = galletas.get(COOKIE.empresa)?.value;
   if (empresa) envio.set("X-Organizacion", empresa);
-  // El último salto lo escribe el proxy inverso de confianza; los anteriores los puede inventar el cliente.
-  const ip = (await headers()).get("x-forwarded-for")?.split(",").at(-1)?.trim();
-  if (ip) envio.set("X-Forwarded-For", ip);
+  await pasarIp(envio);
   const formulario = cuerpo instanceof FormData;
   if (cuerpo && !formulario) envio.set("Content-Type", "application/json");
 

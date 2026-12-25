@@ -14,7 +14,7 @@ from decimal import Decimal
 from uuid import UUID, uuid4
 
 from nucleo.auth.seguridad import hashear_clave
-from nucleo.comun.documento import ruc_valido
+from nucleo.comun.ficticio import pdf_ficticio, ruc_ficticio
 from nucleo.db import EQUIPO, fijar_contexto, transaccion
 from nucleo.modelos import Cliente, Membresia, Organizacion, Usuario
 from sqlalchemy import select, text
@@ -58,38 +58,6 @@ COBROS = (
 DOCUMENTOS = ((0, "Contrato de soporte.pdf"), (0, "Informe de visita, diciembre.pdf"), (1, "Contrato de soporte.pdf"))
 
 
-def _ruc_ficticio(n: int) -> str:
-    base = f"20{99999000 + n:08d}"
-    return next(base + str(d) for d in range(10) if ruc_valido(base + str(d)))
-
-
-def _pdf(titulo: str) -> bytes:
-    """Un PDF válido de una página con un texto."""
-    letra = titulo.encode("cp1252", "replace").replace(b"(", b"").replace(b")", b"")
-    dibujo = b"BT /F1 18 Tf 72 740 Td (" + letra + b") Tj 0 -28 Td (Documento ficticio de prueba) Tj ET"
-    objetos = (
-        b"<< /Type /Catalog /Pages 2 0 R >>",
-        b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
-        b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R"
-        b" /Resources << /Font << /F1 5 0 R >> >> >>",
-        b"<< /Length %d >>\nstream\n%s\nendstream" % (len(dibujo), dibujo),
-        b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
-    )
-    salida, posiciones = b"%PDF-1.4\n", []
-    for i, objeto in enumerate(objetos, 1):
-        posiciones.append(len(salida))
-        salida += b"%d 0 obj\n%s\nendobj\n" % (i, objeto)
-    tabla = b"".join(b"%010d 00000 n \n" % p for p in posiciones)
-    return (
-        salida
-        + b"xref\n0 6\n0000000000 65535 f \n%strailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n"
-        % (
-            tabla,
-            len(salida),
-        )
-    )
-
-
 def sembrar() -> dict[str, str]:
     """Crea la empresa de prueba. Devuelve la clave común y los correos."""
     clave = secrets.token_urlsafe(12)
@@ -99,7 +67,7 @@ def sembrar() -> dict[str, str]:
         if db.scalar(select(Organizacion.id).limit(1)):
             raise SystemExit("La base ya tiene empresas. Los datos de prueba solo se crean en una base vacía.")
     with transaccion(organizacion=org, alcance=EQUIPO) as db:
-        db.add(Organizacion(id=org, razon_social="Soporte Andino (ficticia)", ruc=_ruc_ficticio(0), estado="activa"))
+        db.add(Organizacion(id=org, razon_social="Soporte Andino (ficticia)", ruc=ruc_ficticio(0), estado="activa"))
         personas = {
             nombre: Usuario(id=uuid4(), correo=correo, nombre=nombre, clave_hash=hashear_clave(clave), estado="activo")
             for nombre, correo in (
@@ -114,7 +82,7 @@ def sembrar() -> dict[str, str]:
         db.flush()
         admin, equipo, *externas = personas.values()
         clientes = [
-            Cliente(id=uuid4(), organization_id=org, ruc=_ruc_ficticio(i), razon_social=nombre, creado_por=admin.id)
+            Cliente(id=uuid4(), organization_id=org, ruc=ruc_ficticio(i), razon_social=nombre, creado_por=admin.id)
             for i, nombre in enumerate(CLIENTES, 1)
         ]
         db.add_all(clientes)
@@ -178,7 +146,7 @@ def sembrar() -> dict[str, str]:
                 )
             )
         for i, nombre in DOCUMENTOS:
-            contenido, documento = _pdf(nombre), uuid4()
+            contenido, documento = pdf_ficticio(nombre), uuid4()
             archivos.append((documento, contenido))
             db.add(
                 Documento(

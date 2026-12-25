@@ -4,6 +4,7 @@ import { leer } from "../api.ts";
 import { ElegirEmpresa } from "../componentes/ElegirEmpresa.tsx";
 import { Campo, Formulario } from "../componentes/Formulario.tsx";
 import { Tabla } from "../componentes/Tabla.tsx";
+import { ENTRADA_UNICA } from "../entorno.ts";
 import { momento } from "../formato.ts";
 import { sesionActual } from "../sesion.ts";
 
@@ -29,7 +30,7 @@ export async function PaginaCuenta() {
 
       <section>
         <h2>Sesiones abiertas</h2>
-        <p>Si no reconoce una, ciérrela y cambie su clave.</p>
+        <p>Si no reconoce una, ciérrela y cambie {ENTRADA_UNICA ? "la clave de su cuenta de la empresa" : "su clave"}.</p>
         <Tabla
           titulo="Sesiones abiertas"
           columnas={["Entró", "Última actividad", ""]}
@@ -51,12 +52,14 @@ export async function PaginaCuenta() {
         />
       </section>
 
+      {!ENTRADA_UNICA && (
       <section>
         <h2>Cambiar la clave</h2>
         <Formulario accion={cambiarClave} boton="Cambiar clave" enCurso="Cambiando…">
           <Campo nombre="clave_nueva" etiqueta="Clave nueva" ayuda="12 caracteres o más. Una frase es más fácil de recordar." type="password" autoComplete="new-password" minLength={12} maxLength={128} required />
         </Formulario>
       </section>
+      )}
     </>
   );
 }

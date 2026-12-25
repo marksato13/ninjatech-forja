@@ -5,12 +5,11 @@ import { redirect } from "next/navigation";
 import QRCode from "qrcode";
 import { z } from "zod";
 import { atender } from "../accion.ts";
-import { ErrorDeApi, leerError, pedir } from "../api.ts";
-import { COOKIE, OPCIONES, SEGUNDOS_DEL_PASO, vidaDelAcceso } from "../cookies.ts";
+import { ErrorDeApi, leerError, pedir, pedirSinSesion } from "../api.ts";
+import { COOKIE, OPCIONES, SEGUNDOS_DEL_PASO } from "../cookies.ts";
 import { destinoSeguro } from "../destino.ts";
-import { urlDeLaApi } from "../entorno.ts";
 import type { EstadoDeFormulario } from "../estado.ts";
-import { Yo } from "../sesion.ts";
+import { guardarSesion } from "../sesion.ts";
 
 export type EstadoDeEntrada = EstadoDeFormulario & {
   paso?: "codigo" | "inscribir";
@@ -21,16 +20,6 @@ export type EstadoDeEntrada = EstadoDeFormulario & {
 
 const SIN_SERVICIO = "El servicio no responde. Vuelva a intentarlo en unos minutos.";
 
-async function publicar(ruta: string, cuerpo: object): Promise<Response | null> {
-  return fetch(urlDeLaApi(ruta), {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(cuerpo),
-    cache: "no-store",
-    signal: AbortSignal.timeout(15_000),
-  }).catch(() => null);
-}
-
 /** El código QR como un solo trazo: no hace falta insertar HTML ajeno en la página. */
 function dibujarQr(uri: string): { lado: number; trazo: string } {
   const { size, data } = QRCode.create(uri, { errorCorrectionLevel: "M" }).modules;
@@ -40,7 +29,7 @@ function dibujarQr(uri: string): { lado: number; trazo: string } {
 }
 
 export async function entrar(_: EstadoDeEntrada, datos: FormData): Promise<EstadoDeEntrada> {
-  const r = await publicar("/auth/entrar", { correo: datos.get("correo"), clave: datos.get("clave") });
+  const r = await pedirSinSesion("/auth/entrar", { correo: datos.get("correo"), clave: datos.get("clave") });
   if (!r || r.status >= 500) return { error: SIN_SERVICIO };
   if (r.status === 422) return { error: "Escriba un correo válido y su clave." };
   if (!r.ok) return { error: (await leerError(r)).message };
@@ -62,11 +51,10 @@ export async function verificarCodigo(previo: EstadoDeEntrada, datos: FormData):
   const codigo = String(datos.get("codigo") ?? "").replace(/\s/g, "");
   if (!token) return { ...previo, error: "Pasaron más de 5 minutos. Vuelva a escribir su clave." };
   if (!/^[0-9]{6}$/.test(codigo)) return { ...previo, error: "Escriba los 6 números de su aplicación." };
-  let tokens;
-  let yo;
+  let conEmpresa;
   try {
-    tokens = await (await pedir("/auth/mfa/verificar", { metodo: "POST", cuerpo: { codigo }, token })).json();
-    yo = Yo.parse(await (await pedir("/auth/yo", { token: tokens.token_acceso })).json());
+    const tokens = await (await pedir("/auth/mfa/verificar", { metodo: "POST", cuerpo: { codigo }, token })).json();
+    conEmpresa = await guardarSesion(tokens);
   } catch (error) {
     if (!(error instanceof ErrorDeApi)) throw error;
     const mensaje =
@@ -74,15 +62,7 @@ export async function verificarCodigo(previo: EstadoDeEntrada, datos: FormData):
     return { ...previo, error: mensaje };
   }
   galletas.delete({ name: COOKIE.paso, ...OPCIONES });
-  if (yo.membresias.length === 0) {
-    await pedir("/auth/salir", { metodo: "POST", token: tokens.token_acceso });
-    return { ...previo, error: "Su cuenta no tiene acceso a ninguna empresa. Pida ayuda a quien le invitó." };
-  }
-  const anterior = galletas.get(COOKIE.empresa)?.value;
-  const empresa = yo.membresias.find((m) => m.organizacion_id === anterior) ?? yo.membresias[0]!;
-  galletas.set(COOKIE.acceso, tokens.token_acceso, { ...OPCIONES, maxAge: vidaDelAcceso(tokens.expira_en_segundos) });
-  galletas.set(COOKIE.refresco, tokens.token_refresco, OPCIONES);
-  galletas.set(COOKIE.empresa, empresa.organizacion_id, OPCIONES);
+  if (!conEmpresa) return { ...previo, error: "Su cuenta no tiene acceso a ninguna empresa. Pida ayuda a quien le invitó." };
   redirect(destinoSeguro(datos.get("volver")));
 }
 
@@ -96,7 +76,7 @@ const Activacion = z
 
 export async function activar(_: EstadoDeFormulario, datos: FormData): Promise<EstadoDeFormulario> {
   return atender(datos, Activacion, async ({ token, clave }) => {
-    const r = await publicar("/auth/activar", { token, clave });
+    const r = await pedirSinSesion("/auth/activar", { token, clave });
     if (!r) return { error: SIN_SERVICIO };
     if (!r.ok) return { error: (await leerError(r)).message };
     redirect("/entrar?cuenta=activada");
