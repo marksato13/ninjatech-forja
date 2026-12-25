@@ -2,7 +2,7 @@ import { Estado } from "@forja/panel/componentes/Estado";
 import { cuenta, dia, diaCivil } from "@forja/panel/formato";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Buscador } from "@/componentes/Buscador";
+import { Buscador } from "@forja/panel/componentes/Buscador";
 import { comunicados, documentos, resumen, tramites } from "@/lib/datos";
 
 export const metadata: Metadata = { title: "Inicio" };
@@ -30,7 +30,7 @@ export default async function Inicio() {
         </Link>
       </header>
 
-      <Buscador />
+      <Buscador ruta="/buscar" etiqueta="Buscar personas, documentos o comunicados" obligatorio />
 
       {porDecidir.filas.length > 0 && (
         <section aria-labelledby="decidir">

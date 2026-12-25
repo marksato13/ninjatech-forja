@@ -8,6 +8,8 @@ export type EstadoDeFormulario = {
   pideIdentidad?: boolean;
   /** Token de activación de una cuenta nueva. Se muestra una sola vez. */
   tokenDeActivacion?: string;
+  /** Una clave para otro sistema. También se muestra una sola vez. */
+  secreto?: string;
 };
 
 export type Accion = (previo: EstadoDeFormulario, datos: FormData) => Promise<EstadoDeFormulario>;

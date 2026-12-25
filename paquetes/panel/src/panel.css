@@ -1,5 +1,6 @@
 /*
- * Densidad media: portal, intranet y marketplace. El porqué está en docs/DESIGN.md.
+ * Densidad media por defecto. La alta, para CRM y ERP, se pide con data-densidad="alta"
+ * en html. El porqué está en docs/DESIGN.md.
  * Los valores salen de paquetes/tokens. Aquí no se escriben colores ni duraciones.
  */
 @import "@forja/tokens/tokens.css";
@@ -646,6 +647,45 @@ tbody tr {
   }
 }
 
+/* Datos de una ficha: nombre y valor */
+.datos {
+  display: grid;
+}
+
+@media (width < 480px) {
+  .datos dd + dt {
+    margin-block-start: var(--espacio-12);
+  }
+}
+
+.datos dt {
+  color: var(--color-tinta-suave);
+}
+
+.datos dd {
+  overflow-wrap: anywhere;
+}
+
+@media (width >= 480px) {
+  .datos {
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: var(--espacio-12) var(--espacio-32);
+  }
+}
+
+/* El buscador: una línea, con el botón al lado mientras quepa. */
+.buscador {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--espacio-12);
+}
+
+.buscador .campo {
+  flex: 1 1 16rem;
+  max-width: 28rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
@@ -711,4 +751,60 @@ tbody tr {
 .mensaje {
   white-space: pre-line;
   overflow-wrap: anywhere;
+}
+
+/*
+ * Densidad alta. Con ratón y pantalla ancha caben más filas a la vista. Con el dedo todo
+ * conserva los 44 px, también en una tableta grande.
+ */
+@media (width >= 1024px) and (hover: hover) and (pointer: fine) {
+  [data-densidad="alta"] {
+    --area-toque: 2rem;
+  }
+
+  [data-densidad="alta"] body {
+    font-size: var(--texto-14);
+  }
+
+  [data-densidad="alta"] h1 {
+    font-size: var(--texto-24);
+  }
+
+  [data-densidad="alta"] h2 {
+    font-size: var(--texto-18);
+  }
+
+  [data-densidad="alta"] h3 {
+    font-size: var(--texto-16);
+  }
+
+  [data-densidad="alta"] .panel {
+    grid-template-columns: 12.5rem minmax(0, 1fr);
+  }
+
+  [data-densidad="alta"] .panel > main {
+    gap: var(--espacio-24);
+    max-width: 84rem;
+    padding: var(--espacio-24) var(--espacio-32) var(--espacio-48);
+  }
+
+  [data-densidad="alta"] :is(.boton, input, select, textarea) {
+    padding-block: var(--espacio-4);
+  }
+
+  [data-densidad="alta"] :is(th, td) {
+    padding-block: var(--espacio-8);
+  }
+
+  [data-densidad="alta"] :is(.formulario, .panel section) {
+    gap: var(--espacio-12);
+  }
+
+  [data-densidad="alta"] .datos {
+    gap: var(--espacio-4) var(--espacio-24);
+  }
+
+  [data-densidad="alta"] .ramas > li {
+    padding-block-end: var(--espacio-16);
+  }
 }

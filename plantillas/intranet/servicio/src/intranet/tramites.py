@@ -7,12 +7,13 @@ from uuid import UUID, uuid4
 from fastapi import APIRouter, Depends, HTTPException, status
 from nucleo.auditoria.servicio import registrar
 from nucleo.auth.guardia import NO_ENCONTRADO, Trabajo, requiere
+from nucleo.comun.consultas import activas, nombres
 from nucleo.comun.entrada import FILAS_POR_PAGINA, Entrada, Pagina, hoy
 from nucleo.modelos import Membresia
 from pydantic import BaseModel, Field
 from sqlalchemy import and_, exists, func, or_, select, true
 
-from intranet.comun import activas, area_propia, es_admin, nombres
+from intranet.comun import area_propia, es_admin
 from intranet.flujos import FLUJOS, Paso
 from intranet.modelos import Ficha, PasoTramite, Tramite
 from intranet.permisos import PermisoIntranet

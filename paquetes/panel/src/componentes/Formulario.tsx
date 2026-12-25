@@ -5,12 +5,13 @@ import { usePathname } from "next/navigation";
 import { ENTRADA_UNICA } from "../entorno.ts";
 import type { Accion, EstadoDeFormulario } from "../estado.ts";
 import { EnlaceDeActivacion } from "./EnlaceDeActivacion.tsx";
+import { UnaSolaVez } from "./UnaSolaVez.tsx";
 
 const Contexto = createContext<EstadoDeFormulario>({});
 
 type Props = {
   accion: Accion;
-  boton: string;
+  boton: React.ReactNode;
   /** Qué dice el botón mientras trabaja. */
   enCurso: string;
   enfasis?: "principal" | "peligro";
@@ -75,6 +76,11 @@ export function Formulario({ accion, boton, enCurso, enfasis, children }: Props)
           </p>
         )}
         {estado.tokenDeActivacion && <EnlaceDeActivacion token={estado.tokenDeActivacion} />}
+        {estado.secreto && (
+          <UnaSolaVez valor={estado.secreto} boton="Copiar token">
+            <strong>Guárdelo ahora en el sistema que lo va a usar.</strong> Se muestra una sola vez.
+          </UnaSolaVez>
+        )}
       </form>
     </Contexto>
   );

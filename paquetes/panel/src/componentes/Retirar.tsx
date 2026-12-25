@@ -1,5 +1,5 @@
-import { Formulario } from "@forja/panel/componentes/Formulario";
-import type { Accion } from "@forja/panel/estado";
+import type { Accion } from "../estado.ts";
+import { Formulario } from "./Formulario.tsx";
 
 type Props = { accion: Accion; id: string; que: string; boton: string; enCurso: string; consecuencia: string };
 

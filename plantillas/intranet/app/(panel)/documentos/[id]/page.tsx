@@ -5,7 +5,7 @@ import { dia, tamano } from "@forja/panel/formato";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Decision } from "@/componentes/Decision";
-import { Retirar } from "@/componentes/Retirar";
+import { Retirar } from "@forja/panel/componentes/Retirar";
 import { resolverVersion, retirarDocumento, subirVersion } from "@/lib/acciones";
 import { documento, ESTADO_DE_VERSION, resumen } from "@/lib/datos";
 

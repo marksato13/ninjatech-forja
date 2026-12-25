@@ -5,13 +5,14 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from nucleo.auditoria.servicio import registrar
 from nucleo.auth.guardia import NO_ENCONTRADO, Trabajo, requiere
+from nucleo.comun.consultas import contiene
 from nucleo.comun.entrada import Entrada
 from nucleo.modelos import Membresia, Usuario
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 from sqlalchemy.orm import aliased
 
-from intranet.comun import contiene, es_admin
+from intranet.comun import es_admin
 from intranet.modelos import Ficha
 from intranet.permisos import PermisoIntranet
 
