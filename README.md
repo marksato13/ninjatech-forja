@@ -29,6 +29,7 @@ que otros proyectos podrían reutilizar. El paquete de UI está previsto.
 ninjatech-forja/
 ├── plantillas/
 │   ├── landing-corporativo/     Plantilla 01: landing + sitio corporativo
+│   ├── nucleo-servicios/        Plantilla 02: núcleo FastAPI (auth, multi-empresa, auditoría)
 │   └── portafolio-profesional/  Plantilla 07: portafolio de una persona, seis diseños
 ├── paquetes/
 │   └── tokens/                  Variables del sistema de diseño y marca del cliente
@@ -46,6 +47,9 @@ ninjatech-forja/
 - **pnpm workspaces** para el monorepo
 - Contenido en JSON validado con **Zod** al compilar
 - Componentes de la portada en `componentes/`
+
+Núcleo de servicios (T-11): **FastAPI** + PostgreSQL, gestionado con **uv**,
+fuera del workspace de pnpm. Detalle en su [README](plantillas/nucleo-servicios/README.md).
 
 ## Requisitos
 
@@ -66,6 +70,7 @@ Qué está en curso y qué sigue: [PLAN.md](PLAN.md).
 |---|---|
 | `landing-corporativo` | Lista para adaptar a un cliente. Falta el icono del sitio. |
 | `portafolio-profesional` | [Seis diseños](plantillas/portafolio-profesional/README.md), con ejemplos de psicología, ingeniería civil y arquitectura. Falta probar la edición con un cliente. |
+| `nucleo-servicios` | Rebanada 1 de 6: identidad, MFA, RLS y auditoría. Ver su [README](plantillas/nucleo-servicios/README.md). |
 
 El [sistema de diseño](docs/DESIGN.md) parte de medidas tomadas en sitios de
 referencia con [este método](docs/ingenieria-inversa/METODO.md).
