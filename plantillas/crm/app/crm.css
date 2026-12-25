@@ -1,0 +1,181 @@
+/* Lo propio del CRM: el embudo y la ficha a su lado. */
+.cifras {
+  font-variant-numeric: tabular-nums;
+}
+
+.telefono,
+.junto {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0 var(--espacio-12);
+}
+
+.telefono a,
+.tarjeta a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--area-toque);
+}
+
+/* En una fila, el área de toque no debe hacerla más alta. */
+:is(td, dd) .telefono a {
+  margin-block: calc((1.5em - var(--area-toque)) / 2);
+}
+
+/* Por eso no pueden partirse en dos líneas: se montarían. */
+:is(td, dd) .telefono {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+.con-ficha,
+.embudo,
+.ficha-lateral,
+.ficha-entera {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--espacio-24);
+}
+
+.embudo {
+  gap: var(--espacio-12);
+  container-type: inline-size;
+}
+
+.tablero {
+  display: grid;
+  gap: var(--espacio-32);
+}
+
+.columna > header {
+  padding-block-end: var(--espacio-8);
+  border-block-end: 2px solid var(--color-tinta);
+}
+
+.columna h2 {
+  font-size: var(--texto-16);
+}
+
+.columna ul {
+  display: grid;
+  gap: var(--espacio-8);
+}
+
+.panel .columna {
+  align-content: start;
+  gap: var(--espacio-8);
+}
+
+.tarjeta {
+  display: grid;
+  justify-items: start;
+  padding: var(--espacio-8) var(--espacio-12) var(--espacio-12);
+  background: var(--color-superficie);
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radio-control);
+}
+
+.tarjeta a {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.tarjeta[data-abierta] {
+  border-color: var(--color-acento);
+  box-shadow: inset 0 0 0 1px var(--color-acento);
+}
+
+/* Con sitio, las etapas van una junto a otra y se desplazan de lado si no caben. */
+@container (width >= 40rem) {
+  .tablero {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(11rem, 1fr);
+    gap: var(--espacio-16);
+    /* Sitio para el borde de foco, que el desplazamiento recortaría. */
+    margin: calc(var(--espacio-8) * -1);
+    padding: var(--espacio-8);
+    overflow-x: auto;
+  }
+
+  .panel .columna {
+    grid-template-rows: auto 1fr;
+    min-height: 60vh;
+  }
+
+  .columna ul {
+    align-content: start;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tarjeta {
+    cursor: grab;
+  }
+
+  .tarjeta:hover {
+    border-color: var(--color-borde);
+  }
+}
+
+.columna[data-encima] {
+  outline: 2px dashed var(--color-acento);
+  outline-offset: 4px;
+}
+
+.ficha-lateral {
+  gap: var(--espacio-16);
+}
+
+.ficha-lateral > .titulo {
+  align-items: start;
+}
+
+.ficha-lateral details[open],
+.ficha-entera details[open] {
+  padding-block-end: var(--espacio-16);
+}
+
+.ficha-lateral details > p,
+.ficha-entera details > p {
+  margin-block-end: var(--espacio-12);
+}
+
+/* En pantallas angostas la ficha ocupa el lugar del embudo, hasta que se cierra. */
+@media (width < 1200px) {
+  .con-ficha[data-abierta] > .embudo {
+    display: none;
+  }
+}
+
+@media (width >= 1200px) {
+  .panel > main:has(.con-ficha) {
+    max-width: none;
+  }
+
+  .con-ficha[data-abierta] {
+    grid-template-columns: minmax(0, 1fr) 24rem;
+  }
+
+  .ficha-lateral {
+    position: sticky;
+    inset-block-start: var(--espacio-24);
+    max-height: calc(100dvh - var(--espacio-48));
+    padding-inline: var(--espacio-24) var(--espacio-8);
+    overflow-y: auto;
+    border-inline-start: 1px solid var(--color-linea);
+  }
+}
+
+.tareas > li {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--espacio-12);
+  padding-block: var(--espacio-8);
+  border-block-start: 1px solid var(--color-linea);
+}
+
+.tareas .formulario {
+  flex: none;
+}
