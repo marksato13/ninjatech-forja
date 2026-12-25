@@ -1,0 +1,43 @@
+[project]
+name = "intranet"
+version = "0.1.0"
+description = "Plantilla 08 de la Forja: intranet sobre el núcleo de servicios"
+requires-python = ">=3.13"
+dependencies = [
+    "nucleo-servicios",
+    "python-multipart>=0.0.34",
+    "httpx>=0.29.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.10,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "intranet"
+
+[tool.uv.sources]
+nucleo-servicios = { path = "../../nucleo-servicios", editable = true }
+
+[dependency-groups]
+dev = ["pytest>=9.2.0", "ruff>=0.17.8"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "BLE"]
+ignore = ["B008"]  # Depends(...) en argumentos es el patrón de FastAPI
+
+[tool.ruff.lint.isort]
+known-first-party = ["intranet"]
+known-third-party = ["nucleo"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S105", "S106", "E501"]
+"demo/*" = ["S105", "S106"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests", "demo"]

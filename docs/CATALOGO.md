@@ -24,12 +24,13 @@ dice una, conviene confirmar cuál de estas quiere decir.
 | # | Plantilla | Demanda | Ticket | Estado |
 |---|---|---|---|---|
 | 01 | Landing + corporativo | Altísima | Bajo-medio | En curso |
-| 02 | Núcleo sobre el backend FastAPI existente (auth, multi-tenant, colas), según T-11 del 19 dic 2026 | Base de todo | — | En curso: rebanadas 1 y 2 de 6 |
+| 02 | Núcleo sobre el backend FastAPI existente (auth, multi-tenant, colas), según T-11 del 19 dic 2026 | Base de todo | — | Rebanadas 1 y 2 de 6 listas |
 | 03 | Facturación electrónica SUNAT | Alta, obligatoria por ley | Medio-alto | Pendiente |
-| 04 | [Portal del cliente](../plantillas/portal-cliente/README.md) | Media-alta | Medio-alto | En revisión |
+| 04 | [Portal del cliente](../plantillas/portal-cliente/README.md) | Media-alta | Medio-alto | Lista para probar con un cliente |
 | 05 | Reservas y citas | Alta | Medio | Pendiente |
 | 06 | E-commerce con pasarela peruana | Alta | Medio | Pendiente |
 | 07 | Portafolio de un profesional | Por medir | Bajo | Lista para probar con un cliente |
+| 08 | [Intranet](../plantillas/intranet/README.md) | Media | Medio-alto | En revisión |
 
 ## Por qué este orden
 
@@ -49,7 +50,8 @@ ve un cliente. De ella sale `paquetes/panel`, la base de los demás sistemas con
 ## Lo que deliberadamente no está en la lista
 
 - **Marketplace / P2P**: proyectos grandes, pocos clientes, mucho riesgo.
-- **Intranet**: se vende bien pero cada una es distinta; no se deja plantillar.
+- **Intranet**: se vende bien pero cada una es distinta. La 08 reutiliza la entrada, los
+  documentos y el motor de trámites; los flujos de aprobación se levantan con cada cliente.
 - **LMS**: mercado real, pero compite con Moodle y Classroom gratis.
 
 Mark pidió el 25 de diciembre de 2026 construir también marketplace e intranet, después

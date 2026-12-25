@@ -23,6 +23,8 @@ from nucleo.db import transaccion
 from nucleo.modelos import Membresia, Organizacion, SesionUsuario, Usuario
 
 router = APIRouter(prefix="/auth", tags=["autenticación"])
+# Solo existe si la aplicación maneja claves propias. Con entrada única no se publica.
+con_clave = APIRouter(prefix="/auth", tags=["clave propia"])
 _portador = HTTPBearer(auto_error=False)
 
 CREDENCIALES_INCORRECTAS = HTTPException(status.HTTP_401_UNAUTHORIZED, "Correo o clave incorrectos")
@@ -82,7 +84,7 @@ def _usuario_preautenticado(credenciales: HTTPAuthorizationCredentials | None = 
     return UUID(datos["sub"])
 
 
-@router.post("/entrar", response_model=RespuestaEntrada)
+@con_clave.post("/entrar", response_model=RespuestaEntrada)
 def entrar(datos: Entrada, request: Request) -> RespuestaEntrada:
     peticion = datos_de_peticion(request)
     with transaccion() as db:
@@ -114,7 +116,7 @@ def entrar(datos: Entrada, request: Request) -> RespuestaEntrada:
     )
 
 
-@router.post("/mfa/inscribir", response_model=Inscripcion)
+@con_clave.post("/mfa/inscribir", response_model=Inscripcion)
 def inscribir_mfa(request: Request, usuario_id: UUID = Depends(_usuario_preautenticado)) -> Inscripcion:
     with transaccion(usuario=usuario_id) as db:
         usuario = db.get(Usuario, usuario_id, with_for_update=True)
@@ -130,7 +132,7 @@ def inscribir_mfa(request: Request, usuario_id: UUID = Depends(_usuario_preauten
     return Inscripcion(secreto=secreto, uri=seguridad.uri_de_inscripcion(secreto, correo))
 
 
-@router.post("/mfa/verificar", response_model=TokenAcceso)
+@con_clave.post("/mfa/verificar", response_model=TokenAcceso)
 def verificar_mfa(
     datos: CodigoMfa, request: Request, usuario_id: UUID = Depends(_usuario_preautenticado)
 ) -> TokenAcceso:
@@ -167,7 +169,7 @@ def salir(ident: Identidad = Depends(identidad)) -> None:
     registrar_evento("salida", "exitoso", ident.peticion, usuario_id=ident.usuario_id)
 
 
-@router.post("/activar", status_code=status.HTTP_204_NO_CONTENT)
+@con_clave.post("/activar", status_code=status.HTTP_204_NO_CONTENT)
 def activar(datos: Activacion, request: Request) -> None:
     """El invitado fija su propia clave. Quien invitó nunca la elige ni la ve (V6.4.6)."""
     peticion = datos_de_peticion(request)

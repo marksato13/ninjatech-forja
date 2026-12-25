@@ -48,6 +48,8 @@ from nucleo.db import transaccion
 from nucleo.modelos import SesionUsuario, TokenRefresco, Usuario
 
 router = APIRouter(prefix="/auth", tags=["sesión"])
+# Solo existe si la aplicación maneja claves propias. Con entrada única no se publica.
+con_clave = APIRouter(prefix="/auth", tags=["clave propia"])
 
 
 class Refresco(BaseModel):
@@ -128,7 +130,7 @@ def refrescar(datos: Refresco, request: Request) -> TokenAcceso:
     )
 
 
-@router.post("/reautenticar", status_code=status.HTTP_204_NO_CONTENT)
+@con_clave.post("/reautenticar", status_code=status.HTTP_204_NO_CONTENT)
 def reautenticar(datos: Reautenticacion, ident: Identidad = Depends(identidad)) -> None:
     """Clave y código de nuevo, antes de una operación sensible (V7.5.3)."""
     with transaccion(usuario=ident.usuario_id) as db:
@@ -197,7 +199,7 @@ def cerrar_otras(ident: Identidad = Depends(identidad)) -> None:
     registrar_evento("sesiones_cerradas", "exitoso", ident.peticion, usuario_id=ident.usuario_id, detalle={"n": n})
 
 
-@router.post("/clave", status_code=status.HTTP_204_NO_CONTENT)
+@con_clave.post("/clave", status_code=status.HTTP_204_NO_CONTENT)
 def cambiar_clave(datos: CambioDeClave, ident: Identidad = Depends(identidad)) -> None:
     """Pide reautenticación reciente (V7.5.1) y cierra las demás sesiones por defecto (V7.4.3)."""
     _exigir_reautenticacion(ident, "cambiar_clave")
@@ -209,7 +211,7 @@ def cambiar_clave(datos: CambioDeClave, ident: Identidad = Depends(identidad)) -
     registrar_evento("clave_cambiada", "exitoso", ident.peticion, usuario_id=ident.usuario_id)
 
 
-@router.post("/mfa/cambiar", response_model=Inscripcion)
+@con_clave.post("/mfa/cambiar", response_model=Inscripcion)
 def iniciar_cambio_mfa(ident: Identidad = Depends(identidad)) -> Inscripcion:
     """Genera un secreto nuevo pendiente. El actual sigue valiendo hasta confirmar."""
     _exigir_reautenticacion(ident, "cambiar_mfa")
@@ -222,7 +224,7 @@ def iniciar_cambio_mfa(ident: Identidad = Depends(identidad)) -> Inscripcion:
     return Inscripcion(secreto=secreto, uri=seguridad.uri_de_inscripcion(secreto, correo))
 
 
-@router.post("/mfa/confirmar-cambio", status_code=status.HTTP_204_NO_CONTENT)
+@con_clave.post("/mfa/confirmar-cambio", status_code=status.HTTP_204_NO_CONTENT)
 def confirmar_cambio_mfa(datos: ConfirmarCambioMfa, ident: Identidad = Depends(identidad)) -> None:
     _exigir_reautenticacion(ident, "cambiar_mfa")
     with transaccion(usuario=ident.usuario_id) as db:

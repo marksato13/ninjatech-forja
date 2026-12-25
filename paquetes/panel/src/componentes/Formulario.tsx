@@ -1,6 +1,8 @@
 "use client";
 
 import { createContext, startTransition, useActionState, useContext, useEffect, useId, useRef } from "react";
+import { usePathname } from "next/navigation";
+import { ENTRADA_UNICA } from "../entorno.ts";
 import type { Accion, EstadoDeFormulario } from "../estado.ts";
 import { EnlaceDeActivacion } from "./EnlaceDeActivacion.tsx";
 
@@ -19,6 +21,7 @@ type Props = {
 export function Formulario({ accion, boton, enCurso, enfasis, children }: Props) {
   const [estado, enviar, pendiente] = useActionState(accion, {});
   const formulario = useRef<HTMLFormElement>(null);
+  const ruta = usePathname();
 
   useEffect(() => {
     if (estado.hecho) formulario.current?.reset();
@@ -42,9 +45,20 @@ export function Formulario({ accion, boton, enCurso, enfasis, children }: Props)
         {estado.pideIdentidad && (
           <fieldset className="identidad">
             <legend>Confirme que es usted</legend>
-            <p>Esta operación pide de nuevo su clave y el código de su aplicación.</p>
-            <Campo nombre="confirmar_clave" etiqueta="Su clave" type="password" autoComplete="current-password" required data-enfocar />
-            <CampoDeCodigo nombre="confirmar_codigo" />
+            {ENTRADA_UNICA ? (
+              <>
+                <p>Vuelva a escribir la clave de su cuenta de la empresa. Al regresar, repita la operación.</p>
+                <a className="boton" href={`/entrar/iniciar?${new URLSearchParams({ confirmar: "si", volver: ruta })}`} data-enfocar>
+                  Confirmar con su cuenta
+                </a>
+              </>
+            ) : (
+              <>
+                <p>Esta operación pide de nuevo su clave y el código de su aplicación.</p>
+                <Campo nombre="confirmar_clave" etiqueta="Su clave" type="password" autoComplete="current-password" required data-enfocar />
+                <CampoDeCodigo nombre="confirmar_codigo" />
+              </>
+            )}
           </fieldset>
         )}
         <div className="acciones">
