@@ -1,8 +1,8 @@
 # Plan · NinjaTech Forja
 
-Actualizado el 24 de diciembre de 2026.
+Actualizado el 25 de diciembre de 2026.
 
-**Estado:** la landing está lista para usarse. T-32, T-14 y T-25 quedan en pausa hasta que un proyecto de cliente las pida (Mark, 24 de diciembre de 2026).
+**Estado:** la landing está lista para usarse. Mark pidió el 25 de diciembre de 2026 completar las plantillas que faltan: portal de cliente, intranet, CRM, ERP, marketplace y portal de contenidos, una por una y con un PR cada una. T-32 y T-25 siguen en pausa.
 
 ## Ahora
 
@@ -10,6 +10,7 @@ Actualizado el 24 de diciembre de 2026.
 |---|---|---|---|---|
 | T-32 | Kit de despliegue ([#4](https://github.com/marksato13/ninjatech-forja/pull/4)) | Claude | BLOQUEADA: falta un proyecto que la pida | Un portal independiente arranca con datos ficticios |
 | T-14 | Núcleo de servicios ([#1](https://github.com/marksato13/ninjatech-forja/pull/1) y [#6](https://github.com/marksato13/ninjatech-forja/pull/6)) | Claude | BLOQUEADA: falta un proyecto que la pida | Un proyecto lo adopta y pasan sus pruebas |
+| Plantilla 04 | [Portal de cliente](plantillas/portal-cliente/README.md): solicitudes, documentos y pagos, con `paquetes/panel` para las que siguen | Claude | EN CURSO: PR abierto sobre #6 | Un cliente la prueba con sus datos |
 | T-25 | Facturación por OSE ([#3](https://github.com/marksato13/ninjatech-forja/pull/3)) | Claude | BLOQUEADA: falta un proyecto que la pida | Se prueban emisión, rechazo y reintento con el OSE elegido |
 
 ## Decisiones pendientes

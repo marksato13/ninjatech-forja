@@ -15,6 +15,11 @@
   --color-acento-fuerte: color-mix(in srgb, var(--color-acento) 82%, var(--color-tinta));
   --color-sobre-oscuro: #ffffff;
 
+  /* Estados. Siempre acompañan a un texto: ninguno se entiende solo por el color. */
+  --color-correcto: #0b6b45;
+  --color-aviso: #8a5300;
+  --color-riesgo: #b42318;
+
   /* La plantilla define --fuente-cargada con la fuente que sirve ella misma. */
   --fuente-texto: var(--fuente-cargada, system-ui), sans-serif;
 

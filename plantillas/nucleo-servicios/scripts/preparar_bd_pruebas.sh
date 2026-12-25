@@ -6,7 +6,9 @@
 # Variables: PGHOST, PGPORT, PGUSER, PGPASSWORD (administrador), BD (nombre de la base),
 #            CLAVE_OWNER, CLAVE_APP (claves de prueba, nunca las de un entorno real).
 set -euo pipefail
-cd "$(dirname "$0")/.."
+NUCLEO="$(cd "$(dirname "$0")/.." && pwd)"
+# Una plantilla que extiende el núcleo indica su carpeta, con su propio alembic.ini.
+cd "${PROYECTO:-$NUCLEO}"
 
 BD="${BD:-nucleo_pruebas}"
 : "${CLAVE_OWNER:?falta CLAVE_OWNER}" "${CLAVE_APP:?falta CLAVE_APP}"
@@ -19,7 +21,7 @@ if psql -tA -d postgres -c "SELECT 1 FROM pg_roles WHERE rolname = 'app_request'
     -c "GRANT USAGE, CREATE ON SCHEMA public TO app_owner" \
     -c "GRANT USAGE ON SCHEMA public TO app_request"
 else
-  psql -v ON_ERROR_STOP=1 -d "${BD}" -v clave_owner="${CLAVE_OWNER}" -v clave_app="${CLAVE_APP}" -f db/roles.sql
+  psql -v ON_ERROR_STOP=1 -d "${BD}" -v clave_owner="${CLAVE_OWNER}" -v clave_app="${CLAVE_APP}" -f "${NUCLEO}/db/roles.sql"
 fi
 
 HOST="${PGHOST:-localhost}:${PGPORT:-5432}"

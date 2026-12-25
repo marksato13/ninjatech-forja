@@ -21,7 +21,7 @@ En `landing-corporativo`, empieza por el contenido y comprueba el resultado en p
 | `paquetes/tokens` | Colores, tipografía y espacios. La marca del cliente se define en `sitio.json` |
 
 Si hace falta cambiar código, distingue lo específico del cliente de las mejoras
-que otros proyectos podrían reutilizar. El paquete de UI está previsto.
+que otros proyectos podrían reutilizar. Los sistemas con sesión comparten `paquetes/panel`.
 
 ## Estructura
 
@@ -30,8 +30,10 @@ ninjatech-forja/
 ├── plantillas/
 │   ├── landing-corporativo/     Plantilla 01: landing + sitio corporativo
 │   ├── nucleo-servicios/        Plantilla 02: núcleo FastAPI (auth, multi-empresa, auditoría)
+│   ├── portal-cliente/          Plantilla 04: portal donde cada cliente ve lo suyo
 │   └── portafolio-profesional/  Plantilla 07: portafolio de una persona, seis diseños
 ├── paquetes/
+│   ├── panel/                   Sesión, entrada con MFA, estructura, tablas y formularios
 │   └── tokens/                  Variables del sistema de diseño y marca del cliente
 ├── docs/
 │   ├── ACEPTACION.md            Criterios de adopción y actualización
@@ -71,6 +73,7 @@ Qué está en curso y qué sigue: [PLAN.md](PLAN.md).
 | `landing-corporativo` | Lista para adaptar a un cliente. Falta el icono del sitio. |
 | `portafolio-profesional` | [Seis diseños](plantillas/portafolio-profesional/README.md), con ejemplos de psicología, ingeniería civil y arquitectura. Falta probar la edición con un cliente. |
 | `nucleo-servicios` | Rebanadas 1 y 2 de 6: identidad, MFA, RLS, auditoría y sesión completa. Ver su [README](plantillas/nucleo-servicios/README.md). |
+| `portal-cliente` | Completa y probada con datos ficticios. Falta probarla con un cliente. Ver su [README](plantillas/portal-cliente/README.md). |
 
 El [sistema de diseño](docs/DESIGN.md) parte de medidas tomadas en sitios de
 referencia con [este método](docs/ingenieria-inversa/METODO.md).

@@ -16,7 +16,9 @@ Stack fijado en T-11: **FastAPI** + SQLAlchemy 2 + Alembic sobre **PostgreSQL**.
 | Empresa activa | Cabecera `X-Organizacion` en cada petición. Es solo un selector: la guardia comprueba en la base la membresía activa. Ajena o inexistente: **404** | T-12, 03-CAPAS-BASE |
 | Nivel de seguridad | ASVS 5.0 L2 + cinco requisitos de L3 | T-13, decisión de Mark |
 | MFA | Obligatoria para todos, también usuarios cliente. TOTP con secreto cifrado y código de un solo uso | Decisión de Mark |
-| Roles de empresa | `admin` y `usuario` | Decisión de Mark |
+| Roles de empresa | `admin` y `usuario`. Una persona de fuera entra con el rol `cliente`, atada a un solo cliente | Decisión de Mark; `cliente` se añadió para la plantilla 04 |
+| Alcance | `app.current_alcance` dice si mira el equipo o un cliente. Sin alcance la base no entrega datos de clientes. Es una segunda barrera RLS, además de la empresa | Plantilla 04 |
+| Confirmación | La transacción se confirma antes de responder (`scope="function"`): un fallo al guardar nunca se ve como éxito | Plantilla 04 |
 | Roles de Ninja Tech | `plataforma_admin` (no lee datos de negocio) y soporte temporal (rebanada 3) | T-13 |
 | Revocación | Los permisos no viajan en el token: se leen en cada petición. Quitar un rol o desactivar a alguien rige en la petición siguiente | ASVS V8.3.2 (L3) |
 | Auditoría | Toda mutación, en la misma transacción. La app solo puede insertar; ni el dueño puede editarla | 04-INGENIERIA-TRANSVERSAL |
@@ -58,6 +60,16 @@ miembros, crear organizaciones, cambiar la clave y cambiar la MFA.
 El token de refresco es opaco y de un solo uso. Lo guarda el BFF del portal, nunca
 el JavaScript del navegador (V10.1.1).
 
+## Cómo se extiende
+
+Una plantilla depende de este paquete por ruta y suma lo suyo, sin copiar el núcleo.
+[`portal-cliente/servicio`](../portal-cliente/servicio/) es el ejemplo:
+
+- **Permisos:** un `StrEnum` propio y `conceder(rol, permisos)`.
+- **Rutas:** `crear_app()` y después `include_router`.
+- **Tablas:** su migración continúa la cadena. `alembic.ini` lista las dos carpetas en `version_locations`.
+- **Aislamiento:** toda tabla nueva lleva política de empresa y, si tiene `cliente_id`, política de alcance.
+
 ## Estructura
 
 ```
@@ -91,7 +103,7 @@ cp .env.example .env            # y ponga valores propios
 psql "$URL_ADMIN" -v ON_ERROR_STOP=1 -v clave_owner=... -v clave_app=... -f db/roles.sql
 
 # 2. Migraciones, siempre como app_owner
-uv run alembic upgrade head
+uv run --env-file .env alembic upgrade head
 
 # 3. Primer administrador de plataforma (no hay cuentas por defecto)
 uv run python -m nucleo.instalar admin@ejemplo.pe "Nombre Apellido"
