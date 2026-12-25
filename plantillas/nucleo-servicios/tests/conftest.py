@@ -7,8 +7,8 @@ La base la deja lista scripts/preparar_bd_pruebas.sh.
 
 import os
 import secrets
-import time
 import uuid
+from datetime import UTC, datetime, timedelta
 
 from cryptography.fernet import Fernet
 
@@ -29,6 +29,7 @@ from fastapi.testclient import TestClient  # noqa: E402
 from sqlalchemy import create_engine, text  # noqa: E402
 
 from nucleo.app import app  # noqa: E402
+from nucleo.auth import seguridad  # noqa: E402
 from nucleo.auth.seguridad import hashear_clave  # noqa: E402
 from nucleo.db import transaccion  # noqa: E402
 
@@ -60,23 +61,41 @@ def motor_dueno():
     motor.dispose()
 
 
-class Sesiones:
-    """Lleva el último paso TOTP usado por secreto, porque el servidor rechaza reusarlo."""
+class RelojTotp:
+    """Reloj falso para los códigos TOTP: avanza 30 s por código pedido.
 
+    El servidor rechaza reusar un paso, y en una prueba rápida varios códigos caen
+    en el mismo medio minuto. Con este reloj cada código es de un paso nuevo.
+    """
+
+    def __init__(self) -> None:
+        self.momento = datetime.now(UTC)
+
+    def __call__(self) -> datetime:
+        return self.momento
+
+    def codigo_nuevo(self, secreto: str) -> str:
+        self.momento += timedelta(seconds=30)
+        return pyotp.TOTP(secreto).at(self.momento)
+
+    def codigo_actual(self, secreto: str) -> str:
+        return pyotp.TOTP(secreto).at(self.momento)
+
+
+RELOJ = RelojTotp()
+seguridad.reloj_totp = RELOJ  # type: ignore[assignment]
+
+
+class Sesiones:
     def __init__(self, http: TestClient) -> None:
         self.http = http
         self.secretos: dict[str, str] = {}
-        self.ultimo_paso: dict[str, int] = {}
+        self.refresco: dict[str, str] = {}
 
     def codigo(self, correo: str) -> str:
-        totp = pyotp.TOTP(self.secretos[correo])
-        paso = int(time.time()) // 30
-        if self.ultimo_paso.get(correo, -1) >= paso:
-            paso = self.ultimo_paso[correo] + 1
-        self.ultimo_paso[correo] = paso
-        return totp.generate_otp(paso)
+        return RELOJ.codigo_nuevo(self.secretos[correo])
 
-    def entrar(self, correo: str, clave: str = CLAVE) -> str:
+    def entrar(self, correo: str, clave: str = CLAVE, *, reautenticar: bool = True) -> str:
         r = self.http.post("/auth/entrar", json={"correo": correo, "clave": clave})
         assert r.status_code == 200, r.text
         pre = {"Authorization": f"Bearer {r.json()['token_preautenticacion']}"}
@@ -86,7 +105,19 @@ class Sesiones:
             self.secretos[correo] = ins.json()["secreto"]
         v = self.http.post("/auth/mfa/verificar", headers=pre, json={"codigo": self.codigo(correo)})
         assert v.status_code == 200, v.text
-        return v.json()["token_acceso"]
+        token = v.json()["token_acceso"]
+        self.refresco[token] = v.json()["token_refresco"]
+        if reautenticar:
+            self.reautenticar(correo, token)
+        return token
+
+    def reautenticar(self, correo: str, token: str, clave: str = CLAVE) -> None:
+        r = self.http.post(
+            "/auth/reautenticar",
+            headers={"Authorization": f"Bearer {token}"},
+            json={"clave": clave, "codigo": self.codigo(correo)},
+        )
+        assert r.status_code == 204, r.text
 
     def activar(self, token_activacion: str) -> None:
         r = self.http.post("/auth/activar", json={"token": token_activacion, "clave": CLAVE})

@@ -70,7 +70,7 @@ Qué está en curso y qué sigue: [PLAN.md](PLAN.md).
 |---|---|
 | `landing-corporativo` | Lista para adaptar a un cliente. Falta el icono del sitio. |
 | `portafolio-profesional` | [Seis diseños](plantillas/portafolio-profesional/README.md), con ejemplos de psicología, ingeniería civil y arquitectura. Falta probar la edición con un cliente. |
-| `nucleo-servicios` | Rebanada 1 de 6: identidad, MFA, RLS y auditoría. Ver su [README](plantillas/nucleo-servicios/README.md). |
+| `nucleo-servicios` | Rebanadas 1 y 2 de 6: identidad, MFA, RLS, auditoría y sesión completa. Ver su [README](plantillas/nucleo-servicios/README.md). |
 
 El [sistema de diseño](docs/DESIGN.md) parte de medidas tomadas en sitios de
 referencia con [este método](docs/ingenieria-inversa/METODO.md).
